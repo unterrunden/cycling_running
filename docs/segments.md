@@ -1,4 +1,4 @@
-# Segments: definitions and effort archive (status 23 Nov 2026, chat 4: efforts to 22 Nov; W/kg at 56 kg)
+# Segments: definitions and effort archive (status 23 Nov 2026, efforts to 22 Nov)
 
 Strava segments Pat tracks, with every effort found in his ride files. Sources: Pat's Strava values (6, 8 and 22 Nov) for the segment data, PR and
 effort count; efforts rebuilt by `segments_tool.py` v1.5 from the Strava export of 22 Nov (strava_export_22_11.zip, 48 outdoor rides; virtual
