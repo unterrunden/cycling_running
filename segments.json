@@ -66,7 +66,8 @@
     "hr": 183,
     "hrmax": 189,
     "efforts": 6,
-    "asof": "2026-11-22"
+    "asof": "2026-11-22",
+    "date": "2026-09-27"
    },
    "note": "",
    "ref": {
@@ -156,7 +157,8 @@
     "hr": 178,
     "hrmax": 186,
     "efforts": 1,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-09-27"
    },
    "note": "",
    "ref": {
@@ -246,7 +248,8 @@
     "hr": 174,
     "hrmax": 182,
     "efforts": 7,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-09-27"
    },
    "note": "",
    "ref": {
@@ -336,7 +339,8 @@
     "hr": 179,
     "hrmax": 184,
     "efforts": 19,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-09-27"
    },
    "note": "",
    "ref": {
@@ -426,7 +430,8 @@
     "hr": null,
     "hrmax": null,
     "efforts": 1,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-08-11"
    },
    "note": "no power or HR yet",
    "ref": {
@@ -516,7 +521,8 @@
     "hr": 169,
     "hrmax": 177,
     "efforts": 4,
-    "asof": "2026-11-22"
+    "asof": "2026-11-22",
+    "date": "2026-09-27"
    },
    "note": "segment min/max elevation implausible (Pat)",
    "ref": {
@@ -606,7 +612,8 @@
     "hr": 184,
     "hrmax": 189,
     "efforts": 2,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-09-27"
    },
    "note": "",
    "ref": {
@@ -696,7 +703,8 @@
     "hr": 173,
     "hrmax": 180,
     "efforts": 13,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-09-27"
    },
    "note": "",
    "ref": {
@@ -786,7 +794,8 @@
     "hr": 155,
     "hrmax": 176,
     "efforts": 3,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-10-17"
    },
    "note": "not nearly all out (Pat)",
    "ref": {
@@ -876,7 +885,8 @@
     "hr": 175,
     "hrmax": 182,
     "efforts": 9,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-10-08"
    },
    "note": "",
    "ref": {
@@ -966,7 +976,8 @@
     "hr": 162,
     "hrmax": 169,
     "efforts": 13,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-09-22"
    },
    "note": "not all out (Pat)",
    "ref": {
@@ -1056,7 +1067,8 @@
     "hr": 172,
     "hrmax": 178,
     "efforts": 2,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-11-01"
    },
    "note": "",
    "ref": {
@@ -1146,7 +1158,8 @@
     "hr": null,
     "hrmax": null,
     "efforts": 4,
-    "asof": "2026-11-06"
+    "asof": "2026-11-06",
+    "date": "2026-08-07"
    },
    "note": "PR on the very first road ride (Pat)",
    "ref": {
