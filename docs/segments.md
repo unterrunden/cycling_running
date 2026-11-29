@@ -56,19 +56,19 @@ Strava's. 61 segments on the to-do list: 55 near (home area, Ville, Vorgebirge, 
 ## Attempted segments
 | ID | Segment | Place | km | Gain m | Grade % | Strava PR | Efforts | Tracked | Best tracked W | Best vs ability | Rank / athletes | Top % |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [23234747](https://www.strava.com/segments/23234747) | Mount Phantasialand | Brühl | 1.56 | 55 | 3.5 | 3:41 | 6 | 4 | 248 | 97% | 173 / 4212 | 4.1% |
-| [38595955](https://www.strava.com/segments/38595955) | VochemBerg III | Brühl | 0.56 | 27 | 4.9 | 1:25 | 1 | 1 | 277 | 89% | 9 / 202 | 4.5% |
-| [41002017](https://www.strava.com/segments/41002017) | Raus aus der Stadt | Brühl | 1.16 | 2 | -0.4 | 1:55 | 7 | 1 | 246 | 87% | 26 / 3293 | 0.8% |
-| [13203814](https://www.strava.com/segments/13203814) | Theodor-Heuss Downforce | Brühl | 1.27 | 0 | -2.4 | 1:43 | 19 | 3 | 255 | 87% | 555 / 4338 | 13% |
-| [30701495](https://www.strava.com/segments/30701495) | Fischenich Ahoi | Hürth | 1.58 | 61 | 3.5 | 4:42 | 1 | 1 | - | - | 6 / 31 | 19% |
-| [14456798](https://www.strava.com/segments/14456798) | Kurfürsten Sprint | Brühl | 0.48 | 0 | -1.3 | 0:43 | 4 | 2 | 305 | 77% | 26 / 1579 | 1.6% |
-| [6678444](https://www.strava.com/segments/6678444) | Flammgasse Climb | Bornheim | 0.57 | 57 | 9.8 | 2:16 | 2 | 1 | 270 | 99% | 25 / 239 | 10% |
-| [42273304](https://www.strava.com/segments/42273304) | Kierberger Sprint | Brühl | 0.74 | 4 | -0.2 | 1:09 | 13 | 4 | 301 | 91% | 1 (tied) / 473 | 0.2% |
-| [27969520](https://www.strava.com/segments/27969520) | Mühlenbach Climb | Brühl | 0.77 | 33 | 4.2 | 2:27 | 3 | 2 | 192 | 71% | 26 / 78 | 33% |
-| [8001608](https://www.strava.com/segments/8001608) | Die UtkDoe Challenge | Kerpen | 0.94 | 0 | -0.9 | 1:16 | 9 | 4 | 283 | 88% | 102 / 2371 | 4.3% |
-| [10822662](https://www.strava.com/segments/10822662) | Ab auf den Müll! | Erftstadt | 1.79 | 2 | -0.5 | 3:16 | 13 | 5 | 211 | 82% | 2237 / 4929 | 45% |
-| [17867626](https://www.strava.com/segments/17867626) | Long and windy road - Formtest | Erftstadt | 7.87 | 39 | 0.5 | 15:55 | 2 | 1 | 182 | 94% | 702 / 1238 | 57% |
-| [13164514](https://www.strava.com/segments/13164514) | Otto-Wels-Sprint | Brühl | 1.70 | 6 | -0.6 | 3:12 | 4 | 2 | 207 | 80% | 920 / 2135 | 43% |
+| [23234747](https://www.strava.com/segments/23234747) | Mount Phantasialand | Brühl | 1.56 | 55 | 3.5 | 3:41 (27.09.) | 6 | 4 | 248 | 97% | 173 / 4212 | 4.1% |
+| [38595955](https://www.strava.com/segments/38595955) | VochemBerg III | Brühl | 0.56 | 27 | 4.9 | 1:25 (27.09.) | 1 | 1 | 277 | 89% | 9 / 202 | 4.5% |
+| [41002017](https://www.strava.com/segments/41002017) | Raus aus der Stadt | Brühl | 1.16 | 2 | -0.4 | 1:55 (27.09.) | 7 | 1 | 246 | 87% | 26 / 3293 | 0.8% |
+| [13203814](https://www.strava.com/segments/13203814) | Theodor-Heuss Downforce | Brühl | 1.27 | 0 | -2.4 | 1:43 (27.09.) | 19 | 3 | 255 | 87% | 555 / 4338 | 13% |
+| [30701495](https://www.strava.com/segments/30701495) | Fischenich Ahoi | Hürth | 1.58 | 61 | 3.5 | 4:42 (11.08.) | 1 | 1 | - | - | 6 / 31 | 19% |
+| [14456798](https://www.strava.com/segments/14456798) | Kurfürsten Sprint | Brühl | 0.48 | 0 | -1.3 | 0:43 (27.09.) | 4 | 2 | 305 | 77% | 26 / 1579 | 1.6% |
+| [6678444](https://www.strava.com/segments/6678444) | Flammgasse Climb | Bornheim | 0.57 | 57 | 9.8 | 2:16 (27.09.) | 2 | 1 | 270 | 99% | 25 / 239 | 10% |
+| [42273304](https://www.strava.com/segments/42273304) | Kierberger Sprint | Brühl | 0.74 | 4 | -0.2 | 1:09 (27.09.) | 13 | 4 | 301 | 91% | 1 (tied) / 473 | 0.2% |
+| [27969520](https://www.strava.com/segments/27969520) | Mühlenbach Climb | Brühl | 0.77 | 33 | 4.2 | 2:27 (17.10.) | 3 | 2 | 192 | 71% | 26 / 78 | 33% |
+| [8001608](https://www.strava.com/segments/8001608) | Die UtkDoe Challenge | Kerpen | 0.94 | 0 | -0.9 | 1:16 (08.10.) | 9 | 4 | 283 | 88% | 102 / 2371 | 4.3% |
+| [10822662](https://www.strava.com/segments/10822662) | Ab auf den Müll! | Erftstadt | 1.79 | 2 | -0.5 | 3:16 (22.09.) | 13 | 5 | 211 | 82% | 2237 / 4929 | 45% |
+| [17867626](https://www.strava.com/segments/17867626) | Long and windy road - Formtest | Erftstadt | 7.87 | 39 | 0.5 | 15:55 (01.11.) | 2 | 1 | 182 | 94% | 702 / 1238 | 57% |
+| [13164514](https://www.strava.com/segments/13164514) | Otto-Wels-Sprint | Brühl | 1.70 | 6 | -0.6 | 3:12 (07.08.) | 4 | 2 | 207 | 80% | 920 / 2135 | 43% |
 | [8327378](https://www.strava.com/segments/8327378) | Liblarer->Bleibtreu See | Erftstadt | 1.90 | 17 | 0.9 | 3:53 (02.10.) | 17 | 5 | 202 | 80% | 1749 / 7343 | 24% |
 | [21410880](https://www.strava.com/segments/21410880) | Fischenich Berg Gleise -> Ampel | Hürth | 0.85 | 42 | 4.9 | 2:23 (17.10.) | 2 | 2 | 261 | 97% | 198 / 1703 | 12% |
 | [979311](https://www.strava.com/segments/979311) | Fischenich Berg | Hürth | 1.05 | 51 | 4.9 | 2:55 (17.10.) | 2 | 2 | 257 | 98% | 162 / 1465 | 11% |
