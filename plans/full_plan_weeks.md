@@ -23,8 +23,8 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 | 3 | Wed 25.11. | Run: 5 laps U1 + run home (moved from Tue) | outdoor, Schlosspark (U1) and home via the Nord-Süd-Weg (U5, komoot 3406189727); start 16:12 | 8.85 km, 53:06 moving (the last 3.49 km as a manual Strava entry: the phone died after 5.36 km / 32:27) | recorded part 6:03 /km (laps 6:09, 5:54, 6:09, 6:02), HR about 157 / 153 / 163 in laps 2-4 (strap off from 0.85 km to the reattach) | long-run check: legs on Thu morning and at 48 h; the leg pain spot | done |
 | 3 | Thu 26.11. | 10-min all-out + Z2 (back on Thu; replaces the 2 x 10 and this week's 1 x 15) | indoor, fan 1 (warm-up) / 3 (test) / 1 (Z2); resistance or dynamic mode with gradient feel 0% (no ERG); Stages zero offset | 60-75 min (done: 47 min, TSS 73) | done: 10 min at 232.3 W Stages (KICKR 223.5 W), RPE 9; planned: warm-up 20 min with 2 x 1 min at about 185 W; 10 min: 195-198 W in min 0-1, 198-203 W to min 5 (+3-5 W if RPE <= 7), hold, all out in the last 2 min; then Z2 KICKR 120-130 W (cap 140) | test: go/no-go (incl. legs after the run), both FITs, RPE at 3 / 6 / 9 min, room temperature | done |
 | 3 | Fri 27.11. | Transition spin (Pat 24 Nov: short, no intensity); badminton light; done instead: 25 min with 15 min at 181 W | indoor, fan level 1 (the bike stays on the trainer until Sat morning) | 30-40 min | KICKR 120-130 W (cap 140) (110-125 W is fine), 85-95 rpm, seated, no efforts | - | done |
-| 3 | Sat 28.11. | Easy Z2 ride (the century moved: Pat could not ride it today; Sunday wet in the afternoon) | indoor (the bike is still on the trainer), fan level 1 | 45-75 min | KICKR 115-125 W (about Stages 119-130 W while the KICKR reads about 3.5% low), cap KICKR 135 W, 85-90 rpm, seated, no efforts | - | planned |
-| 3 | Sun 29.11. | Long trainer ride (instead of the century) | indoor, fan level 1 | 2:00-2:30 h | KICKR 120-130 W (cap 140); optional late in the ride: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups, nothing longer | long-ride log (Edge FIT; MyWhoosh FIT too if both run) | planned |
+| 3 | Sat 28.11. | Easy Z2 ride (the century moved: Pat could not ride it today; Sunday wet in the afternoon) | indoor (the bike is still on the trainer), fan level 1 | 45-75 min (done: 90.5 min, TSS 85) | KICKR 115-125 W, cap KICKR 135 W, 85-90 rpm, seated, no efforts; done: ERG 130 W (a MyWhoosh workout) = KICKR 129.4 W, Stages 131 W (min 10-30), 129 W in the last 30 min; HR 137-140, decoupling 2.7% | - | done |
+| 3 | Sun 29.11. | Long trainer ride (instead of the century) | indoor, fan level 1 | 2:00-2:15 h (the lower end after Saturday's 85 TSS) | ERG about 125 W (= Stages about 126-128 W: at 130 W the KICKR reads only about 1.5% low), cap Stages 135 W; optional late in the ride: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups, nothing longer | long-ride log (both FITs); bottle test (malto in the CamelBak Podium: taste, valve, drinking every 10-15 min) | planned |
 | 4 | Mon 30.11. | Rest (school sports) | - | - | - | resting HR on Tue morning | sketch |
 | 4 | Tue 01.12. | 20-min test + Z2 (moved from Sat 5 Dec) | indoor, fan level 1 (warm-up) / 3 (test) / 1 (Z2); MyWhoosh resistance or dynamic, gradient feel 0%, no ERG | 75-90 min | 30 min warm-up with 3 x 1 min at about 195 W (Stages); min 0-3 at 195-200 W, min 3-10 at 200-205 W, +3-5 W at min 10 if RPE <= 7, hold to min 16-17, then all-out (Stages, the Edge file is the reference); Z2 after | test: go/no-go, both FITs, RPE at 5 / 10 / 15 / 20 min, room temperature | sketch |
 | 4 | Wed 02.12. | Z2 ride | indoor, fan level 1 | 60-75 min | KICKR 120-130 W (cap 140) | - | sketch |
@@ -37,7 +37,7 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 | 5 | Wed 09.12. | Run, about 9-10 km | outdoor (laps U1 + run home) | about 9-10 km, 55-60 min | 6:00-6:10 /km | long-run check | sketch |
 | 5 | Thu 10.12. | 2 x 10 min steady state + Z2 | indoor, fan 1 / 2 | 75-90 min | 2 x 10 min at 97-100% of the FTP (FTP 175: 170-175 W; FTP 182: 177-182 W), 5 min easy between; rest KICKR 120-130 W (cap 140) | interval log | sketch |
 | 5 | Fri 11.12. | Rest (badminton) | - | - | - | - | sketch |
-| 5 | Sat 12.12. | Easy Z2 ride | indoor or outdoor (bike swap as needed) | 60-90 min | KICKR 120-130 W (cap 140) / Stages 115-125 W (cap 135) | - | sketch |
+| 5 | Sat 12.12. | TTE check [Pat 29 Nov: yes] if the century was ridden on 6 Dec; otherwise an easy Z2 ride (the check then in the Christmas break) | indoor or outdoor (bike swap as needed); the TTE check indoors | 60-90 min (TTE check about 90-100 min) | KICKR 120-130 W (cap 140) / Stages 115-125 W (cap 135); TTE check: hold the FTP set on 1 Dec (the CP rule: likely 175-190 W on the Stages, never the 20-min average of about 200-210 W; resistance mode) until he cannot or 60 min | TTE check: time to exhaustion at the 1 Dec FTP | sketch |
 | 5 | Sun 13.12. | Long outdoor ride 80-110 km (the century if 6 Dec did not happen) | outdoor; sunset 16:26 | 80-110 km, about 3:30-4:30 h | Stages 115-125 W (cap 135), Edge alert 140 W | long-ride log | sketch |
 | 6 | Mon 14.12. | Rest (school sports) | - | - | - | - | sketch |
 | 6 | Tue 15.12. | Aerobic check #3 + 2 x 10 min | indoor, check setup as on 17 Nov | 80-95 min | check 20 min at KICKR 130 W + 10 min at 150 W; 2 x 10 min at 98-100% of the FTP (FTP 175: 172-175 W; FTP 182: 178-182 W); rest KICKR 120-130 W (cap 140) | aerobic check #3; interval log | sketch |
@@ -207,22 +207,22 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 - Feel: very easy, RPE 2.
 - Notes: Done [Pat 27 Nov, Edge file only: MyWhoosh crashed about 7 min into the interval]: 25 min, 5 min warm-up, 15 min with the Edge holding the KICKR at 175 W (ERG), cool-down; Stages 181.2 W for the 15 min (103.5% of the FTP: threshold, not sweet spot, which is 88-94% = 154-165 W), even (halves 180.5 / 181.9 W), cadence 85; HR 148 -> 167-169 (halves 160.6 / 166.7: +6 bpm at the same power); TSS 37 (planned about 20-25). [Pat] feel 4, RPE 5, legs about 3/10 sore going in, fan level 2 for the interval. [mine] Not a big load (about -1.5 TSB points for the weekend), but the wrong kind of session for a transition day after a maximal test, with feel 4 and sore legs. The ERG data point: KICKR 175 W = Stages 181.2 W (KICKR / Stages 0.966), the same level shift as on 26 Nov. Indoors [Pat 26 Nov]; before about 16:00 (grandma's, then badminton), otherwise skip it. Transition spin [Pat 24 Nov: wants a small session so the extra rest day is not uncompensated, no length or intensity; mine: agreed]: 30-40 min easy, KICKR 110-130 W, 85-95 rpm, no efforts; costs about 2 TSB points for Sunday (about -9 instead of -7). Indoors (the bike stays on the trainer until Saturday morning [Pat 24 Nov]); fan level 1.
 
-**Sat 28.11. Easy Z2 ride (the century moved: Pat could not ride it today; Sunday wet in the afternoon)** (planned)
+**Sat 28.11. Easy Z2 ride (the century moved: Pat could not ride it today; Sunday wet in the afternoon)** (done)
 
 - Goal: Easy volume after two rest days; nothing that costs freshness for Tuesday's test.
-- Where / duration: indoor (the bike is still on the trainer), fan level 1; 45-75 min.
-- Targets: KICKR 115-125 W (about Stages 119-130 W while the KICKR reads about 3.5% low), cap KICKR 135 W, 85-90 rpm, seated, no efforts.
-- Feel: very easy, RPE 2-3.
+- Where / duration: indoor (the bike is still on the trainer), fan level 1; 45-75 min (done: 90.5 min, TSS 85).
+- Targets: KICKR 115-125 W, cap KICKR 135 W, 85-90 rpm, seated, no efforts; done: ERG 130 W (a MyWhoosh workout) = KICKR 129.4 W, Stages 131 W (min 10-30), 129 W in the last 30 min; HR 137-140, decoupling 2.7%.
+- Feel: very easy, RPE 2-3 (done: RPE 3, feel 4, legs 6).
 - Notes: [Pat 28 Nov] He could not ride the century today; the century moves to Sun 6 Dec (provisional), week 4 rebuilt around it [Pat: agreed]. Today [Pat asked; mine: fine]: an easy indoor Z2 ride after two rest days this week (Mon, Tue), 45-75 min at KICKR 115-125 W, cap KICKR 135 W (the KICKR reads about 3.5% below the Stages since 26 Nov, so KICKR 125 W is about Stages 130 W), fan level 1, no efforts. Load: about 35-45 TSS; Tuesday's test stays fresh (Sunday easy, Monday rest). History: on 27 Nov the century was moved to today because of Sunday's rain and sleet forecast.
 
 **Sun 29.11. Long trainer ride (instead of the century)** (planned)
 
-- Goal: Aerobic volume (goal a/b) without the wet roads.
-- Where / duration: indoor, fan level 1; 2:00-2:30 h.
-- Targets: KICKR 120-130 W (cap 140); optional late in the ride: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups, nothing longer.
+- Goal: Aerobic volume (goal a/b) without the wet roads; first test of the CamelBak bottles.
+- Where / duration: indoor, fan level 1; 2:00-2:15 h (the lower end after Saturday's 85 TSS).
+- Targets: ERG about 125 W (= Stages about 126-128 W: at 130 W the KICKR reads only about 1.5% low), cap Stages 135 W; optional late in the ride: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups, nothing longer.
 - Feel: easy, RPE 3.
-- Checks: long-ride log (Edge FIT; MyWhoosh FIT too if both run).
-- Notes: [Pat 28 Nov] Indoors, 2+ hours without prolonged efforts, perhaps some openers [mine: agreed]: KICKR 120-130 W (cap 140; about Stages 124-135 W), fan level 1, cadence 85-90; openers only late and short: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups; carbohydrate about 40 g/h from the first hour (over 75 min), 500-750 ml/h. Forecast that ruled the century out (yr.no 28 Nov 11:20 UTC; wetter.net 13:15): dry and overcast until 13-14 h, then light rain or sleet at 2-3 C from 14-15 h; a 09:30 start at 0 C after a frost night would have been needed to finish dry.
+- Checks: long-ride log (both FITs); bottle test (malto in the CamelBak Podium: taste, valve, drinking every 10-15 min).
+- Notes: [Pat 28 Nov] Indoors, 2+ hours without prolonged efforts, perhaps some openers [mine: agreed]. [mine 28 Nov, after Saturday's ride] 2:00-2:15 h rather than 2:30 (Saturday was 90 min at ERG 130 W, TSS 85 instead of 35-45; TSB going into Tuesday about -8 with 2:00 h vs -10.5 with 2:30 h); ERG about 125 W: on 28 Nov ERG 130 W read Stages 131 W (KICKR / Stages 0.986), so at Z2 the KICKR is now only about 1.5% low (about 3.5% at 175-230 W); 130 W is the top of Z2 (75% of 175 W; 30% of Saturday's seconds were in Z3 by the Stages). Fan level 1, cadence 85-90; bottles [Pat 28 Nov: the CamelBak Podium arrived 27 Nov, not tested yet]: two 710 ml with about 40 g malto each, drink every 10-15 min from about 20-30 min; openers only late and short: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups; carbohydrate about 40 g/h from the first hour (over 75 min), 500-750 ml/h. Forecast that ruled the century out (yr.no 28 Nov 11:20 UTC; wetter.net 13:15): dry and overcast until 13-14 h, then light rain or sleet at 2-3 C from 14-15 h; a 09:30 start at 0 C after a frost night would have been needed to finish dry.
 
 
 ## Week 4 (about 7.5-8.5 h of riding with the century (about 5.5-6.5 h without) + 55 min run; sketch)
@@ -298,7 +298,7 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 - Targets: 20 min at 95-98% of the FTP set on 1 Dec (FTP 175: 166-172 W; FTP 182: 173-178 W; Stages scale, KICKR ERG about 3% lower while the offset lasts); rest KICKR 120-130 W (cap 140).
 - Feel: RPE 6-7.
 - Checks: interval log.
-- Notes: Interval watts [mine, 28 Nov; Pat asked for a small bump]: as % of the FTP set by the 1 Dec 20-min test (not of 175 W unless the test confirms it): 1 x 20 at 95-98%. The evidence for the bump is aerobic, not anaerobic: 17-18 Nov 159-160 W at RPE 6-6.5 (he felt an hour was possible), 27 Nov 15 min at 181 W at RPE 5 (feel 4), and the 10-min 232 W; steady states stay at or below 100% of the FTP, since they train the sustained side (his weaker one). Stop rule: power more than 5% below target for over a minute, or RPE above 8 before the last third. Indoors: ERG targets on the KICKR about 3% lower than the Stages values while the 26-27 Nov offset lasts (recheck at the 5 Dec aerobic check).
+- Notes: Interval watts [mine, 28 Nov; Pat asked for a small bump]: as % of the FTP set by the 1 Dec 20-min test (not of 175 W unless the test confirms it): 1 x 20 at 95-98%. The evidence for the bump is aerobic, not anaerobic: 17-18 Nov 159-160 W at RPE 6-6.5 (he felt an hour was possible), 27 Nov 15 min at 181 W at RPE 5 (feel 4), and the 10-min 232 W; steady states stay at or below 100% of the FTP, since they train the sustained side (his weaker one). Stop rule: power more than 5% below target for over a minute, or RPE above 8 before the last third. Indoors: ERG targets on the KICKR about 3% lower than the Stages values while the 26-27 Nov offset lasts (recheck at the 5 Dec aerobic check; at Z2 the offset is only about 1.5%: 28 Nov).
 
 **Wed 09.12. Run, about 9-10 km** (sketch)
 
@@ -315,18 +315,20 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 - Targets: 2 x 10 min at 97-100% of the FTP (FTP 175: 170-175 W; FTP 182: 177-182 W), 5 min easy between; rest KICKR 120-130 W (cap 140).
 - Feel: RPE 6.5-7.5.
 - Checks: interval log.
-- Notes: 2 x 10 at 97-100% of the FTP from 1 Dec; 5 min easy between; not the day after the long ride. If Tuesday's 1 x 20 ended above RPE 7.5, use the lower end.
+- Notes: 2 x 10 at 97-100% of the FTP from 1 Dec; 5 min easy between; not the day after the long ride. If Tuesday's 1 x 20 ended above RPE 7.5, use the lower end. If Pat chooses the TTE check on Sat 12 Dec: Z2 60-75 min with 3 x 1 min at about 105% instead (freshness).
 
 **Fri 11.12. Rest (badminton)** (sketch)
 
 - Goal: Fresh for the weekend.
 
-**Sat 12.12. Easy Z2 ride** (sketch)
+**Sat 12.12. TTE check [Pat 29 Nov: yes] if the century was ridden on 6 Dec; otherwise an easy Z2 ride (the check then in the Christmas break)** (sketch)
 
-- Goal: Easy volume before the long ride.
-- Where / duration: indoor or outdoor (bike swap as needed); 60-90 min.
-- Targets: KICKR 120-130 W (cap 140) / Stages 115-125 W (cap 135).
-- Feel: easy, RPE 2-3.
+- Goal: Easy volume before the long ride (or: how long he can hold his FTP, goal c).
+- Where / duration: indoor or outdoor (bike swap as needed); the TTE check indoors; 60-90 min (TTE check about 90-100 min).
+- Targets: KICKR 120-130 W (cap 140) / Stages 115-125 W (cap 135); TTE check: hold the FTP set on 1 Dec (the CP rule: likely 175-190 W on the Stages, never the 20-min average of about 200-210 W; resistance mode) until he cannot or 60 min.
+- Feel: easy, RPE 2-3 (TTE check: hard, ends at exhaustion or 60 min).
+- Checks: TTE check: time to exhaustion at the 1 Dec FTP.
+- Notes: TTE check [Pat 29 Nov: Sat 12 Dec if the century happens on 6 Dec (preferred), else the Christmas break; the 60-min cap is fine]. Target: the FTP set on 1 Dec by the CP rule (likely 175-190 W; e.g. P20 210 W -> CP 188 -> FTP 180 W), not the 20-min average (about 200-210 W, which lasts only about 20-25 min). [mine 28 Nov, Pat's TTE idea] after a 20-25 min warm-up (3 x 1 min at about 105%), hold the FTP set on 1 Dec on the Stages (resistance or dynamic mode, gradient feel 0%, fan 3, no ERG), seated, 85-95 rpm, until he cannot hold FTP - 5 W for 30 s or until 60 min; note the time and RPE every 10 min. Reading: under 30 min = FTP too high (about -3%); 30-45 min = FTP right, TTE short (typical for his level); 45-60 min = FTP right, TTE good; 60 min at RPE 8 or less = FTP +2-3%. Only if the century was ridden on 6 Dec (a century on 13 Dec the day after is out); run Wed 9 Dec (3 days before: guard window kept); Thu 10 Dec lightened.
 
 **Sun 13.12. Long outdoor ride 80-110 km (the century if 6 Dec did not happen)** (sketch)
 

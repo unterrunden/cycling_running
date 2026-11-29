@@ -319,6 +319,12 @@ def main():
         check("meter_compare 26 Nov (v1.17): lag path through the MyWhoosh freezes (27 s in the 10-min all-out, about 222 s at the end); Stages 232.3 W, KICKR about 223.5 W",
               abs(w["ref_w"] - 232.3) < 0.2 and 222.5 < w["other_w"] < 224.5 and r["lag"][1500] == 27 and abs(r["lag"][-1] - 222) <= 2,
               "Stages %.1f, KICKR %.1f W, lag %d / %d s" % (w["ref_w"], w["other_w"], r["lag"][1500], r["lag"][-1]))
+        g28, k28 = find("tests/28_11_garmin.fit"), find("tests/28_11_kickr.fit")
+        if g28 and k28:
+            r28 = cp.meter_compare(g28, k28, windows=[(600, 1800)], show=False); w28 = r28["windows"][0]
+            check("meter_compare 28 Nov: a ride held at 130 W in ERG flags the alignment as unreliable (r < 0.45) while 26 Nov is clean (r > 0.55); window: Stages 131.2 W, KICKR 129.4 W",
+                  r28["align_r"] < 0.45 and r["align_r"] > 0.55 and abs(w28["ref_w"] - 131.2) < 0.3 and abs(w28["other_w"] - 129.4) < 0.3,
+                  "r %.2f / %.2f; Stages %.1f, KICKR %.1f W" % (r28["align_r"], r["align_r"], w28["ref_w"], w28["other_w"]))
         kk, f = cp.pd_power_law(600, 232.3, 3600, 175.1)
         check("pd_power_law / pd_predict (v1.17): 10 / 60 min give k -0.158 and 20 min 208 W; CFG CP 185 / W' 28 kJ give 10 min 231.7 W",
               abs(kk + 0.158) < 0.001 and abs(float(f(1200)) - 208.2) < 0.2 and abs(float(cp.pd_predict(600)) - 231.7) < 0.1,
@@ -393,6 +399,14 @@ def main():
         check("segments (22 Nov): 21 Nov Erp-Friesheim 303 s / 156 W and Knallgas runter 62 s (Strava 303 s / 156.3 W, 62 s); Romersprint ridden in reverse = no effort",
               len(e3) == 1 and abs(e3[0]["time_s"] - 303) <= 1 and abs(e3[0]["w"] - 156.3) < 1.5 and len(e4) == 1 and abs(e4[0]["time_s"] - 62) <= 1 and not e5,
               "%s / %s / %d" % ([(round(e["time_s"]), round(e["w"], 1)) for e in e3], [round(e["time_s"]) for e in e4], len(e5)))
+        if not all(k in seg for k in (33751405, 18071374)): return skip("segments v1.6", "the 28 Nov 'ridden' segments are not in segments.json")
+        ld = lambda d: (lambda raw: st._from_fit_bytes(gzip.decompress(raw) if ride(d).endswith(".gz") else raw))(open(ride(d), "rb").read())
+        a6 = {"19978540202": ld("2026-08-31"), "20299767791": ld("2026-09-23"), "19698991173": ld("2026-08-11")}
+        e6 = st.find_efforts(a6, seg[33751405]["ref"]); e7 = st.find_efforts(a6, seg[18071374]["ref"])
+        e7k = [e for e in e7 if e["key"] not in seg[18071374].get("exclude_keys", [])]
+        check("segments v1.6 (28 Nov): L264 Full run to Kreisel 661 s with a stop, elapsed-based 144-145 W (Strava 144 W); Up to Hürthpark 2 passes, 1 after 'exclude_keys' (116 s, as Strava)",
+              len(e6) == 1 and e6[0]["time_s"] == 661 and 143.5 < e6[0]["w_el"] < 146 and len(e7) == 2 and len(e7k) == 1 and e7k[0]["time_s"] == 116 and seg[18071374]["status"] == "ridden",
+              "%s / %d -> %s" % ([(e["time_s"], round(e["w_el"], 1)) for e in e6], len(e7), [e["time_s"] for e in e7k]))
     guarded(segments)
 
     def tools_v3():

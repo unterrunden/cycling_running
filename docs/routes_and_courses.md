@@ -1,4 +1,4 @@
-# Routes and courses: Pat (cycling + running), status 23 Nov 2026, chat 4
+# Routes and courses: Pat (cycling + running), status 29 Nov 2026
 
 Purpose: one place where Claude finds every route Pat uses, sorted by purpose, so a route can be picked for a session. New routes are analysed with `routes_tool.py` (GitHub repo) and added with the template at the end.
 
@@ -21,20 +21,21 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 ### Files
 - GPX formats [Pat, 7 Nov]: komoot's own export works only for routes inside his unlocked area (Rhein-Erft-Kreis); routes starting outside it are exported with a third-party tool, which writes route points (`<rtept>`, creator "komootGPXport") instead of track points. `routes_tool.py` reads both.
 - [21 Nov] Recorded rides on roads not in the zip get an entry from the Strava GPX of the ride (the planned route file, if there is one, replaces it later).
+- [28 Nov] Current routes zip: all_routes_28_11.zip = everything in all_routes_22_11.zip (older entries still name that zip) plus C31-C33 and U5-U7 (40 entries); the 22 Nov zip can go from the repo.
 - [22 Nov] The komoot connector (route details plus a GPX link) works for Pat's tours by ID, but its GPX is simplified and trimmed (C30: 82.9 km with the start 1.1 km from home, vs 85.2 km in Pat's export; C29: 56.7 vs komoot's 58.7 km): good for distance, elevation and a first look, not for the geometry of an entry. Use Pat's own export.
 
 ## How to pick a route (selection guide)
 | Session | Routes | What the route must offer |
 |---|---|---|
-| Z2 endurance ride (60-90 km at weekends) | C10, C11, C14, C15, C17, C29 (ridden 21 Nov, many corners), C30 (86 km, ridden 22 Nov); shorter: C8, C9, C24; Strava S routes | Flat to rolling, few stops, climbs under about 5% |
-| First 100 km | C27 (century, Pat's plan for 29 Nov); alternatives C25 (flatter), C16 (hillier) | Mostly flat, fuel and water stops, home before dusk |
-| Steady state 10-30 min | C28 (km 21.5-32.9 S stretch and the following legs), C21 / C22 (17.7-18 km straight), C1 south stretch (10.7 km), C2 (11.7 km), C23 (10.2 and 9.5 km legs), C19, C17 (21 km), C14 (15.7 km), C10 (12.6 km) | 10+ km with at most 1-2 gentle direction changes and no traffic lights; constant slope is a plus |
+| Z2 endurance ride (60-90 km at weekends) | C10, C11, C14, C15, C17, C29 (ridden 21 Nov, many corners), C30 (86 km, ridden 22 Nov); shorter: C8, C9, C24, C32, C33 (the last three start about 11 km from home); Strava S routes | Flat to rolling, few stops, climbs under about 5% |
+| First 100 km | C27 (century, Pat's plan, now Sun 6 Dec, provisional; fallback 13 Dec); alternatives C25 (flatter), C16 (hillier) | Mostly flat, fuel and water stops, home before dusk |
+| Steady state 10-30 min | C33 (8.6 / 8.0 km straights) and C32 (6.7 / 6.2 km), just south of Lechenich; C28 (km 21.5-32.9 S stretch and the following legs), C21 / C22 (17.7-18 km straight), C1 south stretch (10.7 km), C2 (11.7 km), C23 (10.2 and 9.5 km legs), C19, C17 (21 km), C14 (15.7 km), C10 (12.6 km) | 10+ km with at most 1-2 gentle direction changes and no traffic lights; constant slope is a plus |
 | 60-min test outdoors | C28 from about km 17 (ends about km 47-48) | 30-31 km with few turns, wind roughly cancelling |
 | 20-min test outdoors (the trainer is preferred) | C2 or C21 in any wind; the C1 south stretch in calm air or a headwind | About 9.5-12 km without interruptions (8 km into a 10 km/h headwind, 12 km with a 10 km/h tailwind) |
 | 4DP | C1 | Straights for the sprints, 5 min and 20 min, about 1 km for the final minute, the big chainring |
 | Short hard intervals (1-3 min) | C7 (Hessenweg) | Quiet, straight, both directions usable |
-| Climbs / torque | C6 segments; C26 for longer climbs | Steep ones (9-14%) need low gearing: 34x34 is the lowest |
-| Easy run | U1, U2, U3, U4 (roads are fine too) | No large intersections, traffic lights or other interruptions, no long steep climbs |
+| Climbs / torque | C6 segments; C26 and C31 (Rureifel, about 1000 m; C31 has about 0.8 km at about 14%) for longer climbs | Steep ones (9-14%) need low gearing: 34x34 is the lowest |
+| Easy run | U1, U2, U3, U4, U6, U7 (roads are fine too); U5 = the run home from the Schlosspark | No large intersections, traffic lights or other interruptions, no long steep climbs |
 | Hard run / 5K | U1 (Schlosspark) | Flat, no stops, loop or out-and-back with a gentle turn |
 
 ## CYCLING
@@ -202,8 +203,8 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Refills [mine; OSM via Nominatim, 22 Nov; verify the Sunday hours]: JET, Nideggener Straße 175, Düren-Rölsdorf (km 39.2, 20 m off; Pat's waypoint; Sun 08-23 h); PM Friedrich-Ebert-Platz, Düren (km 37.0, 32 m, 24/7); Westfalen, Nikolaus-Otto-Straße, Düren-Kreuzau (km 41.4, 56 m; 05:30-21 h / 24/7); Markant Distelrath (km 35.1, 26 m); Total Morschenich (km 33.8, 30 m, 24/7). Earlier: Aral Bahnhofstraße 57, Hochkirchen/Nörvenich (km 23.8, 170 m); Aral Liblar (km 8.3). Later top-ups: Aral Bonner Straße 70, Weilerswist (km 74.4, 52 m, 24/7), Shell Parkallee 3, Weilerswist (km 74.5, 110 m), Shell Vorgebirgsstraße 97, Heimerzheim (km 81.2, 39 m), Shell Bonn-Brühler-Straße 6, Merten (km 90.2, 31 m), PM Pingsdorfer Straße 51, Brühl (km 96.8, 24/7).
 - Segments on it [23 Nov, `segments_tool.on_route`, start km]: in riding direction Erp-Friesheim 64.7, L33 ost 70.2, Knallgas runter 88.7 (the Rösberg descent), Ortsschildsprint Brühl City 94.6; in reverse Kierberger Sprint 0.9, Liblarer->Bleibtreu See 5.5, Erdbeer-Radweg 11.4, Nörvenich 6k TT 20.7, Nörvenich 5km TT 22.2, Kurfürsten Sprint and Kurfürsten Sprint lang 99.3.
 - Overlap [mine, points within 40 m of the other routes in the zip]: 66% (C30 31%, C25 31%, C29 25%, C1 24%); not on any of them: km 22.3-49.6 (most of the stretch from Nörvenich via Düren to the Kreuzau side), km 61.3-63.3 and km 85.0-88.2 (the Ville above Rösberg).
-- [Pat] The current plan for the first 100 km ride; he may adjust it. [Pat, 6 Nov] Planned for Sun 29 Nov (all weekends possible, Sundays preferred); sunset 16:32 on 29 Nov (civil dusk 17:10).
-- [plan, 23 Nov] Week 3, Sun 29 Nov: start 11:00-11:30 (11:45 at the latest), Stages 115-125 W (cap 135) evenly, no segment efforts, refill at the JET Rölsdorf; clock checks: km 25 by 13:00, leave the refill by 13:40 (coach_notes.md section 7). Sat 28: reconnaissance of km 80-100.
+- [Pat] The current plan for the first 100 km ride; he may adjust it. [Pat, 6 Nov] Planned for Sun 29 Nov (all weekends possible, Sundays preferred); [Pat 28 Nov] moved to Sun 6 Dec (provisional; Thursday's forecast decides; fallback Sun 13 Dec); sunset 16:28 on 6 Dec, 16:26 on 13 Dec.
+- [plan, 23 Nov; for 29 Nov, superseded: the plan for 6 Dec is in coach_notes.md section 7] Week 3, Sun 29 Nov: start 11:00-11:30 (11:45 at the latest), Stages 115-125 W (cap 135) evenly, no segment efforts, refill at the JET Rölsdorf; clock checks: km 25 by 13:00, leave the refill by 13:40 (coach_notes.md section 7). Sat 28: reconnaissance of km 80-100.
 - Earlier versions of the tour: 5 Nov (101.4 km, +312 m, the reverse order: up the Ville first, out on the southern line, back on the northern one, refill Aral Nörvenich at km 77, furthest point 30.3 km from home at km 59.3); 22 Nov (100.0 km, the reversed order with two waypoint spurs, refill at km 38.0).
 - Status: not ridden as a whole yet; parts were ridden on C30, C29 and C1.
 
@@ -226,7 +227,21 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Geometry: 68 sharp turns (0.61/km); longest straights 18.5 km WSW (243°, +0.9%, km 20.1-38.6), 10.9 km NNE (24°, km 99.6-110.5), 8.3 km NNE (km 83.9-92.2). Main climbs: km 40.5 (2.4 km, +108 m), km 43.5 (1.6 km, +68 m), km 45.6 (1.7 km, +73 m), km 53.9 (4.3 km, +226 m).
 - Wind (18.5 km straight): south = quartering headwind, west = headwind on the way out; downwind home.
 - Good for: a long hilly ride with real climbs. [mine] Better after the first 100 km than before it.
+- [mine 28 Nov, tentative] The highest point (512 m near 50.615 N, 6.439 E) is about where the Kermeter direttissima segment tops out (513 m; Heimbach, far-away list in claude/segments.md), so the km 53.9 climb is probably on or near it.
 - Status: new on 5 Nov 2026, not ridden yet.
+
+#### C31: Road cycling 120km (komoot tour 3409018165; Pat's GPX of 28 Nov, route export via the third-party tool)
+- Type: loop from home, 119.3 km (komoot 119.4 km), +1010/-1012 m by my smoothing (komoot +1085 m; one 26 m single-point elevation spike at km 53.3 sits on a real steep ramp), steepest 500 m +15.7%, highest point 424 m (km 48.7, at Schmidt); furthest point 39.3 km from home (route km 49.1, about 50.667 N, 6.411 E).
+- Distance from home [mine, straight line, route km : km]: 0:0, 10:8, 20:15, 30:24, 40:33, 50:39, 60:35, 70:31, 80:24, 90:16, 100:12, 110:8.
+- Geometry: 74 sharp turns (0.62/km); longest straights 9.5 km WSW (243°, +1.4%, km 31.3-40.8), 9.3 km ENE (60°, -0.8%, km 69.9-79.2), 9.0 km ENE (62°, km 81.5-90.5), 8.8 km ESE (107°, km 92.4-101.2).
+- Climbs [mine; komoot elevations]: km 42.6: 6.1 km +242 m (4.0%, 182 -> 424 m, steepest 500 m 7.7%); km 53.1: 1.9 km +143 m (7.5%, 226 -> 369 m) with about 0.8 km at about 14% (km 53.2-54.0, 232 -> 343 m in the raw points; steepest 500 m 15.7%); km 63.0: 3.2 km +169 m (5.3%, 155 -> 324 m, steepest 500 m 8.4%); km 73.4: 0.8 km +34 m.
+- Segments [mine, tentative: length, grade and top match, but these to-do segments have no geometry yet]: the km 42.6 climb looks like 'schmidt ganz und gar' (6.58 km, 4.0%, up to 415 m) and the km 53.1 climb ends at 369 m like 'Grillhütte Scheidbaum Climb' (2.22 km, 7.7%, 197-369 m). Tracked segments on it (`segments_tool.on_route`, start km): Erp-Friesheim 93.1, L33 ost 98.0, Knallgas runter 109.0 (the Rösberg descent), Ortsschildsprint Brühl City 114.7; in reverse Kierberger Sprint 0.9, Liblarer->Bleibtreu See 5.2, Seestrasse 6.5, Bonnstraße Climb 116.2.
+- Power on the steep ramp [mine, physics at 68 kg]: at 14% 130 W gives about 4.7 km/h (37 rpm on 34x34), 180 W 6.5 km/h (52 rpm), 200 W 7.2 km/h (57 rpm), so about 6.5-7.5 min at 180-200 W (threshold or above), or walking: not compatible with a Z2 cap. The 7.5% average at 130-150 W is about 8.4-9.6 km/h (67-76 rpm), the 4% climb about 13.7-15.4 km/h.
+- Wind (9.5 km WSW leg): west = headwind out, and the ENE legs bring him home downwind; south = quartering headwind out.
+- Time [mine, model factor 1.046 from flat rides]: about 5:36 h moving at 120 W calm (5:29 at 125 W, 5:43 at 115 W) plus stops. In December (sunset 16:26-16:28) that means starting by about 10:30-10:45; at 300-424 m the Eifel is a few degrees colder than home (frost and ice in winter).
+- Overlap [mine, `routes_tool.route_overlap`]: 67% on known routes (best 111km 32%, century 25%); new: km 48.5-74.3 (the Eifel part) and short pieces at km 8.4-11.5, 19.9-22.2, 80.4-81.5, 103.7-108.3.
+- Good for: a hilly long ride and the Rureifel climbs (spring on, or a mild dry winter day). [mine] After the first 100 km; not a base-phase Z2 ride (the 14% ramp and about 30 min of climbing at 4% need tempo to threshold power).
+- Status: new on 28 Nov 2026 (Pat), not ridden yet; in all_routes_28_11.zip.
 
 #### C18: Road ride 150km (komoot tour 3214003257)
 - Type: loop from home, 150.1 km, +847/-852 m, steepest 500 m +9.7%, highest point 511 m (some elevation spikes in the komoot data).
@@ -250,6 +265,27 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Wind (8.4 km straight): south = crosswind, west = tailwind.
 - Good for: a flat endurance loop (about 72 km with the ride there and back).
 - Status: new on 5 Nov 2026, not ridden yet.
+
+#### C32: 38 km loop (komoot tour 3409210047; Pat's GPX of 28 Nov)
+- Type: loop away from home, 38.0 km, +70/-71 m by my smoothing (komoot +93 m), steepest 500 m +2.2%, highest point 141 m; start 50.7900 N, 6.7555 E, just south of Lechenich [Pat] (11.4 km WSW of home in a straight line), the same start as C33.
+- Geometry: 14 sharp turns (0.37/km); longest straights 6.7 km ENE (77°, km 25.1-31.8), 6.2 km NW (324°, km 12.5-18.7), 4.6 km SW (215°, +0.7%, km 0-4.6), 3.7 km W (263°, km 6.0-9.7).
+- Wind (6.7 km ENE leg): south = crosswind, west = tailwind; the W and SW legs at the start go into a west wind.
+- Overlap [mine]: 87% on known routes (Road cycling 86km 51%, 100km 3 28%, century 25%, C24 24%); new only at the start and the end (km 0-3.3, 36.6-38.0). Segments on it: Nörvenich 5km TT (km 26.5, forward).
+- [Pat 29 Nov] Both C32 and C33 start just south of Lechenich, close enough to reach quickly for a time trial or an intense session there; no route from home to the start yet (just the loops).
+- Time [mine]: about 1:32 h moving at 120 W calm; the ride to the start and back comes on top (by road probably 2 x 12-14 km [mine, not routed]).
+- komoot sport type: touring bicycle (not road bike), so komoot may have chosen paths; Pat checks routes himself.
+- Good for: a flat, quiet loop; [Pat] time trials or intense sessions near Lechenich; the 6.2-6.7 km straights suit steady-state blocks.
+- Status: new on 28 Nov 2026 (Pat), not ridden yet; in all_routes_28_11.zip.
+
+#### C33: 50 km loop 2 (komoot tour 3409219686; Pat's GPX of 28 Nov)
+- Type: loop away from home, 50.1 km, +97/-98 m by my smoothing (komoot +124 m), steepest 500 m +2.2%, highest point 164 m; start 50.7900 N, 6.7551 E, just south of Lechenich [Pat] (11.5 km WSW of home), the same start as C32.
+- Geometry: 19 sharp turns (0.38/km); longest straights 8.6 km E (81°, km 35.2-43.8), 8.0 km NNW (332°, km 18.1-26.1), 5.3 km WNW (303°, km 10.1-15.4), 4.7 km SW (215°, km 0-4.7).
+- Wind (8.6 km E leg): south = crosswind, west = tailwind; the WNW leg goes into a west wind.
+- Overlap [mine]: 61% on known routes (century 27%, 100km 3 25%, the 20 / 30 km uninterrupted routes 15% each; under 15% on C24 despite the similar name); new stretches km 0-3.3, 5.3-6.8, 7.3-10.0, 18.1-19.2, 25.1-28.2, 30.3-33.1, 33.4-37.1, 48.6-50.1. Segments on it: Nörvenich 5km TT (km 38.5, forward).
+- Time [mine]: about 2:02 h moving at 120 W calm, plus the ride to the start and back.
+- komoot sport type: touring bicycle (as C32).
+- Good for: a flat loop with two 8 km straights: [Pat] time trials or intense sessions near Lechenich, steady state.
+- Status: new on 28 Nov 2026 (Pat), not ridden yet; in all_routes_28_11.zip.
 
 ### Intervals and segments
 
@@ -323,6 +359,23 @@ Starred in Strava in August (18) and September (1); all start at or near home ex
 - Loop from home, 10.0 km, +72/-78 m, steepest 500 m +4.6%; 16 sharp turns, longest straight 1.6 km.
 - [Pat] Roads to the forest/lake area, then gravel paths, then roads and paved paths back home.
 - Good for: a 10 km run from the door.
+
+### U5: Schlosspark to home (komoot tour 3406189727; Pat's file 'schlosspark_to_home_walkrun.gpx' of 25 Nov)
+- One way from the Schlosspark (start 50.8247 N, 6.9120 E, by the U1 loop) home via the Nord-Süd-Weg: 3.14 km, +24/-2 m, steepest 500 m +3.4%, 4 sharp turns, longest straight 1.3 km NNW (+1.6%); 86% of it is on no other course.
+- Good for: the run home after U1 laps (the Schlosspark closes at 17:00 from November to February [Pat 25 Nov]).
+- Status: run on 25 Nov 2026 (5 laps of U1, then home: 8.85 km in total).
+
+### U6: Heider Bergsee 7.5 km loop (komoot tour 3409184985; Pat's GPX of 28 Nov)
+- Loop, 7.50 km, +35/-35 m by my smoothing (komoot +44 m), steepest 500 m +2.2%, highest point 116 m; start 50.8310 N, 6.8718 E (2.1 km from home in a straight line, the U3 start area); 12 sharp turns (1.6/km), longest straight 1.7 km W.
+- Overlap [mine]: 95% on U7, about 70% on U3 and 67% on U2: the same forest and lake paths.
+- Good for: an easy or long run with small ups and downs and no closing time; in winter daylight is the limit (sunset about 16:26-16:32 in December [mine]).
+- Status: new on 28 Nov 2026 (Pat), not run yet; in all_routes_28_11.zip.
+
+### U7: Heider Bergsee 8.75 km loop (komoot tour 3409186745; Pat's GPX of 28 Nov)
+- Loop, 8.76 km, +35/-35 m by my smoothing (komoot +44 m), steepest 500 m +2.2%, highest point 116 m; start 50.8310 N, 6.8710 E (2.2 km from home); 14 sharp turns (1.6/km), longest straight 1.1 km NNW.
+- U6 plus a 1.5 km extension (km 4.1-5.6, the only stretch not on U2, U3 or U6); 59% on U2, 58% on U3.
+- Good for: the long-run build without the park's closing time (as U6).
+- Status: new on 28 Nov 2026 (Pat), not run yet; in all_routes_28_11.zip.
 
 ## Template for new routes
 ```

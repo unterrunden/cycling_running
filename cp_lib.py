@@ -37,8 +37,9 @@ CFG = dict(ftp=175.0,                                                 # planning
                                                                           # studies put CP 3-6% above FTP (Karsten 2021: +7 W; 2021 IJES: +16 W); the 10-min all-out of
                                                                           # 26 Nov (232.3 W) needs W' 28.4 kJ at CP 185. Until 26 Nov predictions used CP = FTP 175 / W' 20 kJ
                                                                           # and forecast 208 W for that 10 min (-10%).
-           wprime_icu=24000.0)                                            # W' for intervals.icu, whose W'bal uses the FTP (175) as CP and the integral model: the 26 Nov
+           wprime_icu=25000.0)                                            # W' for intervals.icu, whose W'bal uses the FTP (175) as CP and the integral model: the 26 Nov
                                                                           # 10 min needs 24.3 kJ there (wprime_needed(P, 175)['integral'])
+                                                                          # [29 Nov] Pat set 25000 J (preliminary); recomputed on the whole tests/26_11_garmin.fit: 24.1 / 22.0 / 19.8 kJ at FTP 175 / 180 / 185
 G = 9.81
 
 
@@ -965,11 +966,13 @@ def hr_zone_optimise(win, ftp, z1=133, grid=((140, 152), (152, 166), (166, 182))
 
 
 # ----------------------------------------------------------------------------- METERS (v1.17)
-def align_monotone(ref_p, other_p, lag_range=(-300, 400), win=90, step=30, min_sd=3.0):
+def align_monotone(ref_p, other_p, lag_range=(-300, 400), win=90, step=30, min_sd=3.0, return_quality=False):
     """Lag path that maps a second recording onto a reference: other index = ref index - lag. Lags are found per window (win s, every
     step s) by correlating power, then a dynamic programme picks the best path whose lag never decreases (a MyWhoosh timer freeze only
     ever adds lag; lesson 19). Windows with flat power (SD < min_sd) count as neutral. Returns an int array (one lag per ref second).
-    26 Nov: 0-6 s in the warm-up, 19 s by min 17.5, 27 s through the 10-min all-out, 29 s at its end, 222 s after the app switches."""
+    26 Nov: 0-6 s in the warm-up, 19 s by min 17.5, 27 s through the 10-min all-out, 29 s at its end, 222 s after the app switches.
+    return_quality=True also returns the median best correlation of the non-flat windows: below about 0.45 the path is noise (17 Nov 0.34, 28 Nov 0.19; clean rides 0.52-0.65) (28 Nov: a ride
+    held at 130 W in ERG has no structure to align, the path wandered to 390 s); then compare window averages only."""
     from numpy.lib.stride_tricks import sliding_window_view as swv
     a = np.nan_to_num(np.asarray(ref_p, float)); b = np.nan_to_num(np.asarray(other_p, float)); n = len(a)
     lags = np.arange(lag_range[0], lag_range[1]); starts = np.arange(0, max(1, n - win), step)
@@ -993,7 +996,8 @@ def align_monotone(ref_p, other_p, lag_range=(-300, 400), win=90, step=30, min_s
     for si in range(len(starts) - 1, 0, -1): path.append(B[si, path[-1]])
     L = lags[path[::-1]]                                          # a freeze is a step: each second takes the lag of the nearest window centre
     idx = np.clip(np.round((np.arange(n) - win / 2) / step).astype(int), 0, len(L) - 1)
-    return L[idx].astype(int)
+    best = S.max(axis=1); q = float(np.median(best[best > 0])) if (best > 0).any() else 0.0
+    return (L[idx].astype(int), q) if return_quality else L[idx].astype(int)
 
 
 def meter_compare(ref_fit, other_fit, windows=(), bands=(0, 100, 125, 150, 175, 200, 250, 400, 1500), block_s=30, show=True):
@@ -1011,7 +1015,7 @@ def meter_compare(ref_fit, other_fit, windows=(), bands=(0, 100, 125, 150, 175, 
     for ts, pw, cd in r:
         i = int((ts - t0).total_seconds()); P[i] = np.nan if pw is None else pw; C[i] = np.nan if cd is None else cd
     q = np.array([np.nan if x[1] is None else x[1] for x in o], float)       # other in its own record order (its clock is unreliable)
-    lag = align_monotone(P, q); j = np.arange(n) - lag; ok = (j >= 0) & (j < len(q)); K = np.full(n, np.nan); K[ok] = q[j[ok]]
+    lag, align_r = align_monotone(P, q, return_quality=True); j = np.arange(n) - lag; ok = (j >= 0) & (j < len(q)); K = np.full(n, np.nan); K[ok] = q[j[ok]]
     jumps = [(int(i), int(lag[i - 1]), int(lag[i])) for i in range(1, n) if lag[i] != lag[i - 1]]
     rows = []
     for b in range(0, n - block_s, block_s):
@@ -1027,9 +1031,10 @@ def meter_compare(ref_fit, other_fit, windows=(), bands=(0, 100, 125, 150, 175, 
     for a_, b_ in windows:
         x, y = P[a_:b_], K[a_:b_]; ws.append(dict(start_s=a_, end_s=b_, ref_w=float(np.nanmean(x)), other_w=float(np.nanmean(y)),
                                                   ratio=float(np.nanmean(y) / np.nanmean(x)), lag=(int(lag[a_]), int(lag[b_ - 1]))))
-    res = dict(ref=P, other=K, cad=C, lag=lag, jumps=jumps, bands=bt, windows=ws)
+    res = dict(ref=P, other=K, cad=C, lag=lag, jumps=jumps, bands=bt, windows=ws, align_r=align_r)
     if show:
-        print("lag path (other index = ref index - lag): start %d s, end %d s, %d steps" % (lag[0], lag[-1], len(jumps)))
+        print("lag path (other index = ref index - lag): start %d s, end %d s, %d steps; alignment quality r %.2f%s" % (lag[0], lag[-1], len(jumps), align_r,
+              "" if align_r >= 0.45 else " -> UNRELIABLE (flat / ERG power): use the window averages only, not the lag path or 1-s comparisons"))
         for x in bt: print("  %4d-%4d W  n %3d  Stages %6.1f  KICKR %6.1f  ratio %.3f  cad %3.0f" % (x["lo"], x["hi"], x["n"], x["ref_w"], x["other_w"], x["ratio"], x["cad"]))
         for w in ws: print("  window %d-%d s: Stages %.1f W, KICKR %.1f W, ratio %.4f, lag %d-%d s" % (w["start_s"], w["end_s"], w["ref_w"], w["other_w"], w["ratio"], *w["lag"]))
     return res

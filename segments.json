@@ -1,6 +1,6 @@
 {
- "version": 3,
- "asof": "2026-11-22",
+ "version": 4,
+ "asof": "2026-11-29",
  "rider_kg": 56.0,
  "meter": "Stages left-only (outdoor); values are on the Stages scale",
  "tracking": {
@@ -127,7 +127,15 @@
     "km": 1.57,
     "src_start_utc": 1790516953.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 173,
+     "tied": false,
+     "athletes": 4212
+    }
+   ]
   },
   {
    "id": 38595955,
@@ -209,7 +217,15 @@
     "km": 0.557,
     "src_start_utc": 1790520062.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 9,
+     "tied": false,
+     "athletes": 202
+    }
+   ]
   },
   {
    "id": 41002017,
@@ -291,7 +307,15 @@
     "km": 1.165,
     "src_start_utc": 1790525425.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 26,
+     "tied": false,
+     "athletes": 3293
+    }
+   ]
   },
   {
    "id": 13203814,
@@ -373,7 +397,15 @@
     "km": 1.272,
     "src_start_utc": 1790524090.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 555,
+     "tied": false,
+     "athletes": 4338
+    }
+   ]
   },
   {
    "id": 30701495,
@@ -455,7 +487,15 @@
     "km": 1.552,
     "src_start_utc": 1786463049.0,
     "method": "elevation + effort count (no power on the PR ride); Strava list of 20 Aug excludes the alternative"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 6,
+     "tied": false,
+     "athletes": 31
+    }
+   ]
   },
   {
    "id": 14456798,
@@ -537,7 +577,15 @@
     "km": 0.484,
     "src_start_utc": 1790521648.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 26,
+     "tied": false,
+     "athletes": 1579
+    }
+   ]
   },
   {
    "id": 6678444,
@@ -619,7 +667,15 @@
     "km": 0.564,
     "src_start_utc": 1790517848.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 25,
+     "tied": false,
+     "athletes": 239
+    }
+   ]
   },
   {
    "id": 42273304,
@@ -701,7 +757,15 @@
     "km": 0.746,
     "src_start_utc": 1790527725.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1,
+     "tied": true,
+     "athletes": 473
+    }
+   ]
   },
   {
    "id": 27969520,
@@ -783,7 +847,15 @@
     "km": 0.777,
     "src_start_utc": 1792251822.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 26,
+     "tied": false,
+     "athletes": 78
+    }
+   ]
   },
   {
    "id": 8001608,
@@ -865,7 +937,15 @@
     "km": 0.934,
     "src_start_utc": 1791475451.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 102,
+     "tied": false,
+     "athletes": 2371
+    }
+   ]
   },
   {
    "id": 10822662,
@@ -947,7 +1027,15 @@
     "km": 1.802,
     "src_start_utc": 1790089167.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2237,
+     "tied": false,
+     "athletes": 4929
+    }
+   ]
   },
   {
    "id": 17867626,
@@ -1029,7 +1117,15 @@
     "km": 7.873,
     "src_start_utc": 1793541139.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 702,
+     "tied": false,
+     "athletes": 1238
+    }
+   ]
   },
   {
    "id": 13164514,
@@ -1111,7 +1207,15 @@
     "km": 1.673,
     "src_start_utc": 1786111268.0,
     "method": "elevation + effort count (4 = Pat's count; PR on the first ride 7 Aug)"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 920,
+     "tied": false,
+     "athletes": 2135
+    }
+   ]
   },
   {
    "id": 8327378,
@@ -1194,7 +1298,15 @@
     "km": 1.901,
     "src_start_utc": 1790950670.0,
     "method": "fingerprint of the PR effort (time, power, cadence, HR avg/max), score 0.4"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1749,
+     "tied": false,
+     "athletes": 7343
+    }
+   ]
   },
   {
    "id": 21410880,
@@ -1277,7 +1389,15 @@
     "km": 0.827,
     "src_start_utc": 1792253079.0,
     "method": "fingerprint (time, power, cadence; no HR), score 1.6, Edge rise +43 m"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 198,
+     "tied": false,
+     "athletes": 1703
+    }
+   ]
   },
   {
    "id": 979311,
@@ -1360,7 +1480,15 @@
     "km": 1.05,
     "src_start_utc": 1792253096.0,
     "method": "fingerprint (time, power, cadence; no HR), score 0.2, Edge rise +50 m"
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 162,
+     "tied": false,
+     "athletes": 1465
+    }
+   ]
   },
   {
    "id": 20763365,
@@ -1376,7 +1504,15 @@
    "cat": null,
    "strava_pr": null,
    "note": "min/max elevation implausible (Pat)",
-   "ref": null
+   "ref": null,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 633
+    }
+   ]
   },
   {
    "id": 12834459,
@@ -1392,7 +1528,15 @@
    "cat": 4,
    "strava_pr": null,
    "note": "",
-   "ref": null
+   "ref": null,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 640
+    }
+   ]
   },
   {
    "id": 26322407,
@@ -1408,7 +1552,15 @@
    "cat": null,
    "strava_pr": null,
    "note": "",
-   "ref": null
+   "ref": null,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 153
+    }
+   ]
   },
   {
    "id": 8704202,
@@ -1429,7 +1581,15 @@
     "grade_x_length_m": 43,
     "elev_diff_m": 43,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 61
+    }
+   ]
   },
   {
    "id": 13840678,
@@ -1450,7 +1610,15 @@
     "grade_x_length_m": 49,
     "elev_diff_m": 49,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 202
+    }
+   ]
   },
   {
    "id": 9512280,
@@ -1471,7 +1639,15 @@
     "grade_x_length_m": 30,
     "elev_diff_m": 30,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 666
+    }
+   ]
   },
   {
    "id": 2112959,
@@ -1492,7 +1668,15 @@
     "grade_x_length_m": 106,
     "elev_diff_m": 106,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 272
+    }
+   ]
   },
   {
    "id": 10985999,
@@ -1513,7 +1697,15 @@
     "grade_x_length_m": 63,
     "elev_diff_m": 64,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 104
+    }
+   ]
   },
   {
    "id": 752100,
@@ -1534,7 +1726,15 @@
     "grade_x_length_m": 166,
     "elev_diff_m": 168,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 4582
+    }
+   ]
   },
   {
    "id": 1557793,
@@ -1555,7 +1755,15 @@
     "grade_x_length_m": 108,
     "elev_diff_m": 108,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 3159
+    }
+   ]
   },
   {
    "id": 9587957,
@@ -1576,7 +1784,15 @@
     "grade_x_length_m": 260,
     "elev_diff_m": 259,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 3120
+    }
+   ]
   },
   {
    "id": 752098,
@@ -1597,7 +1813,15 @@
     "grade_x_length_m": 183,
     "elev_diff_m": 178,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 6158
+    }
+   ]
   },
   {
    "id": 15304012,
@@ -1618,7 +1842,15 @@
     "grade_x_length_m": 69,
     "elev_diff_m": 70,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 1351
+    }
+   ]
   },
   {
    "id": 2212734,
@@ -1639,7 +1871,15 @@
     "grade_x_length_m": 85,
     "elev_diff_m": 84,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 1038
+    }
+   ]
   },
   {
    "id": 793241,
@@ -1660,7 +1900,15 @@
     "grade_x_length_m": 103,
     "elev_diff_m": 103,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 2787
+    }
+   ]
   },
   {
    "id": 7880047,
@@ -1681,7 +1929,15 @@
     "grade_x_length_m": 77,
     "elev_diff_m": 78,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 1035
+    }
+   ]
   },
   {
    "id": 27994416,
@@ -1702,7 +1958,15 @@
     "grade_x_length_m": 77,
     "elev_diff_m": 77,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 12
+    }
+   ]
   },
   {
    "id": 1062584,
@@ -1723,7 +1987,15 @@
     "grade_x_length_m": 52,
     "elev_diff_m": 54,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 2126
+    }
+   ]
   },
   {
    "id": 1778331,
@@ -1744,7 +2016,15 @@
     "grade_x_length_m": 59,
     "elev_diff_m": 60,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 469
+    }
+   ]
   },
   {
    "id": 11772652,
@@ -1765,7 +2045,15 @@
     "grade_x_length_m": 35,
     "elev_diff_m": 35,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 150
+    }
+   ]
   },
   {
    "id": 2145413,
@@ -1786,7 +2074,15 @@
     "grade_x_length_m": 84,
     "elev_diff_m": 85,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 389
+    }
+   ]
   },
   {
    "id": 2341690,
@@ -1807,7 +2103,15 @@
     "grade_x_length_m": 82,
     "elev_diff_m": 82,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 367
+    }
+   ]
   },
   {
    "id": 14357385,
@@ -1822,13 +2126,22 @@
    "elev_diff": 370,
    "cat": 2,
    "strava_pr": null,
-   "note": "Pat: \"ultimate challenge\"; Ahr valley, a long-ride target",
+   "note": "Pat: \"ultimate challenge\"; a long-ride target; Ahr valley, about 40 km from home",
    "ref": null,
    "check": {
     "grade_x_length_m": 367,
     "elev_diff_m": 370,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 31
+    }
+   ],
+   "far": true
   },
   {
    "id": 13395002,
@@ -1916,7 +2229,15 @@
     "grade_x_length_m": 25,
     "elev_diff_m": 26,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 8200,
+     "tied": false,
+     "athletes": 12615
+    }
+   ]
   },
   {
    "id": 7228295,
@@ -2004,7 +2325,15 @@
     "grade_x_length_m": 3,
     "elev_diff_m": 6,
     "consistent": false
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2488,
+     "tied": false,
+     "athletes": 3668
+    }
+   ]
   },
   {
    "id": 27440949,
@@ -2092,7 +2421,15 @@
     "grade_x_length_m": 2,
     "elev_diff_m": 4,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 808,
+     "tied": false,
+     "athletes": 2190
+    }
+   ]
   },
   {
    "id": 17985090,
@@ -2180,7 +2517,15 @@
     "grade_x_length_m": 58,
     "elev_diff_m": 59,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 4301,
+     "tied": false,
+     "athletes": 7576
+    }
+   ]
   },
   {
    "id": 18357516,
@@ -2268,7 +2613,15 @@
     "grade_x_length_m": 2,
     "elev_diff_m": 3,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 527,
+     "tied": false,
+     "athletes": 3466
+    }
+   ]
   },
   {
    "id": 861775,
@@ -2290,7 +2643,15 @@
     "grade_x_length_m": 74,
     "elev_diff_m": 75,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 4924
+    }
+   ]
   },
   {
    "id": 18864527,
@@ -2312,7 +2673,15 @@
     "grade_x_length_m": 16,
     "elev_diff_m": 16,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 5173
+    }
+   ]
   },
   {
    "id": 34919991,
@@ -2334,29 +2703,15 @@
     "grade_x_length_m": 50,
     "elev_diff_m": 50,
     "consistent": true
-   }
-  },
-  {
-   "id": 4712252,
-   "name": "Wand von Merten",
-   "place": "Bornheim",
-   "status": "todo",
-   "km": 0.73,
-   "gain_m": null,
-   "grade_pct": 7.4,
-   "elev_lo": 95,
-   "elev_hi": 151,
-   "elev_diff": 55,
-   "cat": null,
-   "strava_pr": null,
-   "note": "Strava gain shows 0 (Pat: '0 (?)'); [mine, tentative] probably Sommersberg from Merten (climbfinder: 0.9 km, 7.4% avg, top 155 m, steepest 100 m 14.1%)",
-   "ref": null,
-   "added": "2026-11-22 (Pat)",
-   "check": {
-    "grade_x_length_m": 54,
-    "elev_diff_m": 55,
-    "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 25
+    }
+   ]
   },
   {
    "id": 28467890,
@@ -2444,7 +2799,15 @@
     "grade_x_length_m": 29,
     "elev_diff_m": 29,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 980,
+     "tied": false,
+     "athletes": 1883
+    }
+   ]
   },
   {
    "id": 3171185,
@@ -2532,7 +2895,15 @@
     "grade_x_length_m": 27,
     "elev_diff_m": 27,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1003,
+     "tied": false,
+     "athletes": 1794
+    }
+   ]
   },
   {
    "id": 32958179,
@@ -2620,7 +2991,15 @@
     "grade_x_length_m": 25,
     "elev_diff_m": 24,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 962,
+     "tied": false,
+     "athletes": 1045
+    }
+   ]
   },
   {
    "id": 4462552,
@@ -2708,7 +3087,15 @@
     "grade_x_length_m": 20,
     "elev_diff_m": 21,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1605,
+     "tied": false,
+     "athletes": 1677
+    }
+   ]
   },
   {
    "id": 10165958,
@@ -2796,7 +3183,15 @@
     "grade_x_length_m": 39,
     "elev_diff_m": 43,
     "consistent": false
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1235,
+     "tied": false,
+     "athletes": 4593
+    }
+   ]
   },
   {
    "id": 14573652,
@@ -2884,7 +3279,15 @@
     "grade_x_length_m": 10,
     "elev_diff_m": 10,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2678,
+     "tied": false,
+     "athletes": 3938
+    }
+   ]
   },
   {
    "id": 7715142,
@@ -2972,7 +3375,15 @@
     "grade_x_length_m": 23,
     "elev_diff_m": 24,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1031,
+     "tied": false,
+     "athletes": 5975
+    }
+   ]
   },
   {
    "id": 41393364,
@@ -3060,7 +3471,15 @@
     "grade_x_length_m": 2,
     "elev_diff_m": 2,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1164,
+     "tied": false,
+     "athletes": 3307
+    }
+   ]
   },
   {
    "id": 17478206,
@@ -3148,7 +3567,15 @@
     "grade_x_length_m": 10,
     "elev_diff_m": 13,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 589,
+     "tied": false,
+     "athletes": 3195
+    }
+   ]
   },
   {
    "id": 17971906,
@@ -3236,7 +3663,15 @@
     "grade_x_length_m": 41,
     "elev_diff_m": 42,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 142,
+     "tied": false,
+     "athletes": 4327
+    }
+   ]
   },
   {
    "id": 31536033,
@@ -3324,7 +3759,15 @@
     "grade_x_length_m": 6,
     "elev_diff_m": 6,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 89,
+     "tied": false,
+     "athletes": 1432
+    }
+   ]
   },
   {
    "id": 40613488,
@@ -3412,7 +3855,15 @@
     "grade_x_length_m": 0,
     "elev_diff_m": 1,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 611,
+     "tied": false,
+     "athletes": 1777
+    }
+   ]
   },
   {
    "id": 9963429,
@@ -3501,7 +3952,15 @@
     "elev_diff_m": 0,
     "consistent": true
    },
-   "track": false
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2908,
+     "tied": false,
+     "athletes": 2923
+    }
+   ]
   },
   {
    "id": 12240283,
@@ -3523,7 +3982,15 @@
     "grade_x_length_m": 17,
     "elev_diff_m": 17,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 399
+    }
+   ]
   },
   {
    "id": 12327935,
@@ -3545,7 +4012,15 @@
     "grade_x_length_m": 12,
     "elev_diff_m": 12,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 288
+    }
+   ]
   },
   {
    "id": 12240330,
@@ -3567,7 +4042,15 @@
     "grade_x_length_m": 35,
     "elev_diff_m": 36,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 168
+    }
+   ]
   },
   {
    "id": 26852206,
@@ -3589,7 +4072,15 @@
     "grade_x_length_m": 44,
     "elev_diff_m": 44,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 114
+    }
+   ]
   },
   {
    "id": 30876139,
@@ -3611,7 +4102,15 @@
     "grade_x_length_m": 27,
     "elev_diff_m": 28,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 276
+    }
+   ]
   },
   {
    "id": 42273230,
@@ -3633,7 +4132,15 @@
     "grade_x_length_m": 0,
     "elev_diff_m": 5,
     "consistent": false
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 44
+    }
+   ]
   },
   {
    "id": 30717355,
@@ -3655,7 +4162,15 @@
     "grade_x_length_m": 7,
     "elev_diff_m": 8,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 432
+    }
+   ]
   },
   {
    "id": 39665688,
@@ -3677,7 +4192,15 @@
     "grade_x_length_m": 8,
     "elev_diff_m": 9,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 327
+    }
+   ]
   },
   {
    "id": 35060694,
@@ -3699,7 +4222,15 @@
     "grade_x_length_m": 1,
     "elev_diff_m": 2,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 859
+    }
+   ]
   },
   {
    "id": 35140485,
@@ -3787,12 +4318,2045 @@
     "grade_x_length_m": 0,
     "elev_diff_m": 1,
     "consistent": true
-   }
+   },
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 3,
+     "tied": false,
+     "athletes": 97
+    }
+   ]
+  },
+  {
+   "id": 35610832,
+   "name": "Rund ums Pumpenhaus",
+   "place": "Brühl",
+   "status": "todo",
+   "km": 1.87,
+   "gain_m": 2,
+   "grade_pct": -0.1,
+   "elev_lo": 100,
+   "elev_hi": 104,
+   "elev_diff": 4,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 5
+    }
+   ]
+  },
+  {
+   "id": 27204940,
+   "name": "Schussgasse komplett",
+   "place": "Bornheim",
+   "status": "todo",
+   "km": 1.4,
+   "gain_m": 114,
+   "grade_pct": 7.9,
+   "elev_lo": 61,
+   "elev_hi": 172,
+   "elev_diff": 111,
+   "cat": 4,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 33
+    }
+   ]
+  },
+  {
+   "id": 15188203,
+   "name": "Grillhütte Scheidbaum Climb",
+   "place": "Heimbach",
+   "status": "todo",
+   "km": 2.22,
+   "gain_m": 172,
+   "grade_pct": 7.7,
+   "elev_lo": 197,
+   "elev_hi": 369,
+   "elev_diff": 172,
+   "cat": 3,
+   "strava_pr": null,
+   "note": "Rureifel, about 37 km from home",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 398
+    }
+   ],
+   "far": true
+  },
+  {
+   "id": 761761,
+   "name": "L15 Climb",
+   "place": "Heimbach",
+   "status": "todo",
+   "km": 4.02,
+   "gain_m": 213,
+   "grade_pct": 5.2,
+   "elev_lo": 182,
+   "elev_hi": 393,
+   "elev_diff": 211,
+   "cat": 3,
+   "strava_pr": null,
+   "note": "Rureifel, about 37 km from home",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 8946
+    }
+   ],
+   "far": true
+  },
+  {
+   "id": 19078605,
+   "name": "Kermeter direttissima",
+   "place": "Heimbach",
+   "status": "todo",
+   "km": 5.94,
+   "gain_m": 308,
+   "grade_pct": 4.9,
+   "elev_lo": 220,
+   "elev_hi": 513,
+   "elev_diff": 293,
+   "cat": 3,
+   "strava_pr": null,
+   "note": "Rureifel (Kermeter), about 37 km from home; gain 308 m > difference 293 m: includes dips",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 509
+    }
+   ],
+   "far": true
+  },
+  {
+   "id": 5318413,
+   "name": "schmidt ganz und gar",
+   "place": "Nideggen",
+   "status": "todo",
+   "km": 6.58,
+   "gain_m": 267,
+   "grade_pct": 4.0,
+   "elev_lo": 150,
+   "elev_hi": 415,
+   "elev_diff": 266,
+   "cat": 3,
+   "strava_pr": null,
+   "note": "Rureifel (up to Schmidt), about 35-40 km from home",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 4167
+    }
+   ],
+   "far": true
+  },
+  {
+   "id": 9951865,
+   "name": "Weidenauerberg climb",
+   "place": "Heimbach",
+   "status": "todo",
+   "km": 0.63,
+   "gain_m": 71,
+   "grade_pct": 10.6,
+   "elev_lo": 306,
+   "elev_hi": 374,
+   "elev_diff": 68,
+   "cat": null,
+   "strava_pr": null,
+   "note": "Rureifel, about 37 km from home",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 6086
+    }
+   ],
+   "far": true
+  },
+  {
+   "id": 24901094,
+   "name": "Roisdorfer Wand",
+   "place": "Bornheim",
+   "status": "todo",
+   "km": 0.36,
+   "gain_m": 19,
+   "grade_pct": 4.8,
+   "elev_lo": 89,
+   "elev_hi": 108,
+   "elev_diff": 19,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 28
+    }
+   ]
+  },
+  {
+   "id": 24533405,
+   "name": "Hühnerbuschweg",
+   "place": "Alfter",
+   "status": "todo",
+   "km": 0.35,
+   "gain_m": 32,
+   "grade_pct": 9.0,
+   "elev_lo": 102,
+   "elev_hi": 134,
+   "elev_diff": 32,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 1215
+    }
+   ]
+  },
+  {
+   "id": 4501591,
+   "name": "Kamelberg",
+   "place": "Bornheim",
+   "status": "todo",
+   "km": 0.39,
+   "gain_m": 34,
+   "grade_pct": 8.6,
+   "elev_lo": 123,
+   "elev_hi": 157,
+   "elev_diff": 34,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 920
+    }
+   ]
+  },
+  {
+   "id": 10059923,
+   "name": "Rodderweg -> Liblarer Str.",
+   "place": "Brühl",
+   "status": "todo",
+   "km": 0.24,
+   "gain_m": 12,
+   "grade_pct": 4.4,
+   "elev_lo": 159,
+   "elev_hi": 171,
+   "elev_diff": 12,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 899
+    }
+   ]
+  },
+  {
+   "id": 35010329,
+   "name": "DER ALTE WEG",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.72,
+   "gain_m": 31,
+   "grade_pct": 4.0,
+   "elev_lo": 91,
+   "elev_hi": 122,
+   "elev_diff": 31,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 113
+    }
+   ]
+  },
+  {
+   "id": 31351728,
+   "name": "Col de Fischenich",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 1.07,
+   "gain_m": 45,
+   "grade_pct": 4.2,
+   "elev_lo": 105,
+   "elev_hi": 150,
+   "elev_diff": 45,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 673
+    }
+   ]
+  },
+  {
+   "id": 32092192,
+   "name": "Fischenich Bf to Zur Krone",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.85,
+   "gain_m": 36,
+   "grade_pct": 4.2,
+   "elev_lo": 85,
+   "elev_hi": 121,
+   "elev_diff": 36,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 54
+    }
+   ]
+  },
+  {
+   "id": 2977711,
+   "name": "Rampe Kendenich",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 1.49,
+   "gain_m": 57,
+   "grade_pct": 3.7,
+   "elev_lo": 106,
+   "elev_hi": 163,
+   "elev_diff": 57,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 819
+    }
+   ]
+  },
+  {
+   "id": 14725370,
+   "name": "Am Haus Broich Climb",
+   "place": "Frechen",
+   "status": "todo",
+   "km": 0.31,
+   "gain_m": 19,
+   "grade_pct": 6.0,
+   "elev_lo": 73,
+   "elev_hi": 91,
+   "elev_diff": 19,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 163
+    }
+   ]
+  },
+  {
+   "id": 3712262,
+   "name": "Lindwenbuschweg Rampe",
+   "place": "Frechen",
+   "status": "todo",
+   "km": 0.31,
+   "gain_m": null,
+   "grade_pct": 4.9,
+   "elev_lo": 88,
+   "elev_hi": 103,
+   "elev_diff": 15,
+   "cat": null,
+   "strava_pr": null,
+   "note": "the street is Lindenbuschweg (Pat); Strava gain 0 (glitch; grade x length about 15 m matches the difference)",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 1883
+    }
+   ]
+  },
+  {
+   "id": 12527051,
+   "name": "Schallmauer",
+   "place": "Frechen",
+   "status": "todo",
+   "km": 0.4,
+   "gain_m": null,
+   "grade_pct": 5.3,
+   "elev_lo": 81,
+   "elev_hi": 102,
+   "elev_diff": 22,
+   "cat": null,
+   "strava_pr": null,
+   "note": "Strava gain 0 (glitch; grade x length about 21 m matches the difference)",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 132
+    }
+   ]
+  },
+  {
+   "id": 19537773,
+   "name": "Villering",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.33,
+   "gain_m": 15,
+   "grade_pct": 4.3,
+   "elev_lo": 71,
+   "elev_hi": 86,
+   "elev_diff": 15,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 41
+    }
+   ]
+  },
+  {
+   "id": 21000176,
+   "name": "Barbara will rauf zum Sportplatz",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.42,
+   "gain_m": 15,
+   "grade_pct": 3.6,
+   "elev_lo": 56,
+   "elev_hi": 71,
+   "elev_diff": 15,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 158
+    }
+   ]
+  },
+  {
+   "id": 32387920,
+   "name": "Hoch zum See",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.51,
+   "gain_m": 19,
+   "grade_pct": 3.6,
+   "elev_lo": 81,
+   "elev_hi": 99,
+   "elev_diff": 19,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 553
+    }
+   ]
+  },
+  {
+   "id": 9852066,
+   "name": "Schizo Hill - Anstieg Otto Maigler See",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.48,
+   "gain_m": 19,
+   "grade_pct": 3.9,
+   "elev_lo": 71,
+   "elev_hi": 90,
+   "elev_diff": 19,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 4605
+    }
+   ]
+  },
+  {
+   "id": 12109528,
+   "name": "Brunnenrampe",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.22,
+   "gain_m": 12,
+   "grade_pct": 5.5,
+   "elev_lo": 79,
+   "elev_hi": 91,
+   "elev_diff": 12,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 1302
+    }
+   ]
+  },
+  {
+   "id": 11791085,
+   "name": "Stumbshoframpe",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.32,
+   "gain_m": 12,
+   "grade_pct": 3.8,
+   "elev_lo": 80,
+   "elev_hi": 93,
+   "elev_diff": 12,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 556
+    }
+   ]
+  },
+  {
+   "id": 35779189,
+   "name": "den Burgpark hoch...",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.81,
+   "gain_m": 8,
+   "grade_pct": 1.0,
+   "elev_lo": 53,
+   "elev_hi": 62,
+   "elev_diff": 8,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 120
+    }
+   ]
+  },
+  {
+   "id": 39345403,
+   "name": "Col de RWÉ",
+   "place": "Hürth",
+   "status": "todo",
+   "km": 0.77,
+   "gain_m": 32,
+   "grade_pct": 4.1,
+   "elev_lo": 93,
+   "elev_hi": 125,
+   "elev_diff": 32,
+   "cat": null,
+   "strava_pr": null,
+   "note": "",
+   "ref": null,
+   "added": "2026-11-28",
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": null,
+     "tied": false,
+     "athletes": 721
+    }
+   ]
+  },
+  {
+   "id": 33705029,
+   "name": "Col de Berrenrath",
+   "place": "Hürth",
+   "status": "ridden",
+   "km": 0.64,
+   "strava_pr": {
+    "time_s": 115,
+    "w": 210,
+    "cad": 83,
+    "hr": 168,
+    "hrmax": 173,
+    "efforts": 1,
+    "date": "2026-09-24",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.872207,
+     50.871936,
+     50.87169,
+     50.871465,
+     50.871203,
+     50.870997,
+     50.870717,
+     50.870471,
+     50.870274,
+     50.870036,
+     50.869755,
+     50.869516,
+     50.869276,
+     50.869025,
+     50.868808,
+     50.868567,
+     50.868332,
+     50.8681,
+     50.867863,
+     50.867626,
+     50.867386,
+     50.867146,
+     50.866891,
+     50.866643,
+     50.866509
+    ],
+    "lon": [
+     6.814677,
+     6.81471,
+     6.814744,
+     6.814773,
+     6.814775,
+     6.814795,
+     6.814834,
+     6.814854,
+     6.814872,
+     6.814903,
+     6.814932,
+     6.814949,
+     6.814969,
+     6.815017,
+     6.815016,
+     6.815025,
+     6.815032,
+     6.815035,
+     6.815037,
+     6.815027,
+     6.814997,
+     6.814971,
+     6.814952,
+     6.814752,
+     6.814554
+    ],
+    "km": 0.645,
+    "src_start_utc": 1790266290.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 28,
+   "grade_pct": 4.4,
+   "elev_lo": 117,
+   "elev_hi": 145,
+   "elev_diff": 28,
+   "cat": null,
+   "note": "",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 5801,
+     "tied": false,
+     "athletes": 11585
+    }
+   ]
+  },
+  {
+   "id": 4165363,
+   "name": "Bonnstraße Climb",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 0.78,
+   "strava_pr": {
+    "time_s": 88,
+    "w": 192,
+    "cad": 78,
+    "hr": 169,
+    "hrmax": 177,
+    "efforts": 5,
+    "date": "2026-09-12",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.821374,
+     50.821083,
+     50.820843,
+     50.820582,
+     50.820301,
+     50.820085,
+     50.819792,
+     50.81958,
+     50.819352,
+     50.819052,
+     50.818825,
+     50.818589,
+     50.818337,
+     50.818081,
+     50.817727,
+     50.817454,
+     50.817186,
+     50.81692,
+     50.816658,
+     50.816304,
+     50.816041,
+     50.815778,
+     50.815467,
+     50.815228,
+     50.814986
+    ],
+    "lon": [
+     6.903654,
+     6.903913,
+     6.904131,
+     6.904367,
+     6.904611,
+     6.904801,
+     6.905067,
+     6.905278,
+     6.905501,
+     6.905793,
+     6.906017,
+     6.906232,
+     6.906411,
+     6.906582,
+     6.90672,
+     6.90679,
+     6.906858,
+     6.906931,
+     6.907003,
+     6.907106,
+     6.907198,
+     6.907262,
+     6.907338,
+     6.907298,
+     6.90738
+    ],
+    "km": 0.775,
+    "src_start_utc": 1789228066.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 0,
+   "grade_pct": 0.1,
+   "elev_lo": 66,
+   "elev_hi": 67,
+   "elev_diff": 1,
+   "cat": null,
+   "note": "misleading title: flat (Pat)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 338,
+     "tied": false,
+     "athletes": 2616
+    }
+   ]
+  },
+  {
+   "id": 8749238,
+   "name": "Liblarer Strasse",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 1.05,
+   "strava_pr": {
+    "time_s": 268,
+    "w": 165,
+    "cad": 67,
+    "hr": 156,
+    "hrmax": 179,
+    "efforts": 1,
+    "date": "2026-09-10",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.824868,
+     50.824446,
+     50.824174,
+     50.824112,
+     50.824056,
+     50.824002,
+     50.823965,
+     50.824043,
+     50.82416,
+     50.824264,
+     50.824385,
+     50.824505,
+     50.824686,
+     50.82458,
+     50.824189,
+     50.823802,
+     50.823439,
+     50.823129,
+     50.822857,
+     50.822615,
+     50.822417,
+     50.822208,
+     50.822011,
+     50.821806,
+     50.821606
+    ],
+    "lon": [
+     6.893795,
+     6.893751,
+     6.893472,
+     6.892841,
+     6.892237,
+     6.891634,
+     6.890999,
+     6.89037,
+     6.889812,
+     6.889221,
+     6.888593,
+     6.888012,
+     6.887164,
+     6.88668,
+     6.886652,
+     6.886632,
+     6.886365,
+     6.88598,
+     6.885602,
+     6.885055,
+     6.884551,
+     6.884016,
+     6.883502,
+     6.882954,
+     6.882462
+    ],
+    "km": 1.047,
+    "src_start_utc": 1789061810.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 57,
+   "grade_pct": 5.4,
+   "elev_lo": 57,
+   "elev_hi": 114,
+   "elev_diff": 57,
+   "cat": null,
+   "note": "15 s stopped inside the PR effort",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 186,
+     "tied": false,
+     "athletes": 367
+    }
+   ]
+  },
+  {
+   "id": 30664183,
+   "name": "Vochemer Climber",
+   "place": "Hürth",
+   "status": "ridden",
+   "km": 0.32,
+   "strava_pr": {
+    "time_s": 62,
+    "efforts": 2,
+    "date": "2026-08-11",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.853636,
+     50.853723,
+     50.853739,
+     50.853746,
+     50.853759,
+     50.853765,
+     50.853775,
+     50.853818,
+     50.853906,
+     50.854005,
+     50.854075,
+     50.854176,
+     50.854273,
+     50.854363,
+     50.854426,
+     50.854523,
+     50.854604,
+     50.854687,
+     50.854759,
+     50.854833,
+     50.854907,
+     50.854981,
+     50.855061,
+     50.855145,
+     50.855145
+    ],
+    "lon": [
+     6.895385,
+     6.895222,
+     6.895026,
+     6.894938,
+     6.894765,
+     6.89453,
+     6.894393,
+     6.894286,
+     6.894159,
+     6.894065,
+     6.894012,
+     6.893917,
+     6.893827,
+     6.89373,
+     6.893662,
+     6.893559,
+     6.89344,
+     6.893338,
+     6.893232,
+     6.893112,
+     6.892991,
+     6.892856,
+     6.892741,
+     6.892623,
+     6.892514
+    ],
+    "km": 0.279,
+    "src_start_utc": 1786463173.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 23,
+   "grade_pct": 6.3,
+   "elev_lo": 91,
+   "elev_hi": 114,
+   "elev_diff": 23,
+   "cat": null,
+   "note": "no power or HR on the PR ride yet (Pat)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 49,
+     "tied": false,
+     "athletes": 389
+    }
+   ]
+  },
+  {
+   "id": 18071374,
+   "name": "Up to Hürthpark",
+   "place": "Hürth",
+   "status": "ridden",
+   "km": 0.38,
+   "strava_pr": {
+    "time_s": 116,
+    "w": 125,
+    "cad": 53,
+    "hr": 146,
+    "hrmax": 170,
+    "efforts": 1,
+    "date": "2026-09-23",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.882485,
+     50.882331,
+     50.882202,
+     50.88202,
+     50.881884,
+     50.881758,
+     50.881625,
+     50.881462,
+     50.881339,
+     50.881214,
+     50.881036,
+     50.880916,
+     50.880762,
+     50.880641,
+     50.880517,
+     50.880358,
+     50.880202,
+     50.880079,
+     50.879918,
+     50.879786,
+     50.879653,
+     50.879522,
+     50.879391,
+     50.879234,
+     50.87917
+    ],
+    "lon": [
+     6.865417,
+     6.865468,
+     6.865482,
+     6.865486,
+     6.865503,
+     6.865502,
+     6.865499,
+     6.865499,
+     6.865494,
+     6.865493,
+     6.865506,
+     6.865519,
+     6.865545,
+     6.865552,
+     6.865565,
+     6.865583,
+     6.865601,
+     6.865616,
+     6.865628,
+     6.865645,
+     6.865657,
+     6.865664,
+     6.865677,
+     6.865678,
+     6.865928
+    ],
+    "km": 0.376,
+    "src_start_utc": 1790180952.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 18,
+   "grade_pct": 4.7,
+   "elev_lo": 86,
+   "elev_hi": 105,
+   "elev_diff": 18,
+   "cat": null,
+   "note": "the 53 rpm (Pat: 'holy cadence') is Strava's elapsed-based average with a 21 s stop inside (pedalling cadence about 75); a 94 s pass on 11 Aug is not counted by Strava",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2509,
+     "tied": false,
+     "athletes": 2957
+    }
+   ],
+   "exclude_keys": [
+    "19698991173"
+   ]
+  },
+  {
+   "id": 39623311,
+   "name": "neben der 18 bis nach Istanbul",
+   "place": "Hürth",
+   "status": "ridden",
+   "km": 1.61,
+   "strava_pr": {
+    "time_s": 183,
+    "efforts": 5,
+    "date": "2026-08-11",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.877231,
+     50.876622,
+     50.875974,
+     50.875395,
+     50.874811,
+     50.874237,
+     50.873657,
+     50.873052,
+     50.872452,
+     50.871861,
+     50.871283,
+     50.870727,
+     50.870176,
+     50.869563,
+     50.869032,
+     50.868469,
+     50.867904,
+     50.867353,
+     50.866834,
+     50.866226,
+     50.865717,
+     50.865155,
+     50.864669,
+     50.864098,
+     50.86354
+    ],
+    "lon": [
+     6.894379,
+     6.894206,
+     6.89405,
+     6.893906,
+     6.893766,
+     6.893622,
+     6.893523,
+     6.893501,
+     6.89357,
+     6.893721,
+     6.893929,
+     6.89416,
+     6.894383,
+     6.894667,
+     6.89492,
+     6.895266,
+     6.89562,
+     6.895999,
+     6.896359,
+     6.896791,
+     6.897154,
+     6.897562,
+     6.897916,
+     6.898213,
+     6.898487
+    ],
+    "km": 1.59,
+    "src_start_utc": 1786467782.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 8,
+   "grade_pct": 0.5,
+   "elev_lo": 67,
+   "elev_hi": 75,
+   "elev_diff": 8,
+   "cat": null,
+   "note": "no power or HR on the PR ride yet (Pat); top-3 title (Pat)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 59,
+     "tied": false,
+     "athletes": 664
+    }
+   ]
+  },
+  {
+   "id": 14456885,
+   "name": "Sprint Fischenisch-Brühl",
+   "place": "Hürth",
+   "status": "ridden",
+   "km": 0.55,
+   "strava_pr": {
+    "time_s": 61,
+    "efforts": 6,
+    "date": "2026-08-11",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.867208,
+     50.866985,
+     50.866834,
+     50.866605,
+     50.866452,
+     50.866301,
+     50.866077,
+     50.865932,
+     50.865717,
+     50.865574,
+     50.865364,
+     50.865224,
+     50.865019,
+     50.86481,
+     50.864669,
+     50.864453,
+     50.864309,
+     50.864098,
+     50.863888,
+     50.863748,
+     50.86354,
+     50.863364,
+     50.863238,
+     50.863016,
+     50.862869
+    ],
+    "lon": [
+     6.896106,
+     6.896257,
+     6.896359,
+     6.896522,
+     6.89663,
+     6.896736,
+     6.896897,
+     6.897005,
+     6.897154,
+     6.897254,
+     6.897407,
+     6.897511,
+     6.897664,
+     6.89782,
+     6.897916,
+     6.898035,
+     6.898112,
+     6.898213,
+     6.898318,
+     6.898386,
+     6.898487,
+     6.898684,
+     6.898817,
+     6.898898,
+     6.898966
+    ],
+    "km": 0.525,
+    "src_start_utc": 1786467914.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 0,
+   "grade_pct": 0.0,
+   "elev_lo": 14,
+   "elev_hi": 14,
+   "elev_diff": 0,
+   "cat": null,
+   "note": "no power or HR on the PR ride yet (Pat); Strava elevation 14 m is an offset (the area is about 60-70 m), some ups and downs may cancel out (Pat)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 1107,
+     "tied": false,
+     "athletes": 5962
+    }
+   ]
+  },
+  {
+   "id": 9740506,
+   "name": "Zur Brauerei entlang der Gleise",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 0.94,
+   "strava_pr": {
+    "time_s": 110,
+    "efforts": 9,
+    "date": "2026-08-09",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.843965,
+     50.844319,
+     50.84467,
+     50.845026,
+     50.845385,
+     50.845679,
+     50.84604,
+     50.846328,
+     50.846698,
+     50.847066,
+     50.847358,
+     50.84771,
+     50.848011,
+     50.8484,
+     50.848714,
+     50.849104,
+     50.84948,
+     50.849781,
+     50.850165,
+     50.850475,
+     50.850869,
+     50.85119,
+     50.851502,
+     50.851894,
+     50.852201
+    ],
+    "lon": [
+     6.900358,
+     6.900534,
+     6.900706,
+     6.900869,
+     6.901042,
+     6.901177,
+     6.90137,
+     6.901504,
+     6.901687,
+     6.901875,
+     6.902029,
+     6.902203,
+     6.902347,
+     6.902461,
+     6.90248,
+     6.902454,
+     6.902381,
+     6.902293,
+     6.902197,
+     6.902116,
+     6.90202,
+     6.901954,
+     6.90189,
+     6.90182,
+     6.901765
+    ],
+    "km": 0.942,
+    "src_start_utc": 1786262068.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 0,
+   "grade_pct": -0.2,
+   "elev_lo": 1,
+   "elev_hi": 4,
+   "elev_diff": 3,
+   "cat": null,
+   "note": "no power or HR on the PR ride yet (Pat); Strava low/high 1-4 m is wrong (offset), the 3 m difference fits",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 994,
+     "tied": false,
+     "athletes": 5852
+    }
+   ]
+  },
+  {
+   "id": 4646637,
+   "name": "Brühl Heide - Bergstraße, Villestraße",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 0.55,
+   "strava_pr": {
+    "time_s": 81,
+    "w": 269,
+    "cad": 83,
+    "efforts": 6,
+    "date": "2026-08-30",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.835938,
+     50.83592,
+     50.835901,
+     50.835879,
+     50.835844,
+     50.835767,
+     50.835688,
+     50.835661,
+     50.835651,
+     50.83565,
+     50.835658,
+     50.83566,
+     50.835661,
+     50.835673,
+     50.835669,
+     50.835644,
+     50.835608,
+     50.835567,
+     50.835547,
+     50.835556,
+     50.835643,
+     50.835727,
+     50.835825,
+     50.835919,
+     50.836003
+    ],
+    "lon": [
+     6.877419,
+     6.877057,
+     6.876742,
+     6.876446,
+     6.876038,
+     6.875759,
+     6.875487,
+     6.875209,
+     6.874816,
+     6.874544,
+     6.87416,
+     6.873873,
+     6.873506,
+     6.873219,
+     6.872917,
+     6.872529,
+     6.872258,
+     6.871971,
+     6.871593,
+     6.871301,
+     6.870963,
+     6.870734,
+     6.870405,
+     6.870094,
+     6.869872
+    ],
+    "km": 0.549,
+    "src_start_utc": 1788108594.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 36,
+   "grade_pct": 4.3,
+   "elev_lo": 89,
+   "elev_hi": 112,
+   "elev_diff": 24,
+   "cat": null,
+   "note": "no HR on the PR ride (before 1 Sep); gain 36 m > difference 24 m: includes dips",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 46,
+     "tied": false,
+     "athletes": 710
+    }
+   ]
+  },
+  {
+   "id": 24665894,
+   "name": "Kreiselabenteuer",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 1.12,
+   "strava_pr": {
+    "time_s": 141,
+    "w": 163,
+    "cad": 83,
+    "efforts": 5,
+    "date": "2026-08-30",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.830378,
+     50.830784,
+     50.83123,
+     50.831616,
+     50.832019,
+     50.832362,
+     50.832816,
+     50.833191,
+     50.833609,
+     50.833977,
+     50.834429,
+     50.834805,
+     50.835234,
+     50.835642,
+     50.836067,
+     50.836395,
+     50.836773,
+     50.837194,
+     50.837567,
+     50.837984,
+     50.838426,
+     50.838789,
+     50.839223,
+     50.839607,
+     50.839999
+    ],
+    "lon": [
+     6.921961,
+     6.921748,
+     6.921477,
+     6.921239,
+     6.92101,
+     6.920824,
+     6.920631,
+     6.920568,
+     6.920295,
+     6.920138,
+     6.919963,
+     6.919816,
+     6.919631,
+     6.919443,
+     6.919205,
+     6.918912,
+     6.918549,
+     6.918354,
+     6.918274,
+     6.918084,
+     6.918007,
+     6.917938,
+     6.917813,
+     6.917618,
+     6.917487
+    ],
+    "km": 1.125,
+    "src_start_utc": 1788109387.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 5,
+   "grade_pct": 0.2,
+   "elev_lo": 49,
+   "elev_hi": 53,
+   "elev_diff": 3,
+   "cat": null,
+   "note": "no HR on the PR ride; elevation shaky but may be right (Pat)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 664,
+     "tied": false,
+     "athletes": 1693
+    }
+   ]
+  },
+  {
+   "id": 15143862,
+   "name": "Vochem Anstieg Renault-Nissan-Str",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 0.43,
+   "strava_pr": {
+    "time_s": 62,
+    "w": 165,
+    "cad": 83,
+    "efforts": 8,
+    "date": "2026-08-30",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.843629,
+     50.843581,
+     50.843564,
+     50.843535,
+     50.843457,
+     50.843433,
+     50.843413,
+     50.843404,
+     50.843402,
+     50.843402,
+     50.843403,
+     50.843409,
+     50.843414,
+     50.84342,
+     50.843424,
+     50.843426,
+     50.843436,
+     50.843442,
+     50.843446,
+     50.84345,
+     50.843459,
+     50.843458,
+     50.843467,
+     50.843474,
+     50.84348
+    ],
+    "lon": [
+     6.909327,
+     6.909079,
+     6.908814,
+     6.908518,
+     6.908249,
+     6.907997,
+     6.907758,
+     6.907541,
+     6.90733,
+     6.907039,
+     6.906752,
+     6.90657,
+     6.906313,
+     6.906064,
+     6.905812,
+     6.905565,
+     6.905233,
+     6.90498,
+     6.904718,
+     6.904539,
+     6.904282,
+     6.90401,
+     6.903727,
+     6.903455,
+     6.90327
+    ],
+    "km": 0.431,
+    "src_start_utc": 1788109625.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 4,
+   "grade_pct": 0.9,
+   "elev_lo": 63,
+   "elev_hi": 67,
+   "elev_diff": 4,
+   "cat": null,
+   "note": "no HR on the PR ride",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 832,
+     "tied": false,
+     "athletes": 1440
+    }
+   ]
+  },
+  {
+   "id": 33751405,
+   "name": "L264 Full run to Kreisel",
+   "place": "Frechen",
+   "status": "ridden",
+   "km": 4.78,
+   "strava_pr": {
+    "time_s": 661,
+    "w": 144,
+    "cad": 73,
+    "efforts": 1,
+    "date": "2026-08-31",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.88989,
+     50.888476,
+     50.88691,
+     50.885391,
+     50.883808,
+     50.882424,
+     50.881444,
+     50.880604,
+     50.879784,
+     50.878769,
+     50.877461,
+     50.875873,
+     50.874364,
+     50.872793,
+     50.87146,
+     50.870668,
+     50.870313,
+     50.870171,
+     50.869767,
+     50.868955,
+     50.868374,
+     50.868162,
+     50.868321,
+     50.868648,
+     50.868902
+    ],
+    "lon": [
+     6.796182,
+     6.794464,
+     6.793053,
+     6.791741,
+     6.790367,
+     6.788748,
+     6.78635,
+     6.783876,
+     6.781464,
+     6.779117,
+     6.777284,
+     6.775944,
+     6.774724,
+     6.773346,
+     6.77138,
+     6.769048,
+     6.766222,
+     6.763494,
+     6.760765,
+     6.75829,
+     6.755543,
+     6.752783,
+     6.749999,
+     6.747294,
+     6.744547
+    ],
+    "km": 4.725,
+    "src_start_utc": 1788192188.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 9,
+   "grade_pct": -0.7,
+   "elev_lo": 80,
+   "elev_hi": 117,
+   "elev_diff": 37,
+   "cat": null,
+   "note": "no HR on the PR ride; 65 s stopped inside the PR effort (Strava's 144 W / 73 rpm are elapsed-based)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2133,
+     "tied": false,
+     "athletes": 2812
+    }
+   ]
+  },
+  {
+   "id": 5737299,
+   "name": "Seestrasse",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 1.23,
+   "strava_pr": {
+    "time_s": 129,
+    "w": 175,
+    "cad": 77,
+    "hr": 125,
+    "hrmax": 132,
+    "efforts": 7,
+    "date": "2026-09-05",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.820333,
+     50.820623,
+     50.820898,
+     50.821101,
+     50.821359,
+     50.821625,
+     50.821883,
+     50.822129,
+     50.822365,
+     50.822586,
+     50.822804,
+     50.823022,
+     50.823237,
+     50.823448,
+     50.8237,
+     50.823905,
+     50.824139,
+     50.824334,
+     50.824559,
+     50.824789,
+     50.825014,
+     50.825248,
+     50.825474,
+     50.825693,
+     50.825877
+    ],
+    "lon": [
+     6.822508,
+     6.823106,
+     6.823829,
+     6.824334,
+     6.824965,
+     6.825592,
+     6.826222,
+     6.826854,
+     6.827483,
+     6.828131,
+     6.828774,
+     6.82938,
+     6.83,
+     6.830606,
+     6.831322,
+     6.831909,
+     6.832601,
+     6.833157,
+     6.833812,
+     6.834469,
+     6.835105,
+     6.835761,
+     6.836414,
+     6.837062,
+     6.837607
+    ],
+    "km": 1.231,
+    "src_start_utc": 1788629530.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 2,
+   "grade_pct": -1.1,
+   "elev_lo": 102,
+   "elev_hi": 118,
+   "elev_diff": 16,
+   "cat": null,
+   "note": "PR HR 125 / 132 at 175 W is low: the 5 Sep strap problems (min 20-36)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 4061,
+     "tied": false,
+     "athletes": 9470
+    }
+   ]
+  },
+  {
+   "id": 19133857,
+   "name": "Am Eisenwerk vorbei",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 0.76,
+   "strava_pr": {
+    "time_s": 107,
+    "w": 126,
+    "cad": 81,
+    "hr": 163,
+    "hrmax": 179,
+    "efforts": 2,
+    "date": "2026-09-01",
+    "asof": "2026-11-28"
+   },
+   "ref": {
+    "lat": [
+     50.837446,
+     50.837778,
+     50.838021,
+     50.838251,
+     50.838526,
+     50.83876,
+     50.839053,
+     50.839298,
+     50.83953,
+     50.839807,
+     50.840075,
+     50.840315,
+     50.840604,
+     50.840836,
+     50.84107,
+     50.841359,
+     50.841591,
+     50.84189,
+     50.842121,
+     50.842413,
+     50.842647,
+     50.842874,
+     50.843173,
+     50.843391,
+     50.843611
+    ],
+    "lon": [
+     6.909377,
+     6.909555,
+     6.909745,
+     6.909931,
+     6.910157,
+     6.910323,
+     6.910536,
+     6.910697,
+     6.910862,
+     6.911058,
+     6.911245,
+     6.911421,
+     6.911634,
+     6.911799,
+     6.911969,
+     6.912184,
+     6.912346,
+     6.91255,
+     6.912728,
+     6.912947,
+     6.913139,
+     6.913329,
+     6.913529,
+     6.913695,
+     6.913935
+    ],
+    "km": 0.758,
+    "src_start_utc": 1788282199.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values; pass count checked against Strava's)"
+   },
+   "gain_m": 5,
+   "grade_pct": 0.1,
+   "elev_lo": 62,
+   "elev_hi": 66,
+   "elev_diff": 4,
+   "cat": null,
+   "note": "HR 163 / 179 at 126 W is high (Pat: 'holy heart rate'; first day with the strap)",
+   "added": "2026-11-28",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 2324,
+     "tied": false,
+     "athletes": 3519
+    }
+   ]
+  },
+  {
+   "id": 4712252,
+   "name": "Wand von Merten",
+   "place": "Bornheim",
+   "status": "ridden",
+   "km": 0.73,
+   "strava_pr": {
+    "time_s": 184,
+    "efforts": 1,
+    "date": "2026-08-20",
+    "asof": "2026-11-29"
+   },
+   "ref": {
+    "lat": [
+     50.777314,
+     50.777231,
+     50.777125,
+     50.777034,
+     50.776903,
+     50.776773,
+     50.776638,
+     50.776488,
+     50.776356,
+     50.77622,
+     50.776072,
+     50.775973,
+     50.775849,
+     50.775773,
+     50.775708,
+     50.775649,
+     50.775576,
+     50.775447,
+     50.775272,
+     50.775085,
+     50.774909,
+     50.774831,
+     50.774801,
+     50.774767,
+     50.774718
+    ],
+    "lon": [
+     6.923301,
+     6.922858,
+     6.922418,
+     6.922062,
+     6.921623,
+     6.921317,
+     6.920926,
+     6.920538,
+     6.920192,
+     6.919782,
+     6.919453,
+     6.919029,
+     6.918634,
+     6.918242,
+     6.917808,
+     6.917407,
+     6.916988,
+     6.916605,
+     6.916277,
+     6.915945,
+     6.915653,
+     6.915244,
+     6.914802,
+     6.914363,
+     6.91397
+    ],
+    "km": 0.733,
+    "src_start_utc": 1787243573.0,
+    "method": "fingerprint of the PR effort (Pat's Strava values of 29 Nov: 3:04, no power or HR, 1 effort on 20 Aug; dAlt +57 m; pass count 1 = Strava's)"
+   },
+   "note": "Strava gain shows 0 (Pat: '0 (?)'); [mine, tentative] probably Sommersberg from Merten (climbfinder: 0.9 km, 7.4% avg, top 155 m, steepest 100 m 14.1%); ridden once on 20 Aug, not nearly all out [Pat 29 Nov]",
+   "track": false,
+   "ranks": [
+    {
+     "asof": "2026-11-28",
+     "rank": 262,
+     "tied": false,
+     "athletes": 1059
+    }
+   ],
+   "gain_m": null,
+   "grade_pct": 7.4,
+   "elev_lo": 95,
+   "elev_hi": 151,
+   "elev_diff": 55,
+   "cat": null,
+   "added": "2026-11-22 (Pat)"
   }
  ],
  "capability": {
-  "asof": "2026-11-22",
-  "source": "best power by duration, max of outdoor and indoor Stages bests (history_digest.md section 2); update with new bests",
+  "asof": "2026-11-28",
+  "source": "best power by duration, max of outdoor and indoor Stages bests (history_digest.md section 2; 8 / 10 / 15 min from the 26 Nov 10-min all-out: 236.7 / 232.3 / 194.5 W); update with new bests",
   "points": [
    [
     5,
@@ -3824,15 +6388,15 @@
    ],
    [
     480,
-    203
+    237
    ],
    [
     600,
-    202
+    232
    ],
    [
     900,
-    187
+    195
    ],
    [
     1200,

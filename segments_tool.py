@@ -1,4 +1,4 @@
-"""segments_tool.py - Strava segments: reference geometry, effort archive and PR fingerprinting (v1.5, 2026-11-22).
+"""segments_tool.py - Strava segments: reference geometry, effort archive and PR fingerprinting (v1.6, 2026-11-28).
 
 Strava's connector has no segment tool and the bulk export has no segment efforts, so this rebuilds them from the ride files:
   1. segments.json holds each segment's metadata (Pat's Strava values) and a 25-point reference line along its course. The line was taken from
@@ -23,6 +23,14 @@ Usage:
     import segments_tool as st; acts = st.load_rides(); st.fingerprint(acts, km=1.56, time_s=221, w=248, cad=88, hr=183, hrmax=189)
 New segment: take its PR values from Strava, run fingerprint(), check the best candidate (score near 0-3, distance and climb plausible),
 then add_segment() and save_segments(). Segments without power/HR on the PR ride need `dalt` and a check of the effort count.
+v1.6 (28 Nov): Strava's segment power AND cadence are elapsed-based (auto-paused seconds count as 0): with a stop inside the effort,
+fingerprint() (recorded samples) misses it; restrict the search to the PR-date ride and compare w_el / cad_el (L264 Full run to Kreisel:
+65 s stop, 144.9 W / 72.9 rpm vs Strava 144 / 73; Up to Hürthpark: 21 s stop, 124.9 / 53.1 vs 125 / 53). Always validate a candidate
+with find_efforts(): its pass count must equal Strava's effort count and the fastest pass the PR time.
+Segment fields (v1.6): status 'attempted' | 'ridden' (efforts exist, none a real effort: counted, not tracked [Pat 28 Nov]) | 'todo';
+'far': true for to-do segments more than about 30 km from home (own table); 'ranks': [{asof, rank, tied, athletes}] = Pat's Strava
+leaderboard placement of his best effort (rank None = not attempted), newest last; 'exclude_keys': ride keys whose pass Strava does not
+count (GPS), so the found count stays equal to Strava's. rank_cells() / todo_md() / ridden_md() write the tables for segments.md.
 """
 import os, io, re, gzip, glob, json, zipfile
 import numpy as np
@@ -313,7 +321,7 @@ def build_archive(acts=None, data=None, show=True):
     tc, hc = _cfg(data, "tracking"), _cfg(data, "hr_check")
     for s in data["segments"]:
         if not s.get("ref"): continue
-        ef = find_efforts(acts, s["ref"])
+        ef = [e for e in find_efforts(acts, s["ref"]) if e["key"] not in s.get("exclude_keys", [])]
         if not ef: continue
         pr = min(ef, key=lambda x: x["time_s"]); tf = track_flags(ef, s, data)
         for e, trk in zip(ef, tf):
@@ -357,18 +365,18 @@ def archive_md(df, data=None, asof=""):
     data = data or load_segments(); segs = {s["id"]: s for s in data["segments"]}; L = []; c = _cfg(data, "tracking")
     tr = df[df["tracked"]] if "tracked" in df else df
     pct = lambda v: "%.0f%%" % (v * 100) if isinstance(v, (int, float, np.floating)) and np.isfinite(v) else "-"
-    L.append("| ID | Segment | Place | km | Gain m | Grade % | Strava PR | Efforts | Tracked | Best tracked W | Best vs ability |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    L.append("| ID | Segment | Place | km | Gain m | Grade % | Strava PR | Efforts | Tracked | Best tracked W | Best vs ability | Rank / athletes | Top % |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     none = []
     for sid, s in segs.items():
         if s["status"] != "attempted": continue
         g = df[df.id == sid]; t = tr[tr.id == sid]; pr = s.get("strava_pr") or {}; n_st = pr.get("efforts")
         eff = ("%s" % n_st) if n_st is not None and n_st == len(g) else ("%s (found %d)" % (n_st if n_st is not None else "-", len(g)))
         bt = t.loc[t["w"].idxmax()] if len(t) and t["w"].notna().any() else None
-        L.append("| [%d](https://www.strava.com/segments/%d) | %s | %s | %.2f | %s | %s | %s%s | %s | %d | %s | %s |" % (
+        L.append("| [%d](https://www.strava.com/segments/%d) | %s | %s | %.2f | %s | %s | %s%s | %s | %d | %s | %s | %s | %s |" % (
             sid, sid, s["name"], s["place"], s["km"], s.get("gain_m", "-") if s.get("gain_m") is not None else "0 (?)", s.get("grade_pct", "-"),
             _mmss(pr.get("time_s", 0)), " (%s.%s.)" % (pr["date"][8:10], pr["date"][5:7]) if pr.get("date") else "", eff, len(t),
-            _f(bt["w"]) if bt is not None else "-", pct(bt["rel_cap"]) if bt is not None else "-"))
+            _f(bt["w"]) if bt is not None else "-", pct(bt["rel_cap"]) if bt is not None else "-", *rank_cells(s)))
         if not len(t) and len(g): none.append((s, g))
     for sid, s in segs.items():
         g = tr[tr.id == sid].sort_values("time_s")
@@ -393,6 +401,52 @@ def archive_md(df, data=None, asof=""):
             L.append("| %s (%d) | %d | %s %s (%s) | %s | %s | %s |" % (s["name"], s["id"], len(g), b["date"], b["start"], _mmss(b["time_s"]), _f(b["w_el"]),
                      pct(b["rel_cap"]), "counted only (Pat)" if s.get("track") is False else (s.get("note") or "")))
     return "\n".join(L)
+
+def rank_cells(s):
+    """(rank text, top-% text) from the newest 'ranks' entry [Pat's Strava leaderboard placement of his best effort]; top % = rank / athletes
+    (Pat 28 Nov: 10 of 100 -> 10%); one decimal below 10%."""
+    r = (s.get("ranks") or [None])[-1]
+    if not r or not r.get("athletes"): return "-", "-"
+    if r.get("rank") is None: return "- / %d" % r["athletes"], "-"
+    top = 100.0 * r["rank"] / r["athletes"]
+    return "%d%s / %d" % (r["rank"], " (tied)" if r.get("tied") else "", r["athletes"]), ("%.1f%%" % top if top < 10 else "%.0f%%" % top)
+
+
+def _gain(s):
+    return s.get("gain_m") if s.get("gain_m") is not None else "0 (?)"
+
+
+def todo_md(data=None, far=False):
+    """Table of the to-do segments (status 'todo'), near (far=False) or far away ('far': true)."""
+    data = data or load_segments()
+    L = ["| ID | Segment | Place | km | Gain m | Grade % | Elev. diff m | Cat | Athletes | Note |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for s in data["segments"]:
+        if s["status"] != "todo" or bool(s.get("far")) != far: continue
+        rk, top = rank_cells(s)
+        L.append("| [%d](https://www.strava.com/segments/%d) | %s | %s | %.2f | %s | %s | %s | %s | %s | %s |" % (
+            s["id"], s["id"], s["name"], s["place"], s["km"], _gain(s), s.get("grade_pct", "-"), s.get("elev_diff", "-"),
+            s.get("cat") or "-", rk.replace("- / ", "") if rk.startswith("- / ") else (rk + " (" + top + ")" if rk != "-" else "-"), s.get("note") or ""))
+    return "\n".join(L)
+
+
+def ridden_md(df=None, data=None):
+    """Table of the 'ridden' segments (efforts exist but none was a real effort: counted, not tracked [Pat 28 Nov]); Strava's PR values
+    [Pat] and the found count from the archive df (build_archive)."""
+    data = data or load_segments()
+    L = ["| ID | Segment | Place | km | Gain m | Grade % | Elev. diff m | Strava PR | W | Cad | HR avg/max | Efforts | Rank / athletes | Top % | Note |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for s in data["segments"]:
+        if s["status"] != "ridden": continue
+        pr = s.get("strava_pr") or {}; n_st = pr.get("efforts")
+        n_f = int((df.id == s["id"]).sum()) if df is not None and len(df) else None
+        eff = "-" if n_st is None else ("%d" % n_st if n_f is None or n_f == n_st else "%d (found %d)" % (n_st, n_f))
+        rk, top = rank_cells(s); g = lambda k: _f(pr.get(k)) if pr.get(k) is not None else "-"
+        L.append("| [%d](https://www.strava.com/segments/%d) | %s | %s | %.2f | %s | %s | %s | %s%s | %s | %s | %s/%s | %s | %s | %s | %s |" % (
+            s["id"], s["id"], s["name"], s["place"], s["km"], _gain(s), s.get("grade_pct", "-"), s.get("elev_diff", "-"),
+            _mmss(pr.get("time_s", 0)), " (%s.%s.)" % (pr["date"][8:10], pr["date"][5:7]) if pr.get("date") else "", g("w"), g("cad"), g("hr"), g("hrmax"),
+            eff, rk, top, s.get("note") or ""))
+    return "\n".join(L)
+
 
 if __name__ == "__main__":
     acts = load_rides()

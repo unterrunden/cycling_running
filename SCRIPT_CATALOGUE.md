@@ -196,6 +196,8 @@ Pat asked on 22 Nov whether to hand over the chat-3 commands again (as the app e
 
 - 26 Nov, 10-min all-out, KICKR vs Stages: an ad hoc script (`meter_compare.py`: fitparse records, a monotone lag path by dynamic programming over 90-s windows, band and window comparison), ported as `cp.align_monotone` / `cp.meter_compare` (cp_lib v1.17, selfcheck `meter_compare 26 Nov`); CP / W' refit and forecasts as `CFG['cp']` / `CFG['wprime']` / `CFG['wprime_icu']`, `cp.pd_predict`, `cp.pd_power_law` (selfcheck `pd_power_law / pd_predict`). Older pairs (11, 12, 17 Nov) rerun with the same method for the meter-ratio history.
 
+- 28 Nov, segments and meters: ad hoc fingerprint scans for 14 'ridden' segments (restrict to the PR-date ride, compare elapsed-based power and cadence, validate each reference line by its pass count against Strava's; a window scan for flat segments without power), ported as the v1.6 notes and fields in `segments_tool.py` (`rank_cells`, `todo_md`, `ridden_md`, `exclude_keys`); `cp.align_monotone(..., return_quality=True)` and the `align_r` value of `cp.meter_compare` (selfcheck 75: also the v1.6 segment check); a scratch digest run (`digest_tool.py --no-sync --tables <tmp>`) for the HCI of a single new session before the weekly refresh.
+
 ## Gotchas learned along the way (all handled in the library)
 - Weather from the sandbox (22 Nov): api.met.no's locationforecast (`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=..&lon=..`, needs a User-Agent header) works when Open-Meteo returns 429; hourly for about 2.5 days, then 6-hourly.
 - The komoot connector's GPX link (mcp.main.komoot.net) downloads from the shell, but the track is simplified and trimmed near home (C30: 82.9 vs 85.2 km); Pat's own export is the geometry source.
@@ -218,7 +220,7 @@ Pat asked on 22 Nov whether to hand over the chat-3 commands again (as the app e
 - Strava segment elevations (low/high) come from other devices and can be offset by 35-70 m; elevation differences agree with the Edge within about 3 m.
 - HR lag: average HR of a short hard effort says little about strap quality; use the HR at its end.
 - MyWhoosh FITs carry virtual GPS (a Belgian course) with sub_sport `virtual_activity`; the Edge indoors records `indoor_cycling`: outdoor tools (segments) must skip both.
-- Strava segment power with an auto-paused stop inside the effort counts the stop as 0 W, i.e. it equals the elapsed-based value, not the average over recorded samples (31 Oct, 67 s stop: 147 vs 157 W).
+- Strava segment power AND cadence with an auto-paused stop inside the effort count the stop as 0 (28 Nov: L264 Full run to Kreisel 144.9 W / 72.9 rpm elapsed-based vs Strava 144 / 73; Up to Hürthpark's '53 rpm' = a 21 s stop); power: i.e. it equals the elapsed-based value, not the average over recorded samples (31 Oct, 67 s stop: 147 vs 157 W).
 - The Strava connector returns the run/default HR zone set, not the cycling set (app only).
 - Strava draws missing HR as a flat ("frozen") line: look for gaps in the file, not for constant values.
 - Open-Meteo: the archive API has a daily request limit for the sandbox's shared IP; the historical-forecast API (historical-forecast-api.open-meteo.com) gives the same hourly fields. Strava's export also carries weather columns (temperature, apparent temperature, humidity, wind in m/s) for many outdoor activities from mid-October.
