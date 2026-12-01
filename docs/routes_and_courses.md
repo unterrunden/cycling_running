@@ -1,4 +1,4 @@
-# Routes and courses: Pat (cycling + running), status 29 Nov 2026
+# Routes and courses: Pat (cycling + running), status 30 Nov 2026
 
 Purpose: one place where Claude finds every route Pat uses, sorted by purpose, so a route can be picked for a session. New routes are analysed with `routes_tool.py` (GitHub repo) and added with the template at the end.
 
@@ -16,7 +16,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 ### Pat's checks, wind and daylight
 - [Pat] He checks every route himself before using it for efforts. Roads are assumed paved unless he says otherwise; surface, crossing and traffic-light notes are only recorded when he mentions them, komoot alerts only when he flags them.
 - Wind in the area: usually from the south, second most common from the west.
-- Daylight (Cologne, computed with `cp.sun_times`): sunset 17:02 on 5 Nov, 16:47 on 15 Nov, 16:39 on 21 Nov, 16:38 on 22 Nov, 16:32 on 29 Nov, 16:26 on 13 Dec (the earliest); civil dusk about 35-40 min later. Weekday outdoor sessions after about 16:00 need lights and quiet roads; steady efforts belong on the trainer.
+- Daylight (Cologne, computed with `cp.sun_times`): sunset 17:02 on 5 Nov, 16:47 on 15 Nov, 16:39 on 21 Nov, 16:38 on 22 Nov, 16:32 on 29 Nov, 16:28 on 6 Dec, 16:26 on 13 Dec (the earliest); civil dusk about 35-40 min later. Weekday outdoor sessions after about 16:00 need lights and quiet roads; steady efforts belong on the trainer.
 
 ### Files
 - GPX formats [Pat, 7 Nov]: komoot's own export works only for routes inside his unlocked area (Rhein-Erft-Kreis); routes starting outside it are exported with a third-party tool, which writes route points (`<rtept>`, creator "komootGPXport") instead of track points. `routes_tool.py` reads both.
@@ -199,6 +199,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Wind [mine, time model at 120 W]: out west, back east, so an east wind is a tailwind out and a headwind for the second half (ESE 14 km/h: 1:24 h to the refill, 2:54 h back; the 11.3 km straight at km 69-80 points straight into it), a west wind the reverse (WSW 17 km/h: 2:14 / 2:12 h).
 - Distance from home [mine, straight line, km of route : km from home]: 0:0, 10:8, 20:15, 30:22, 40:29, 50:24, 60:19, 70:12, 80:14, 90:8, 100:0.
 - Time [mine, model factor 1.046, 23 Nov]: at 120 W 4:19 h moving with an ESE wind of 14 km/h, 4:08 calm, 4:27 WSW 17 km/h, 4:30 E 20 km/h, 4:32 SW 20 km/h; 115 W +5 min, 125 W -5 min. From an 11:15 start (moving only, ESE): km 25 12:08, the refill 12:39, km 75 14:31, km 89 15:11, home 15:34; add the stops ([Pat 22 Nov] target under 15-20 min).
+- Time for Sun 6 Dec [mine, 30 Nov; `analysis_tools.py --plan`, 120 W]: 4:09 h calm, 4:14 h WNW 10 km/h, 4:21 h ESE 15 km/h; plus perhaps 2-3% for the cold air (0-3 C) and winter kit, not in the model; from 11:15 home 15:23-15:35 moving only; sunset 16:28 (civil dusk 17:07); start 11:00-11:30, 11:45 at the latest; every clock check 5 min earlier than for 29 Nov.
 - Shortcuts [mine, straight-line gaps; check the roads]: km 15-20 to km 64.6 (6.6-7.1 km) = about 62-65 km in total; km 22-25 to km 53.5 (6.6-7.2 km) = about 76-78 km; from km 33 on no cut saves more than about 7 km.
 - Refills [mine; OSM via Nominatim, 22 Nov; verify the Sunday hours]: JET, Nideggener Straße 175, Düren-Rölsdorf (km 39.2, 20 m off; Pat's waypoint; Sun 08-23 h); PM Friedrich-Ebert-Platz, Düren (km 37.0, 32 m, 24/7); Westfalen, Nikolaus-Otto-Straße, Düren-Kreuzau (km 41.4, 56 m; 05:30-21 h / 24/7); Markant Distelrath (km 35.1, 26 m); Total Morschenich (km 33.8, 30 m, 24/7). Earlier: Aral Bahnhofstraße 57, Hochkirchen/Nörvenich (km 23.8, 170 m); Aral Liblar (km 8.3). Later top-ups: Aral Bonner Straße 70, Weilerswist (km 74.4, 52 m, 24/7), Shell Parkallee 3, Weilerswist (km 74.5, 110 m), Shell Vorgebirgsstraße 97, Heimerzheim (km 81.2, 39 m), Shell Bonn-Brühler-Straße 6, Merten (km 90.2, 31 m), PM Pingsdorfer Straße 51, Brühl (km 96.8, 24/7).
 - Segments on it [23 Nov, `segments_tool.on_route`, start km]: in riding direction Erp-Friesheim 64.7, L33 ost 70.2, Knallgas runter 88.7 (the Rösberg descent), Ortsschildsprint Brühl City 94.6; in reverse Kierberger Sprint 0.9, Liblarer->Bleibtreu See 5.5, Erdbeer-Radweg 11.4, Nörvenich 6k TT 20.7, Nörvenich 5km TT 22.2, Kurfürsten Sprint and Kurfürsten Sprint lang 99.3.

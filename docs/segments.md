@@ -1,21 +1,22 @@
-# Segments: definitions and effort archive (status 29 Nov 2026, efforts to 22 Nov)
+# Segments: definitions and effort archive (status 1 Dec 2026, efforts to 22 Nov)
 
 Strava segments Pat tracks, with every effort found in his ride files. Sources: Pat's Strava values (6, 8, 22 and 28 Nov) for the segment data,
 PR, effort count and leaderboard rank; places from the Strava segment pages; efforts rebuilt by `segments_tool.py` v1.6 from the Strava export of
-22 Nov (strava_export_22_11.zip, 48 outdoor rides; virtual rides and indoor Edge files are skipped). Rerun the tool on each new export.
+30 Nov (strava_export_30_11.zip, 48 outdoor rides; virtual rides and indoor files typed Ride are skipped; no outdoor ride since 22 Nov, so the
+rerun on 30 Nov changed nothing). Rerun the tool on each new export.
 35 attempted segments (158 efforts, 53 tracked); 15 ridden without a real effort yet (60 efforts, counted only); every found count equals
 Strava's. 61 segments on the to-do list: 55 near (home area, Ville, Vorgebirge, Bonn region) and 6 far away (Rureifel, Ahr valley).
 
 ## How to read this
 - Tracking [Pat 7 Nov, 22 Nov; v1.5]: an effort with power is tracked when its elapsed-based power (standing time counts as 0 W) is at least
-  80% of the PR effort's power, at least 70% of his ability at that duration (the capability curve below) and at least 90% of FTP (158 W at
+  80% of the PR effort's power, at least 70% of his ability at that duration (the capability curve below) and at least 90% of FTP (167 W at
   175 W), so easy passes and long Z2 stretches drop out even when they are the PR. Efforts without power (August) count by time: at most 1.25 x
   (climbs, grade >= 3%) or 1.08 x (elsewhere) the time of the fastest tracked powered effort; if the segment has powered efforts but none is
   tracked, only no-power efforts faster than all of them; with no powered effort at all, against the PR time. Segments marked counted-only
   (Erdbeer-Radweg [Pat]) keep their count but list nothing. Counts always include every effort, so they match Strava.
 - Listing [Pat 22 Nov]: at most 10 tracked efforts per segment (the fastest 8 and the slowest 2); the rest is summarised under the table.
-- Ability (capability curve, 2026-11-28; max of his outdoor and indoor Stages bests): 5 s 686 W, 15 s 527 W, 30 s 449 W, 1 min 345 W, 2 min 279 W,
-  3 min 259 W, 5 min 248 W, 8 min 237 W, 10 min 232 W, 15 min 195 W, 20 min 184 W, 30 min 176 W, 45 min 175 W, 60 min 175 W (8 / 10 / 15 min
+- Ability (capability curve, 2026-12-01; max of his outdoor and indoor Stages bests): 5 s 686 W, 15 s 527 W, 30 s 449 W, 1 min 345 W, 2 min 279 W,
+  3 min 259 W, 5 min 248 W, 8 min 237 W, 10 min 232 W, 15 min 217 W, 20 min 215 W, 30 min 192 W, 45 min 175 W, 60 min 175 W (15 / 20 / 30 min raised on 1 Dec from the 20-min test, tracking FTP 185 W: only Long and windy road's % of ability changed, 94% -> 84%; 8 / 10 / 15 min
   raised on 28 Nov from the 26 Nov indoor 10-min all-out; no tracked effort changed). 'Best vs ability' and
   '% of ability' = elapsed-based power / this curve at the effort's duration; update the curve with new bests (`segments.json` 'capability').
 - Time is elapsed (as Strava). W and cadence are averaged over the recorded samples, which equals Strava's segment values when the effort
@@ -67,7 +68,7 @@ Strava's. 61 segments on the to-do list: 55 near (home area, Ville, Vorgebirge, 
 | [27969520](https://www.strava.com/segments/27969520) | Mühlenbach Climb | Brühl | 0.77 | 33 | 4.2 | 2:27 (17.10.) | 3 | 2 | 192 | 71% | 26 / 78 | 33% |
 | [8001608](https://www.strava.com/segments/8001608) | Die UtkDoe Challenge | Kerpen | 0.94 | 0 | -0.9 | 1:16 (08.10.) | 9 | 4 | 283 | 88% | 102 / 2371 | 4.3% |
 | [10822662](https://www.strava.com/segments/10822662) | Ab auf den Müll! | Erftstadt | 1.79 | 2 | -0.5 | 3:16 (22.09.) | 13 | 5 | 211 | 82% | 2237 / 4929 | 45% |
-| [17867626](https://www.strava.com/segments/17867626) | Long and windy road - Formtest | Erftstadt | 7.87 | 39 | 0.5 | 15:55 (01.11.) | 2 | 1 | 182 | 94% | 702 / 1238 | 57% |
+| [17867626](https://www.strava.com/segments/17867626) | Long and windy road - Formtest | Erftstadt | 7.87 | 39 | 0.5 | 15:55 (01.11.) | 2 | 1 | 182 | 84% | 702 / 1238 | 57% |
 | [13164514](https://www.strava.com/segments/13164514) | Otto-Wels-Sprint | Brühl | 1.70 | 6 | -0.6 | 3:12 (07.08.) | 4 | 2 | 207 | 80% | 920 / 2135 | 43% |
 | [8327378](https://www.strava.com/segments/8327378) | Liblarer->Bleibtreu See | Erftstadt | 1.90 | 17 | 0.9 | 3:53 (02.10.) | 17 | 5 | 202 | 80% | 1749 / 7343 | 24% |
 | [21410880](https://www.strava.com/segments/21410880) | Fischenich Berg Gleise -> Ampel | Hürth | 0.85 | 42 | 4.9 | 2:23 (17.10.) | 2 | 2 | 261 | 97% | 198 / 1703 | 12% |
@@ -266,7 +267,7 @@ Athletes column: the leaderboard size (28 Nov) [Pat; the seven rows from Pehler 
 ### Long and windy road - Formtest (17867626), 7.87 km, 39 m, 0.5 %
 | Date | Time | Rank | km/h | W | W/kg | % of PR W | % of ability | Cad | HR avg/max | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-01 14:52 | 15:55 | 1 | 29.7 | 182 | 3.24 | 100 | 94% | 86 | 172/178 |  |
+| 2026-11-01 14:52 | 15:55 | 1 | 29.7 | 182 | 3.24 | 100 | 84% | 86 | 172/178 |  |
 1 more effort(s) below the tracking threshold not listed.
 
 ### Otto-Wels-Sprint (13164514), 1.70 km, 6 m, -0.6 % - PR on the very first road ride (Pat)
@@ -362,9 +363,9 @@ Athletes column: the leaderboard size (28 Nov) [Pat; the seven rows from Pehler 
 - Leaderboards (28 Nov) [Pat's ranks]: best on short, explosive segments: Kierberger Sprint 1st (tied) of 473, Raus aus der Stadt 26 / 3293 (0.8%),
   Kurfürsten Sprint 26 / 1579 (1.6%), No10 revers 3 / 97, RM Phanta go 142 / 4327 (3.3%), Mount Phantasialand 173 / 4212 (4.1%), Die UtkDoe
   Challenge 102 / 2371 (4.3%), VochemBerg III 9 / 202 (4.5%). The longest benchmark ridden near his ability, Long and windy road (7.87 km,
-  15:55, 182 W on 1 Nov = 94% of his curve), is only 702 / 1238 (57%): the leaderboards mirror the power profile (strong to about 3-5 min,
+  15:55, 182 W on 1 Nov = 84% of his curve since the 1 Dec test), is only 702 / 1238 (57%): the leaderboards mirror the power profile (strong to about 3-5 min,
   ordinary at 15 min+). The lowest placements are PRs from easy riding (Nörvenich TTs at Z2, Erdbeer-Radweg), not a weakness.
-- Closest to his ability (best tracked effort / capability curve): Flammgasse Climb 99% (2026-09-27, 270 W); Fischenich Berg 98% (2026-10-17, 257 W); Long and windy road - Formtest 94% (97% before the 28 Nov capability update; 2026-11-01, 182 W); Mount Phantasialand 97% (2026-09-27, 248 W); Fischenich Berg Gleise -> Ampel 97% (2026-10-17, 261 W): the 27 Sep
+- Closest to his ability (best tracked effort / capability curve): Flammgasse Climb 99% (2026-09-27, 270 W); Fischenich Berg 98% (2026-10-17, 257 W); Long and windy road - Formtest 84% (97% before the 28 Nov and 94% before the 1 Dec capability update; 2026-11-01, 182 W); Mount Phantasialand 97% (2026-09-27, 248 W); Fischenich Berg Gleise -> Ampel 97% (2026-10-17, 261 W): the 27 Sep
   segment challenge, the 17 Oct climbs and the 1 Nov 4DP week; these PRs need a fresh, full effort to beat.
 - Most room: Mur von Metternich 71%; Mühlenbach Climb 71%; Zum Swister Turm 74%; Kurfürsten Sprint 77%; Metternich Climb 78%; Liblarer->Bleibtreu See 80%; Otto-Wels-Sprint 80%; No10 revers 81%. A fresh full effort should beat these (No10 revers was
   ridden 5 min into a ride at about 3 C; Metternich Climb and Mur von Metternich came 3:30 h into the 22 Nov long ride).
@@ -372,7 +373,7 @@ Athletes column: the leaderboard size (28 Nov) [Pat; the seven rows from Pehler 
 - PR dates (the tool's fastest effort per segment): 2026-09-27 9, 2026-11-22 6, 2026-10-17 3, 2026-11-21 2, 2026-09-20 2, 2026-09-08 1.
 - HR on segments: the highest strap HR in a segment effort is still 191 bpm (29 Sep, Kierberger Sprint, 75 s above 300 W: a smooth rise);
   his cycling max is set to 195 [Pat 12 Nov] (194 on the trainer on 11 Nov). 22 Nov: No10 revers 177 average, 183 at the end.
-- Repeatable flat benchmarks: Long and windy road (7.87 km, 1 Nov PR 182 W = 94% of ability since the 28 Nov curve) and the Nörvenich 5 km / 6 km TTs (both so far
+- Repeatable flat benchmarks: Long and windy road (7.87 km, 1 Nov PR 182 W = 84% of ability since the 1 Dec curve: a fresh effort should beat it) and the Nörvenich 5 km / 6 km TTs (both so far
   only at Z2 pace, 133-135 W); all wind-dependent. The climbs (Mount Phantasialand, RM Phanta go, Flammgasse, Mühlenbach, the Fischenich and
   Metternich climbs) are the least wind-sensitive. Most ridden: Theodor-Heuss Downforce (19 efforts), Liblarer->Bleibtreu See (17), Ab auf den Müll!
   and Kierberger Sprint (13 each).

@@ -1,48 +1,48 @@
 # History digest: Pat, cycling | running
 
-As of 22 Nov 2026: Strava export of 22 Nov 2026 (strava_export_22_11.zip), activities to 22 Nov; FIT files from the chat and the Strava connector (bests read 22 Nov). Generated with digest_tool.py v1 (cp_lib v1.16) from data/session_context.csv; tables: data/metrics.csv, data/hci.csv, data/pmc.csv, data/bests.csv.
+As of 1 Dec 2026: Strava export of 30 Nov 2026 (strava_export_30_11.zip), activities to 29 Nov; FIT files from the chat and the Strava connector (bests read 1 Dec). Generated with digest_tool.py v1 (cp_lib v1.18) from data/session_context.csv; tables: data/metrics.csv, data/hci.csv, data/pmc.csv, data/bests.csv.
 
 ## 0. Context and conventions
 
-- **Data basis** (Pat, 20 Nov): rides with power and HR and all runs from 1 Sep 2026: 31 outdoor rides, 13 indoor rides, 8 runs. Rides without power (7-20 Aug, 26 Sep) and the 29-31 Aug rides with power but no HR count only in the load history (CTL/ATL, weekly table) and the bests.
+- **Data basis** (Pat, 20 Nov): rides with power and HR and all runs from 1 Sep 2026: 31 outdoor rides, 18 indoor rides, 9 runs. Rides without power (7-20 Aug, 26 Sep) and the 29-31 Aug rides with power but no HR count only in the load history (CTL/ATL, weekly table) and the bests.
 - **Source marker** after the date: (E) Strava export file, (F) FIT file from the chat (Edge; the 10 Nov run: the Strava-made FIT), (C) Strava connector only (a hand-copied reduced stream).
 - **Power meters:** outdoors the Stages (left-only). Indoors the Stages via the Edge file where there is one (7 Nov and from 11 Nov), otherwise the KICKR via the MyWhoosh file (3, 4, 6 and 8 Nov; marked VK). The KICKR reads about +5 W at Z2 power and about the same at threshold; outdoor and indoor bests are kept apart.
 - **FTP for load metrics:** Aug-Oct 170 W, Nov 175 W (Pat suggested Sep 165; raised to 170 because on 22 Sep he held 170.0 W for 60 min, stops excluded). Planning FTP 175 W (12 Nov hour test). Easy = at most 77% of FTP (Nov 135 W, the easy cap), tempo 77-90%, threshold+ above 90%; shares are of moving time (coasting counts as easy).
 - **TSS:** rides NP-based (moving samples, coasting kept); runs rTSS = h x IF^2 x 100 with IF = normalised speed / threshold speed (5:00/km, until a run threshold test). On stop-and-go outdoor rides with sprints NP runs high (VI 1.1-1.4), so IF and TSS of many September rides read high (IF 0.95-1.10 on 1-2.5 h rides is not the true intensity). August without power: moving h x 0.75^2 x 100 (estimate, marked e).
 - **CTL / ATL / TSB:** 42-day and 7-day exponential averages of the daily TSS (rides + runs), starting at 0 on 7 Aug (first Strava activity); TSB = CTL - ATL of the evening before (form going into the day). Values before mid-October still carry the zero start.
-- **HCI (HR consistency index, 0-100):** how well HR matched the achieved power (rides) or pace (runs), intervals included. A pooled HR model (lag up 20 s / down 60 s plus a 15-min slow component and drift) gives each session an HR level; the index combines level (45%), within-session tracking (35%) and zone agreement (20%). Context counts partly: temperature, fan, feel, fatigue (ATL), RPE vs expected, altitude, illness give an expected HR shift; the adjusted and raw versions are blended with 35-60% weight on the adjusted one (more when the context effect is large). Scale: median 75, P10 55, P90 88, P97.5 93, P2.5 30 of the reference set (48 sessions, calibrated 2026-11-21); u = under 5 usable min or over 30% of HR blanked; - = no usable HR.
+- **HCI (HR consistency index, 0-100):** how well HR matched the achieved power (rides) or pace (runs), intervals included. A pooled HR model (lag up 20 s / down 60 s plus a 15-min slow component and drift) gives each session an HR level; the index combines level (45%), within-session tracking (35%) and zone agreement (20%). Context counts partly: temperature, fan, feel, fatigue (ATL), RPE vs expected, altitude, illness give an expected HR shift; the adjusted and raw versions are blended with 35-60% weight on the adjusted one (more when the context effect is large). Scale: median 75, P10 55, P90 88, P97.5 93, P2.5 30 of the reference set (54 sessions, calibrated 2026-11-30); u = under 5 usable min or over 30% of HR blanked; - = no usable HR.
 - **HRR** (1-min HR recovery, bpm): drop from the HR peak after an effort (20 s at 90%+ FTP or faster than 5:30/km) to 60 s later, only when the next 60 s are a real recovery (rolling or standing, at most 65% FTP; runs slower than 7:30/km). mod = peak in Z3-Z4, max = peak in Z5. Cells: mod; max with avg, best (one value when there was one recovery).
 - **Decoupling** (%): efficiency of the first half over the second (NP/HR, runs speed/HR) without the first 10 min (runs 5) and the last 5 (runs 2); best = closest to 0. Meant for long easy rides. i = intervals or hard (distorted), s = short (under 40 min usable, runs 30), u = not enough data. Summaries use only unflagged and s values.
 - **EF** (efficiency factor): NP / average HR (W per bpm); runs metres per minute / HR. Indoor and outdoor EF are not comparable (fan, meter); compare like with like.
-- **HR:** cleaned before all HR metrics (manual strap ranges, artefact scan, model-based dropout pass). Cycling zones <=132 / 133-148 / 149-162 / 163-177 / >=178 (LTHR 172, max 195); running <=149 / 150-163 / 164-172 / 173-187 / >=188 (LTHR 181, max 200). HR max values are the cleaned ones; 30-s max in brackets.
+- **HR:** cleaned before all HR metrics (manual strap ranges, artefact scan, model-based dropout pass). Cycling zones <=128 / 129-145 / 146-162 / 163-177 / >=178 (Pat 1 Dec; 8-30 Nov <=132 / 133-148 / 149-162; LTHR 172, max 195); running <=149 / 150-163 / 164-172 / 173-187 / >=188 (LTHR 181, max 200). HR max values are the cleaned ones; 30-s max in brackets.
 - **Bests:** elapsed-based = Strava's power-curve convention (paused seconds count as 0 W); stops excluded = only moving seconds (Strava's average-power convention), shown in brackets only when it is clearly higher (3% and 4 W). W/kg at 56 kg.
 - **Weather:** Open-Meteo historical forecast (hourly, Brühl and Bibbona) and the Strava export's weather fields (Leutkirch); indoor room temperature from Pat's values or the room model (start 15.5 C, rise with duration and intensity).
 
 ## 1. Score lookup (Pat's 0-100 scale)
 
-Value of each metric at every 5th percentile of the sessions so far (higher percentile = better; decoupling by distance from 0), with the score of that percentile. The HCI is already on this scale. Weekly and monthly values are averages, so read them against these session values (averages sit closer to the middle). Columns need at least 8 values; not yet: EF run (n 5), Decoupling (abs %), rides (n 5).
+Value of each metric at every 5th percentile of the sessions so far (higher percentile = better; decoupling by distance from 0), with the score of that percentile. The HCI is already on this scale. Weekly and monthly values are averages, so read them against these session values (averages sit closer to the middle). Columns need at least 8 values; not yet: EF run (n 5), Decoupling (abs %), rides (n 7).
 
-| Percentile | Score | EF outdoor ride (n 26) | EF indoor ride (n 13) | HRR mod (bpm) (n 22) | HRR max (bpm) (n 25) |
+| Percentile | Score | EF outdoor ride (n 26) | EF indoor ride (n 18) | HRR mod (bpm) (n 25) | HRR max (bpm) (n 25) |
 |---|---|---|---|---|---|
-| 95 | 91 | 1.19 | 1.15 | 38.8 | 48.0 |
-| 90 | 88 | 1.16 | 1.11 | 34.6 | 42.7 |
-| 85 | 86 | 1.13 | 1.07 | 33.8 | 40.7 |
-| 80 | 84 | 1.13 | 1.05 | 31.4 | 39.9 |
-| 75 | 82 | 1.11 | 1.03 | 31.0 | 39.0 |
-| 70 | 81 | 1.10 | 1.03 | 30.3 | 39.0 |
-| 65 | 79 | 1.09 | 1.02 | 29.1 | 38.4 |
-| 60 | 78 | 1.08 | 1.02 | 27.3 | 37.2 |
-| 55 | 76 | 1.08 | 1.02 | 26.5 | 36.8 |
+| 95 | 91 | 1.19 | 1.19 | 38.1 | 48.0 |
+| 90 | 88 | 1.16 | 1.14 | 34.4 | 42.7 |
+| 85 | 86 | 1.13 | 1.12 | 34.2 | 40.7 |
+| 80 | 84 | 1.13 | 1.10 | 32.0 | 39.9 |
+| 75 | 82 | 1.11 | 1.08 | 31.2 | 39.0 |
+| 70 | 81 | 1.10 | 1.06 | 30.3 | 39.0 |
+| 65 | 79 | 1.09 | 1.03 | 29.5 | 38.4 |
+| 60 | 78 | 1.08 | 1.03 | 28.0 | 37.2 |
+| 55 | 76 | 1.08 | 1.02 | 27.2 | 36.8 |
 | 50 | 75 | 1.08 | 1.02 | 25.6 | 35.8 |
-| 45 | 73 | 1.08 | 1.01 | 24.7 | 35.4 |
+| 45 | 73 | 1.08 | 1.01 | 25.3 | 35.4 |
 | 40 | 72 | 1.06 | 1.01 | 23.9 | 35.1 |
-| 35 | 70 | 1.06 | 1.00 | 22.6 | 34.5 |
-| 30 | 69 | 1.05 | 1.00 | 20.2 | 33.6 |
-| 25 | 67 | 1.03 | 0.99 | 18.8 | 33.0 |
-| 20 | 63 | 1.02 | 0.98 | 18.0 | 32.5 |
-| 15 | 59 | 1.01 | 0.96 | 16.3 | 30.8 |
-| 10 | 55 | 1.00 | 0.96 | 16.0 | 29.6 |
-| 5 | 38 | 1.00 | 0.93 | 12.6 | 29.1 |
+| 35 | 70 | 1.06 | 1.00 | 22.7 | 34.5 |
+| 30 | 69 | 1.05 | 0.99 | 19.9 | 33.6 |
+| 25 | 67 | 1.03 | 0.97 | 18.6 | 33.0 |
+| 20 | 63 | 1.02 | 0.96 | 17.4 | 32.5 |
+| 15 | 59 | 1.01 | 0.95 | 16.0 | 30.8 |
+| 10 | 55 | 1.00 | 0.94 | 13.8 | 29.6 |
+| 5 | 38 | 1.00 | 0.91 | 10.8 | 29.1 |
 
 ## 2. All-time bests
 
@@ -68,7 +68,7 @@ Value of each metric at every 5th percentile of the sessions so far (higher perc
 | 120min | 144 (151) | 2.57 | 20 Sep (E) (19 Sep) |
 | 150min | 141 (150) | 2.52 | 20 Sep (E) (20 Sep) |
 
-The values match Strava's Ride bests (read 22 Nov), except 15s 462 W (20 Nov), 30s 449 W (20 Nov), 1min 344 W (20 Nov): these come from an indoor session uploaded as a Ride (the Garmin copy of the 20 Nov trainer ride, Strava 21059503183: moved to the indoor bike on 21 Nov; Strava does not let Pat retype it as Virtual Ride, so it stays a Ride), not from outdoor efforts. The stops-excluded 20/30-min values of 16 Sep include short stops inside the window, so they overstate a continuous effort slightly.
+The values match Strava's Ride bests (read 1 Dec), except 15s 462 W (20 Nov), 30s 449 W (20 Nov), 1min 344 W (20 Nov): these come from an indoor session uploaded as a Ride (the Garmin copy of the 20 Nov trainer ride, Strava 21059503183: moved to the indoor bike on 21 Nov; Strava does not let Pat retype it as Virtual Ride, so it stays a Ride; the 27 Nov Edge-only ride (21143733076, MyWhoosh crashed) is also a Ride on the indoor bike [Pat 29 Nov]: its 15 min at 181 W sets no Ride best (187 W, 2 Oct)), not from outdoor efforts. The stops-excluded 20/30-min values of 16 Sep include short stops inside the window, so they overstate a continuous effort slightly.
 
 ### 2b. Indoor rides
 
@@ -80,17 +80,18 @@ Stages = Edge files (7 Nov and from 11 Nov); KICKR = Strava's VirtualRide bests 
 | 15s | 527 (11 Nov) | 9.41 | 534 (11 Nov) |
 | 30s | 449 (20 Nov) | 8.02 | 440 (18 Nov) |
 | 1min | 345 (20 Nov) | 6.15 | 328 (18 Nov) |
-| 2min | 263 (14 Nov) | 4.69 | 260 (14 Nov) |
+| 2min | 263 (26 Nov) | 4.70 | 260 (14 Nov) |
 | 3min | 259 (14 Nov) | 4.62 | 260 (14 Nov) |
 | 5min | 248 (15 Nov) | 4.43 | 248 (15 Nov) |
-| 8min | 203 (15 Nov) | 3.62 | 203 (15 Nov) |
-| 10min | 189 (15 Nov) | 3.37 | 190 (15 Nov) |
-| 15min | 180 (12 Nov) | 3.21 | 180 (12 Nov) |
-| 20min | 177 (12 Nov) | 3.16 | 178 (12 Nov) |
-| 30min | 176 (12 Nov) | 3.14 | 176 (12 Nov) |
+| 8min | 237 (26 Nov) | 4.23 | 227 (26 Nov) |
+| 10min | 232 (26 Nov) | 4.15 | 223 (26 Nov) |
+| 15min | 217 (1 Dec) | 3.88 | 211 (1 Dec) |
+| 20min | 215 (1 Dec) | 3.84 | 209 (1 Dec) |
+| 30min | 192 (1 Dec) | 3.42 | 186 (1 Dec) |
 | 45min | 175 (12 Nov) | 3.13 | 175 (12 Nov) |
 | 60min | 175 (12 Nov) | 3.13 | 174 (12 Nov) |
-| 90min | 129 (17 Nov) | 2.29 | - |
+| 90min | 131 (28 Nov) | 2.34 | - |
+| 120min | 121 (29 Nov) | 2.16 | - |
 
 ## 3. Bests by month (elapsed-based, W; indoor = Stages from the Edge files)
 
@@ -100,7 +101,8 @@ Stages = Edge files (7 Nov and from 11 Nov); KICKR = Strava's VirtualRide bests 
 | 2026-09 | 510 | 317 | 213 | 201 | 175 | 157 |
 | 2026-10 | 544 | 290 | 203 | 202 | 175 | 155 |
 | 2026-11 | 686 | 312 | 231 | 187 | 184 | 138 |
-| 2026-11 indoor | 631 | 345 | 248 | 189 | 177 | 175 |
+| 2026-11 indoor | 631 | 345 | 248 | 232 | 179 | 175 |
+| 2026-12 indoor | 372 | 270 | 228 | 221 | 215 | 151 |
 
 ## 4. Weekly and monthly summaries
 
@@ -120,12 +122,14 @@ Rides incl. indoor (V); km rides / runs; TSS = rides + runs (e = includes August
 | 2026-09-21 | 6 | - | 200 | - | 8.1 | 720 | 144 / 75 / 230 | 35 | 21 | 45 |
 | 2026-09-28 | 3 | 1 | 93 | 6.4 | 4.0 | 379 | 95 / 47 / 131 | 26 | 27 | 48 |
 | 2026-10-05 | 1 | - | 35 | - | 1.4 | 124 | 124 / 124 / 124 | 28 | 34 | 38 |
-| 2026-10-12 | 2 | 3 | 51 | 15.3 | 3.4 | 272 | 54 / 23 / 79 | 51 | 28 | 21 |
+| 2026-10-12 | 2 | 3 | 51 | 17.5 | 3.6 | 288 | 58 / 38 / 79 | 51 | 28 | 21 |
 | 2026-10-19 | 0 | 1 | 0 | 6.5 | 0.6 | 51 | 51 / 51 / 51 | - | - | - |
 | 2026-10-26 | 3 | 2 | 159 | 10.0 | 7.2 | 561 | 112 / 41 / 183 | 53 | 20 | 27 |
 | 2026-11-02 | 6 (6 V) | - | 99 | - | 3.6 | 239 | 40 / 18 / 69 | 73 | 11 | 15 |
-| 2026-11-09 | 4 (4 V) | 1 | 130 | 4.3 | 5.3 | 393 | 79 / 29 / 100 | 67 | 7 | 26 |
+| 2026-11-09 | 4 (4 V) | 1 | 130 | 5.1 | 5.4 | 399 | 80 / 36 / 100 | 67 | 7 | 26 |
 | 2026-11-16 | 5 (3 V) | - | 246 | - | 9.5 | 689 | 138 / 55 / 241 | 55 | 24 | 21 |
+| 2026-11-23 | 4 (4 V) | 1 | 148 | 8.8 | 5.6 | 350 | 70 / 37 / 96 | 73 | 16 | 11 |
+| 2026-11-30 | 1 (1 V) | - | 32 | - | 1.0 | 89 | 89 / 89 / 89 | 55 | 6 | 39 |
 
 ### 4b. Weekly form and quality
 
@@ -137,18 +141,20 @@ CTL, ATL and TSB at the end of the week (TSB = form going into the next day; low
 | 2026-08-10 | 7 | 24 | -17 (-27) | - | - | - | - |
 | 2026-08-17 | 9 | 21 | -12 (-23) | - | - | - | - |
 | 2026-08-24 | 11 | 26 | -15 (-15) | - | - | - | - |
-| 2026-08-31 | 26 | 79 | -54 (-54) | 79 (70-88) | 26; 34 | - | 1.06 / - / - |
-| 2026-09-07 | 38 | 104 | -66 (-66) | 72 (61-89) | 31; 35 | - | 1.13 / - / - |
-| 2026-09-14 | 51 | 122 | -71 (-71) | 78 (61-95) | 20; 39 | - | 1.13 / - / - |
-| 2026-09-21 | 59 | 116 | -57 (-62) | 73 (61-84) | 34; 36 | +0.2, +0.2, +0.2 | 1.08 / - / - |
-| 2026-09-28 | 58 | 73 | -15 (-43) | 79 (53-91) | - | - | 1.08 / - / 1.12 |
-| 2026-10-05 | 52 | 36 | 16 (-6) | 47 (47-47) | -; 41 | - | 1.13 / - / - |
-| 2026-10-12 | 50 | 40 | 10 (8) | 62 (32-85) | - | +4.2, +4.2, +4.2 | 0.93 / - / 1.11 |
-| 2026-10-19 | 43 | 19 | 25 (15) | 73 (73-73) | - | - | - / - / - |
-| 2026-10-26 | 50 | 72 | -22 (-22) | 80 (71-87) | 22; 42 | - | 1.01 / - / 1.14 |
-| 2026-11-02 | 47 | 51 | -4 (-13) | 59 (21-78) | - | - | - / 0.97 / - |
-| 2026-11-09 | 49 | 59 | -10 (-10) | 67 (56-77) | 25; 36 | -3.4, -3.4, -3.4 | - / 1.04 / - |
-| 2026-11-16 | 57 | 98 | -41 (-41) | 80 (75-93) | 21; 36 | +0.1, -2.0, -4.1 | 1.05 / 1.09 / - |
+| 2026-08-31 | 26 | 79 | -54 (-54) | 81 (72-90) | 26; 34 | - | 1.06 / - / - |
+| 2026-09-07 | 38 | 104 | -66 (-66) | 72 (61-90) | 31; 35 | - | 1.13 / - / - |
+| 2026-09-14 | 51 | 122 | -71 (-71) | 78 (63-96) | 20; 39 | - | 1.13 / - / - |
+| 2026-09-21 | 59 | 116 | -57 (-62) | 74 (60-84) | 34; 36 | +0.2, +0.2, +0.2 | 1.08 / - / - |
+| 2026-09-28 | 58 | 73 | -15 (-43) | 81 (63-92) | - | - | 1.08 / - / 1.12 |
+| 2026-10-05 | 52 | 36 | 16 (-6) | 39 (39-39) | -; 41 | - | 1.13 / - / - |
+| 2026-10-12 | 50 | 42 | 8 (8) | 58 (31-87) | - | +4.2, +4.2, +4.2 | 0.93 / - / 1.11 |
+| 2026-10-19 | 44 | 20 | 24 (13) | 73 (73-73) | - | - | - / - / - |
+| 2026-10-26 | 50 | 72 | -22 (-22) | 78 (68-87) | 22; 42 | - | 1.01 / - / 1.14 |
+| 2026-11-02 | 48 | 52 | -4 (-13) | 60 (23-78) | - | - | - / 0.97 / - |
+| 2026-11-09 | 49 | 59 | -10 (-10) | 68 (52-78) | 25; 36 | -3.4, -3.4, -3.4 | - / 1.04 / - |
+| 2026-11-16 | 57 | 98 | -41 (-41) | 82 (74-96) | 21; 36 | +0.1, -2.0, -4.1 | 1.05 / 1.09 / - |
+| 2026-11-23 | 56 | 73 | -16 (-28) | 77 (71-85) | 32; - | +2.2, +2.5, +2.7 | - / 1.03 / - |
+| 2026-11-30 | 56 | 66 | -10 (-10) | 64 (64-64) | 6; - | - | - / 1.11 / - |
 
 ### 4c. Monthly load
 
@@ -156,19 +162,21 @@ CTL, ATL and TSB at the end of the week (TSB = form going into the next day; low
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-08 | 16 | - | 291 | - | 11.7 | 757 e | 47 / 3 / 128 | 42 | 14 | 43 |
 | 2026-09 | 23 | - | 849 | - | 33.1 | 3079 | 140 / 41 / 230 | 32 | 22 | 47 |
-| 2026-10 | 6 | 7 | 215 | 38.1 | 11.9 | 989 | 76 / 23 / 183 | 44 | 26 | 30 |
-| 2026-11 | 16 (13 V) | 1 | 533 | 4.3 | 20.6 | 1494 | 88 / 18 / 241 | 61 | 16 | 22 |
+| 2026-10 | 6 | 7 | 215 | 40.4 | 12.1 | 1005 | 77 / 38 / 183 | 44 | 26 | 30 |
+| 2026-11 | 20 (17 V) | 2 | 681 | 14.0 | 26.3 | 1850 | 84 / 18 / 241 | 64 | 16 | 20 |
+| 2026-12 | 1 (1 V) | - | 32 | - | 1.0 | 89 | 89 / 89 / 89 | 55 | 6 | 39 |
 
 ### 4d. Monthly form and quality
 
-CTL first -> last day (highest); ATL average (highest); TSB average (lowest, highest); 2026-11 is month to date.
+CTL first -> last day (highest); ATL average (highest); TSB average (lowest, highest); 2026-12 is month to date.
 
 | Month | CTL | ATL | TSB | HCI | HRR mod; max | Decoupling | EF out / in / run |
 |---|---|---|---|---|---|---|---|
 | 2026-08 | 1 -> 14 (14) | 20 (41) | -12 (-27, 0) | - | - | - | - |
-| 2026-09 | 15 -> 60 (60) | 90 (122) | -50 (-71, -26) | 77 (61-95) | 29; 36 | +0.2, +0.2, +0.2 | 1.09 / - / - |
-| 2026-10 | 59 -> 47 (60) | 41 (91) | 8 (-43, 25) | 69 (32-91) | 16; 41 | +4.2, +4.2, +4.2 | 1.04 / - / 1.12 |
-| 2026-11 | 50 -> 57 (57) | 56 (98) | -6 (-22, 4) | 69 (21-93) | 24; 38 | +0.1, -2.5, -4.1 | 1.04 / 1.02 / - |
+| 2026-09 | 15 -> 60 (60) | 90 (122) | -50 (-71, -26) | 77 (60-96) | 29; 36 | +0.2, +0.2, +0.2 | 1.09 / - / - |
+| 2026-10 | 59 -> 47 (60) | 42 (91) | 7 (-43, 24) | 68 (31-92) | 16; 41 | +4.2, +4.2, +4.2 | 1.04 / - / 1.12 |
+| 2026-11 | 50 -> 55 (57) | 60 (98) | -10 (-41, 3) | 72 (23-96) | 25; 38 | +0.1, -0.5, -4.1 | 1.04 / 1.02 / - |
+| 2026-12 | 56 -> 56 (56) | 66 (66) | -7 (-7, -7) | 64 (64-64) | 6; - | - | - / 1.11 / - |
 
 ## 5. Per ride (rides with power from 1 Sep; V = indoor, Stages; VK = indoor, KICKR)
 
@@ -207,8 +215,8 @@ CTL first -> last day (highest); ATL average (highest); TSB average (lowest, hig
 | 2026-11-01 (E) |  | 57.7 | 138 | 131 | 152 | 0.87 | 58 | 79 | 173 | 13 | 29 |
 | 2026-11-03 (E) | VK | 8.4 | 17 | 137 | 149 | 0.85 | 67 | 77 | 20 | 13 | 20 |
 | 2026-11-04 (E) | VK | 7.7 | 16 | 166 | 175 | 1.00 | 8 | 77 | 26 | 21 | 70 |
-| 2026-11-06 (E) | VK | 6.4 | 13 | 131 | 157 | 0.89 | 66 | 83 | 18 | 4 | 30 |
 | 2026-11-06 (E) | VK | 17.2 | 36 | 127 | 153 | 0.87 | 80 | 78 | 46 | 8 | 12 |
+| 2026-11-06 (E) | VK | 6.4 | 13 | 131 | 157 | 0.89 | 66 | 83 | 18 | 4 | 30 |
 | 2026-11-07 (F) | V | 30.8 | 73 | 126 | 132 | 0.76 | 80 | 74 | 69 | 12 | 8 |
 | 2026-11-08 (E) | VK | 28.4 | 60 | 127 | 135 | 0.77 | 80 | 82 | 60 | 11 | 8 |
 | 2026-11-11 (F) | V | 33.1 | 69 | 120 | 150 | 0.86 | 75 | 78 | 85 | 17 | 9 |
@@ -220,55 +228,65 @@ CTL first -> last day (highest); ATL average (highest); TSB average (lowest, hig
 | 2026-11-20 (F) | V | 15.5 | 35 | 134 | 170 | 0.97 | 74 | 80 | 55 | 12 | 14 |
 | 2026-11-21 (F) |  | 60.4 | 146 | 145 | 157 | 0.90 | 34 | 86 | 197 | 29 | 37 |
 | 2026-11-22 (F) |  | 86.5 | 216 | 131 | 143 | 0.82 | 56 | 84 | 241 | 28 | 16 |
+| 2026-11-26 (F) | V | 24.0 | 46 | 136 | 169 | 0.97 | 66 | 83 | 72 | 6 | 28 |
+| 2026-11-27 (F) | V | 13.2 | 25 | 155 | 165 | 0.94 | 33 | 83 | 37 | 7 | 60 |
+| 2026-11-28 (F) | V | 47.9 | 90 | 131 | 131 | 0.75 | 68 | 85 | 85 | 30 | 2 |
+| 2026-11-29 (F) | V | 63.2 | 120 | 121 | 121 | 0.69 | 88 | 85 | 96 | 11 | 1 |
+| 2026-12-01 (F) | V | 31.6 | 60 | 153 | 174 | 0.94 | 55 | 86 | 89 | 6 | 39 |
 
 ### 5b. HR and quality
 
 | Date (src) | HR avg/max (30 s max) | HCI | HRR mod; max | Decoupling | EF |
 |---|---|---|---|---|---|
-| 2026-09-01 (E) | 142/182 (176) | 83 | 26; - | u | 1.13 |
-| 2026-09-02 (E) | 155/187 (185) | 70 | -; 38, 49 | +12.3 i | 1.08 |
-| 2026-09-03 (E) | 156/181 (180) | 81 | -; 30, 30 | +6.1 i | 1.05 |
-| 2026-09-05 (E) | 155/174 (173) | 88 | - | u | - |
+| 2026-09-01 (E) | 142/182 (176) | 84 | 26; - | u | 1.13 |
+| 2026-09-02 (E) | 155/187 (185) | 72 | -; 38, 49 | +12.3 i | 1.08 |
+| 2026-09-03 (E) | 156/181 (180) | 84 | -; 30, 30 | +6.1 i | 1.05 |
+| 2026-09-05 (E) | 155/174 (173) | 90 | - | u | - |
 | 2026-09-06 (E) | 146/174 (172) | 75 | - | +3.0 i | 1.00 |
 | 2026-09-08 (E) | 161/184 (180) | 61 | - | u | - |
-| 2026-09-09 (E) | 150/183 (182) | 72 | 31; 36, 41 | +15.0 i | 1.19 |
-| 2026-09-10 (E) | - | 63 u | - | u | - |
-| 2026-09-12 (E) | 153/187 (184) | 89 | 30; 29 | +20.9 i | 1.08 |
-| 2026-09-13 (E) | 148/176 (176) | 64 | - | -0.8 i | 1.12 |
-| 2026-09-15 (E) | 157/181 (180) | 77 | - | u | - |
-| 2026-09-16 (E) | 153/185 (184) | 85 | -; 35 | +12.1 i | 1.18 |
-| 2026-09-17 (E) | 150/184 (181) | 71 | -; 41, 44 | +13.8 i | 1.22 |
-| 2026-09-19 (E) | 157/184 (182) | 95 | 20, 24; - | +12.0 i | 1.04 |
-| 2026-09-20 (E) | 147/175 (172) | 61 | - | -2.9 i | 1.06 |
-| 2026-09-22 (E) | 163/186 (184) | 81 | - | -1.7 i | 1.09 |
+| 2026-09-09 (E) | 150/183 (182) | 71 | 31; 36, 41 | +15.0 i | 1.19 |
+| 2026-09-10 (E) | - | 62 u | - | u | - |
+| 2026-09-12 (E) | 153/187 (184) | 90 | 30; 29 | +20.9 i | 1.08 |
+| 2026-09-13 (E) | 148/176 (176) | 66 | - | -0.8 i | 1.12 |
+| 2026-09-15 (E) | 157/181 (180) | 79 | - | u | - |
+| 2026-09-16 (E) | 153/185 (184) | 84 | -; 35 | +12.1 i | 1.18 |
+| 2026-09-17 (E) | 150/184 (181) | 69 | -; 41, 44 | +13.8 i | 1.22 |
+| 2026-09-19 (E) | 157/184 (182) | 96 | 20, 24; - | +12.0 i | 1.04 |
+| 2026-09-20 (E) | 147/175 (172) | 63 | - | -2.9 i | 1.06 |
+| 2026-09-22 (E) | 163/186 (184) | 84 | - | -1.7 i | 1.09 |
 | 2026-09-23 (E) | 154/182 (177) | 84 | - | -3.2 i | 1.08 |
-| 2026-09-24 (E) | 146/177 (176) | 66 | 40; - | +2.1 i | 1.09 |
-| 2026-09-25 (E) | 145/166 (165) | 74 | - | +0.2 | 1.00 |
-| 2026-09-27 (E) | 145/189 (189) | 61 | 31, 39; 36 | +6.2 i | 1.13 |
-| 2026-09-29 (E) | 150/191 (187) | 84 | - | +5.5 i | 1.08 |
-| 2026-09-30 (E) | 155/185 (185) | 87 | - | +2.7 i | 1.06 |
-| 2026-10-02 (E) | 160/184 (183) | 91 | - | +3.5 i | 1.11 |
-| 2026-10-08 (E) | 141/182 (181) | 47 | -; 41 | -0.3 i | 1.13 |
-| 2026-10-16 (E) | 136/157 (155) | 60 | - | +4.2 | 0.93 |
+| 2026-09-24 (E) | 146/177 (176) | 67 | 40; - | +2.1 i | 1.09 |
+| 2026-09-25 (E) | 145/166 (165) | 72 | - | +0.2 | 1.00 |
+| 2026-09-27 (E) | 145/189 (189) | 60 | 31, 39; 36 | +6.2 i | 1.13 |
+| 2026-09-29 (E) | 150/191 (187) | 85 | - | +5.5 i | 1.08 |
+| 2026-09-30 (E) | 155/185 (185) | 86 | - | +2.7 i | 1.06 |
+| 2026-10-02 (E) | 160/184 (183) | 92 | - | +3.5 i | 1.11 |
+| 2026-10-08 (E) | 141/182 (181) | 39 | -; 41 | -0.3 i | 1.13 |
+| 2026-10-16 (E) | 136/157 (155) | 54 | - | +4.2 | 0.93 |
 | 2026-10-17 (E) | - | - | - | u | - |
-| 2026-10-30 (E) | 144/173 (172) | 81 | 12; - | +7.8 i | 1.00 |
+| 2026-10-30 (E) | 144/173 (172) | 80 | 12; - | +7.8 i | 1.00 |
 | 2026-10-31 (E) | 144/181 (179) | 87 | 19; - | +9.0 i | 1.01 |
-| 2026-11-01 (E) | 148/188 (186) | 77 | 35; 42, 49 | +5.9 i | 1.03 |
+| 2026-11-01 (E) | 148/188 (186) | 79 | 35; 42, 49 | +5.9 i | 1.03 |
 | 2026-11-03 (E) | 149/182 (179) | 78 | - | u | 1.00 |
-| 2026-11-04 (E) | 170/187 (184) | 21 | - | u | 1.03 |
-| 2026-11-06 (E) | 162/185 (182) | 65 | - | u | 0.96 |
-| 2026-11-06 (E) | 154/188 (186) | 39 | - | -9.6 i | 0.99 |
-| 2026-11-07 (F) | 148/180 (178) | 74 | - | +11.8 i | 0.89 |
-| 2026-11-08 (E) | 142/172 (168) | 76 | - | +6.3 i | 0.95 |
-| 2026-11-11 (F) | 148/194 (188) | 68 | 27; 36, 39 | -20.2 i | 1.02 |
-| 2026-11-12 (F) | 171/183 (180) | 77 | - | +1.5 i | 1.02 |
-| 2026-11-14 (F) | 131/182 (181) | 69 | 30; - | -3.4 | 1.01 |
-| 2026-11-15 (F) | 142/192 (189) | 56 | 22, 26; 37, 39 | +12.9 i | 1.12 |
-| 2026-11-17 (F) | 139/187 (179) | 78 | 10; - | +0.1 | 1.02 |
-| 2026-11-18 (F) | 142/189 (184) | 93 | 16; 37 | +29.5 i | 1.06 |
-| 2026-11-20 (F) | 141/192 (190) | 79 | 27; 35 | u | 1.21 |
-| 2026-11-21 (F) | 146/178 (174) | 75 | - | -3.8 i | 1.08 |
+| 2026-11-04 (E) | 170/187 (184) | 23 | - | u | 1.03 |
+| 2026-11-06 (E) | 154/188 (186) | 44 | - | -9.6 i | 0.99 |
+| 2026-11-06 (E) | 162/185 (182) | 69 | - | u | 0.96 |
+| 2026-11-07 (F) | 148/180 (178) | 72 | - | +11.8 i | 0.89 |
+| 2026-11-08 (E) | 142/172 (168) | 72 | - | +6.3 i | 0.95 |
+| 2026-11-11 (F) | 148/194 (188) | 69 | 27; 36, 39 | -20.2 i | 1.02 |
+| 2026-11-12 (F) | 171/183 (180) | 78 | - | +1.5 i | 1.02 |
+| 2026-11-14 (F) | 131/182 (181) | 73 | 30; - | -3.4 | 1.01 |
+| 2026-11-15 (F) | 142/192 (189) | 52 | 22, 26; 37, 39 | +12.9 i | 1.12 |
+| 2026-11-17 (F) | 139/187 (179) | 84 | 10; - | +0.1 | 1.02 |
+| 2026-11-18 (F) | 142/189 (184) | 96 | 16; 37 | +29.5 i | 1.06 |
+| 2026-11-20 (F) | 141/192 (190) | 80 | 27; 35 | u | 1.21 |
+| 2026-11-21 (F) | 146/178 (174) | 74 | - | -3.8 i | 1.08 |
 | 2026-11-22 (F) | 140/183 (182) | 78 | 25, 34; - | -4.1 | 1.02 |
+| 2026-11-26 (F) | 143/193 (192) | 78 | 29; - | u | 1.19 |
+| 2026-11-27 (F) | 152/170 (169) | 85 | 34; - | u | 1.08 |
+| 2026-11-28 (F) | 137/155 (153) | 78 | - | +2.7 | 0.95 |
+| 2026-11-29 (F) | 133/151 (149) | 73 | - | +2.2 | 0.91 |
+| 2026-12-01 (F) | 156/193 (191) | 64 | 6; - | +3.5 i | 1.11 |
 
 ## 6. Runs
 
@@ -279,11 +297,12 @@ CTL first -> last day (highest); ATL average (highest); TSB average (lowest, hig
 | 2026-10-03 (E) | 6.35 | 34:55 | 5:30/km | 5:34/km | 0.90 | 47 | 5:18 5:36 5:37 5:33 5:28 5:31 | 5:18 / 27:31 |
 | 2026-10-12 (E) | 5.03 | 27:41 | 5:30/km | 5:31/km | 0.91 | 38 | 5:32 5:45 5:29 5:18 5:27 | 5:18 / 27:28 |
 | 2026-10-14 (E) | 7.50 | 39:11 | 5:13/km | 5:22/km | 0.93 | 57 | 5:36 3:49 5:54 5:06 6:03 4:25 5:14 * | 3:34 / 25:08 * |
-| 2026-10-18 (E) | 2.79 | 14:10 | 5:05/km | 5:05/km | 0.98 | 23 | 5:12 5:04 | 4:55 / - |
+| 2026-10-18 (E) | 5.00 | 24:05 | 4:49/km | 5:05/km | 0.98 | 39 | 5:12 5:04 | 4:55 / - |
 | 2026-10-23 (E) | 6.45 | 34:53 | 5:24/km | 5:19/km | 0.94 | 51 | 5:53 5:17 5:14 5:01 4:55 5:43 | 4:35 / 25:52 |
 | 2026-10-26 (E) | 5.02 | 25:53 | 5:10/km | 5:06/km | 0.98 | 41 | 5:48 4:42 4:41 4:43 5:53 | 4:35 / 25:46 |
 | 2026-10-28 (E) | 5.00 | 23:31 | 4:42/km | 4:41/km | 1.07 | 45 | 5:04 4:57 4:51 4:35 4:03 | 4:03 / 23:30 |
-| 2026-11-10 (F) | 4.26 | 25:27 | 5:59/km | 6:00/km | 0.83 | 29 | 5:40 6:09 6:04 6:01 | 5:38 / - |
+| 2026-11-10 (F) | 5.11 | 30:43 | 6:01/km | 6:00/km | 0.83 | 36 | 5:40 6:09 6:04 6:01 | 5:38 / - |
+| 2026-11-25 (F) | 8.85 | 53:06 | 6:00/km | 6:05/km | 0.82 | 60 | 6:00 5:57 6:09 6:07 6:04 | 5:51 / 30:17 |
 
 \* Reps with walking recoveries (14 Oct): the pause rule removes the walks, so single splits and the windowed bests read too fast (Strava: best 1K 4:01; moving 39:06). 10 Nov: recorded 4.26 km (phone died at 4.25 km; about 5.06 km run); HR only from min 14 (strap without contact in lap 1).
 
@@ -291,14 +310,15 @@ CTL first -> last day (highest); ATL average (highest); TSB average (lowest, hig
 
 | Date (src) | HR avg/max (30 s max) | HCI | HRR mod; max | Decoupling | EF |
 |---|---|---|---|---|---|
-| 2026-10-03 (E) | 159/173 (170) | 53 | - | +2.8 s | 1.12 |
-| 2026-10-12 (E) | 172/186 (184) | 69 | - | +1.1 s | 1.03 |
-| 2026-10-14 (E) | 157/193 (192) | 32 | - | -2.7 | 1.13 |
-| 2026-10-18 (E) | 163/178 (176) | 85 | - | u | 1.17 |
+| 2026-10-03 (E) | 159/173 (170) | 63 | - | +2.8 s | 1.12 |
+| 2026-10-12 (E) | 172/186 (184) | 61 | - | +1.1 s | 1.03 |
+| 2026-10-14 (E) | 157/193 (192) | 31 | - | -2.7 | 1.13 |
+| 2026-10-18 (E) | 163/178 (176) | 87 | - | u | 1.17 |
 | 2026-10-23 (E) | 162/186 (184) | 73 | - | u | - |
-| 2026-10-26 (E) | 174/187 (185) | 71 | - | u | - |
-| 2026-10-28 (E) | 182/196 (195) | 81 | - | -4.9 s | 1.14 |
-| 2026-11-10 (F) | 160/170 (168) | 83 u | - | u | - |
+| 2026-10-26 (E) | 174/187 (185) | 68 | - | u | - |
+| 2026-10-28 (E) | 182/196 (195) | 76 | - | -4.9 s | 1.14 |
+| 2026-11-10 (F) | 160/170 (168) | 86 u | - | u | - |
+| 2026-11-25 (F) | 156/171 (170) | 71 | - | u | - |
 
 Run HCI: only 8 runs, so the run reference is thin; short fast reps (14 Oct) read low partly because HR cannot catch up with the pace.
 
