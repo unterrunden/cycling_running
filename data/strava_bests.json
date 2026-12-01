@@ -1,7 +1,7 @@
 {
- "read": "2026-11-22",
+ "read": "2026-12-01",
  "note": "Strava connector get_athlete_best_efforts (all-time), copied by Claude; [value W, date]",
- "ride_note": "the Garmin copy of the 20 Nov trainer ride, Strava 21059503183: moved to the indoor bike on 21 Nov; Strava does not let Pat retype it as Virtual Ride, so it stays a Ride",
+ "ride_note": "the Garmin copy of the 20 Nov trainer ride, Strava 21059503183: moved to the indoor bike on 21 Nov; Strava does not let Pat retype it as Virtual Ride, so it stays a Ride; the 27 Nov Edge-only ride (21143733076, MyWhoosh crashed) is also a Ride on the indoor bike [Pat 29 Nov]: its 15 min at 181 W sets no Ride best (187 W, 2 Oct)",
  "Ride": {
   "5s": [
    686,
@@ -90,24 +90,24 @@
    "2026-11-15"
   ],
   "8min": [
-   203,
-   "2026-11-15"
+   227,
+   "2026-11-26"
   ],
   "10min": [
-   190,
-   "2026-11-15"
+   223,
+   "2026-11-26"
   ],
   "15min": [
-   180,
-   "2026-11-12"
+   211,
+   "2026-12-01"
   ],
   "20min": [
-   178,
-   "2026-11-12"
+   209,
+   "2026-12-01"
   ],
   "30min": [
-   176,
-   "2026-11-12"
+   186,
+   "2026-12-01"
   ],
   "45min": [
    175,
