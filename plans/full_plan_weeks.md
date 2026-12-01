@@ -24,23 +24,23 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 | 3 | Thu 26.11. | 10-min all-out + Z2 (back on Thu; replaces the 2 x 10 and this week's 1 x 15) | indoor, fan 1 (warm-up) / 3 (test) / 1 (Z2); resistance or dynamic mode with gradient feel 0% (no ERG); Stages zero offset | 60-75 min (done: 47 min, TSS 73) | done: 10 min at 232.3 W Stages (KICKR 223.5 W), RPE 9; planned: warm-up 20 min with 2 x 1 min at about 185 W; 10 min: 195-198 W in min 0-1, 198-203 W to min 5 (+3-5 W if RPE <= 7), hold, all out in the last 2 min; then Z2 KICKR 120-130 W (cap 140) | test: go/no-go (incl. legs after the run), both FITs, RPE at 3 / 6 / 9 min, room temperature | done |
 | 3 | Fri 27.11. | Transition spin (Pat 24 Nov: short, no intensity); badminton light; done instead: 25 min with 15 min at 181 W | indoor, fan level 1 (the bike stays on the trainer until Sat morning) | 30-40 min | KICKR 120-130 W (cap 140) (110-125 W is fine), 85-95 rpm, seated, no efforts | - | done |
 | 3 | Sat 28.11. | Easy Z2 ride (the century moved: Pat could not ride it today; Sunday wet in the afternoon) | indoor (the bike is still on the trainer), fan level 1 | 45-75 min (done: 90.5 min, TSS 85) | KICKR 115-125 W, cap KICKR 135 W, 85-90 rpm, seated, no efforts; done: ERG 130 W (a MyWhoosh workout) = KICKR 129.4 W, Stages 131 W (min 10-30), 129 W in the last 30 min; HR 137-140, decoupling 2.7% | - | done |
-| 3 | Sun 29.11. | Long trainer ride (instead of the century) | indoor, fan level 1 | 2:00-2:15 h (the lower end after Saturday's 85 TSS) | ERG about 125 W (= Stages about 126-128 W: at 130 W the KICKR reads only about 1.5% low), cap Stages 135 W; optional late in the ride: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups, nothing longer | long-ride log (both FITs); bottle test (malto in the CamelBak Podium: taste, valve, drinking every 10-15 min) | planned |
-| 4 | Mon 30.11. | Rest (school sports) | - | - | - | resting HR on Tue morning | sketch |
-| 4 | Tue 01.12. | 20-min test + Z2 (moved from Sat 5 Dec) | indoor, fan level 1 (warm-up) / 3 (test) / 1 (Z2); MyWhoosh resistance or dynamic, gradient feel 0%, no ERG | 75-90 min | 30 min warm-up with 3 x 1 min at about 195 W (Stages); min 0-3 at 195-200 W, min 3-10 at 200-205 W, +3-5 W at min 10 if RPE <= 7, hold to min 16-17, then all-out (Stages, the Edge file is the reference); Z2 after | test: go/no-go, both FITs, RPE at 5 / 10 / 15 / 20 min, room temperature | sketch |
-| 4 | Wed 02.12. | Z2 ride | indoor, fan level 1 | 60-75 min | KICKR 120-130 W (cap 140) | - | sketch |
-| 4 | Thu 03.12. | Run, about 9 km (laps U1 + run home) | outdoor; home about 14:30, laps done by about 16:55 (the park closes 17:00) | about 9 km, about 53-55 min | 6:00-6:10 /km | long-run check; where and when any leg pain starts; which shoes | sketch |
-| 4 | Fri 04.12. | Rest (badminton) | - | - | - | - | sketch |
-| 4 | Sat 05.12. | Aerobic check #2 + easy Z2 (moved from Tue 1 Dec) | indoor, check setup as on 17 Nov (fan 1 for the warm-up and 130 W, 2 from the 150 W block); bike off the trainer in the evening with his dad | 60-75 min | check: 20 min at KICKR 130 W, 10 min at KICKR 150 W (ERG, the 17 Nov scale), then KICKR 120-130 W (cap 140) | aerobic check #2 (both FITs; also the KICKR / Stages ratio at 130 / 150 W) | sketch |
-| 4 | Sun 06.12. | First 100 km (C27 century), provisional: Thursday's forecast decides; fallback a long trainer ride and the century on 13 Dec | outdoor; start 11:00-11:30, 11:40 at the latest (sunset 16:28) | 100.1 km, about 4:10-4:30 h moving + 15-20 min stops (fallback: 2:00-2:30 h indoors) | Stages 115-125 W (cap 135) evenly, Edge alert 140 W, climbs up to about 150 W; no segment efforts | long-ride log; Stages zero offset after about 10 min | sketch |
+| 3 | Sun 29.11. | Long trainer ride (instead of the century) | indoor, fan level 1 | 2:00-2:15 h (done: 2:00 h, TSS 96) | ERG about 125 W, cap Stages 135 W; done: ERG 120 W = KICKR 119.5 W, Stages 121 W; HR 133-136, decoupling 1.9% | long-ride log (both FITs); the bottle test moved (bottles cleaned first) | done |
+| 4 | Mon 30.11. | Rest (school sports) | - | - | - | resting HR on Tue morning | done |
+| 4 | Tue 01.12. | 20-min test + Z2 (moved from Sat 5 Dec) | indoor, fan 1 / 3 / 1; MyWhoosh resistance or dynamic, gradient feel 0%, no ERG | 75-90 min (done: 61 min, TSS 89) | planned: min 0-3 210-213 W, 3-9 207-210 W, checkpoints at min 10 and 15, min 18-20 all-out; done: Stages 215.3 W (min 1-12 about 210 W, min 12-18 about 214 W, last 2 min 249 W, last minute 270 W), KICKR 209.2 W | test: resting HR 53, zero offset after 8 min, both FITs | done |
+| 4 | Wed 02.12. | Z2 ride | indoor, fan level 1 | 60-75 min | ERG 120 W (Stages about 121 W), cap Stages 135 W, 85-90 rpm, no efforts | - | planned |
+| 4 | Thu 03.12. | Run, about 9 km: 5 laps U1 + U5 home [Pat 1 Dec: confirmed] | outdoor; home about 14:30, at the park by about 15:45, laps done by 16:55 (the park closes 17:00; sunset 16:29) | about 8.9 km, about 53-55 min | 6:00-6:10 /km | long-run check: where and when any leg pain starts; which shoes; phone at 100% | planned |
+| 4 | Fri 04.12. | Rest (badminton) | - | - | - | - | planned |
+| 4 | Sat 05.12. | Chain clean, then aerobic check #2 + easy Z2 (moved from Tue 1 Dec) | indoor, check setup as on 17 Nov (fan 1 for the warm-up and 130 W, 2 from the 150 W block); bike off the trainer in the evening with his dad | 60-75 min | Stages zero offset in the warm-up; check: 20 min at KICKR ERG 130 W, 10 min at KICKR ERG 150 W (the 17 Nov setup), then ERG 120 W | aerobic check #2 (both FITs: HR of the last 10 min at 130 W and the last 5 min at 150 W, the KICKR / Stages ratio with a clean chain) | planned |
+| 4 | Sun 06.12. | First 100 km (C27 century), provisional: Thursday's forecast decides; fallback a 2:00-2:30 h trainer ride and the century on 13 Dec | outdoor; start 11:00-11:30 once above about 2 C, 11:45 at the latest (sunset 16:28) | 100.1 km, about 4:10-4:30 h moving + 15-20 min stops (fallback: 2:00-2:30 h indoors) | Stages 115-125 W evenly (cap 135, Edge alert 140 W), climbs up to about 150 W; no segment efforts | long-ride log; Stages zero offset after about 10 min; go/no-go on Thursday and Sunday morning | planned |
 | 5 | Mon 07.12. | Rest | - | - | - | - | sketch |
-| 5 | Tue 08.12. | 1 x 20 min steady state + Z2 | indoor, fan 1 / 2 for the interval | 75-90 min | 20 min at 95-98% of the FTP set on 1 Dec (FTP 175: 166-172 W; FTP 182: 173-178 W; Stages scale, KICKR ERG about 3% lower while the offset lasts); rest KICKR 120-130 W (cap 140) | interval log | sketch |
+| 5 | Tue 08.12. | 1 x 20 min steady state + Z2 | indoor, fan 1 / 2 for the interval | 75-90 min | 20 min at 176-181 W on the Stages (95-98% of the planning FTP 185; KICKR ERG about 3% lower while the offset lasts: recheck after the 5 Dec chain clean); rest KICKR 120-130 W (cap 140) | interval log | sketch |
 | 5 | Wed 09.12. | Run, about 9-10 km | outdoor (laps U1 + run home) | about 9-10 km, 55-60 min | 6:00-6:10 /km | long-run check | sketch |
-| 5 | Thu 10.12. | 2 x 10 min steady state + Z2 | indoor, fan 1 / 2 | 75-90 min | 2 x 10 min at 97-100% of the FTP (FTP 175: 170-175 W; FTP 182: 177-182 W), 5 min easy between; rest KICKR 120-130 W (cap 140) | interval log | sketch |
+| 5 | Thu 10.12. | Z2 + 3 x 1 min openers (the TTE check follows on Saturday); 2 x 10 min at 179-185 W only if the check moves to the Christmas break | indoor, fan 1 / 2 | 60-75 min | KICKR 120-130 W (cap 140); 3 x 1 min at about 195 W (105%), 3 min easy between | - | sketch |
 | 5 | Fri 11.12. | Rest (badminton) | - | - | - | - | sketch |
-| 5 | Sat 12.12. | TTE check [Pat 29 Nov: yes] if the century was ridden on 6 Dec; otherwise an easy Z2 ride (the check then in the Christmas break) | indoor or outdoor (bike swap as needed); the TTE check indoors | 60-90 min (TTE check about 90-100 min) | KICKR 120-130 W (cap 140) / Stages 115-125 W (cap 135); TTE check: hold the FTP set on 1 Dec (the CP rule: likely 175-190 W on the Stages, never the 20-min average of about 200-210 W; resistance mode) until he cannot or 60 min | TTE check: time to exhaustion at the 1 Dec FTP | sketch |
+| 5 | Sat 12.12. | TTE check at 185 W [Pat 29 Nov: yes] if the century was ridden on 6 Dec; otherwise an easy Z2 ride (the check then in the Christmas break) | indoor (resistance or dynamic mode, gradient feel 0%, fan 3); the bike back on the trainer after the century | about 90-100 min with warm-up and cool-down | TTE check: 185 W on the Stages (the planning FTP; never the 20-min average) until 180 W cannot be held for 30 s, or 60 min; expected about 45-55 min [mine] | TTE check: time, RPE every 10 min, both FITs | sketch |
 | 5 | Sun 13.12. | Long outdoor ride 80-110 km (the century if 6 Dec did not happen) | outdoor; sunset 16:26 | 80-110 km, about 3:30-4:30 h | Stages 115-125 W (cap 135), Edge alert 140 W | long-ride log | sketch |
 | 6 | Mon 14.12. | Rest (school sports) | - | - | - | - | sketch |
-| 6 | Tue 15.12. | Aerobic check #3 + 2 x 10 min | indoor, check setup as on 17 Nov | 80-95 min | check 20 min at KICKR 130 W + 10 min at 150 W; 2 x 10 min at 98-100% of the FTP (FTP 175: 172-175 W; FTP 182: 178-182 W); rest KICKR 120-130 W (cap 140) | aerobic check #3; interval log | sketch |
+| 6 | Tue 15.12. | Aerobic check #3 + 2 x 10 | indoor, check setup as on 17 Nov | 80-95 min | check 20 min at KICKR 130 W + 10 min at 150 W; 2 x 10 min at 181-185 W on the Stages (98-100% of the FTP after the TTE check); rest KICKR 120-130 W (cap 140) | aerobic check #3; interval log | sketch |
 | 6 | Wed 16.12. | Run, about 10 km | outdoor | about 10 km, about 60 min | 6:00-6:10 /km | long-run check | sketch |
 | 6 | Thu 17.12. | Z2 ride | indoor | 60-75 min | KICKR 120-130 W (cap 140) | - | sketch |
 | 6 | Fri 18.12. | Rest (badminton) | - | - | - | - | sketch |
@@ -215,74 +215,74 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 - Feel: very easy, RPE 2-3 (done: RPE 3, feel 4, legs 6).
 - Notes: [Pat 28 Nov] He could not ride the century today; the century moves to Sun 6 Dec (provisional), week 4 rebuilt around it [Pat: agreed]. Today [Pat asked; mine: fine]: an easy indoor Z2 ride after two rest days this week (Mon, Tue), 45-75 min at KICKR 115-125 W, cap KICKR 135 W (the KICKR reads about 3.5% below the Stages since 26 Nov, so KICKR 125 W is about Stages 130 W), fan level 1, no efforts. Load: about 35-45 TSS; Tuesday's test stays fresh (Sunday easy, Monday rest). History: on 27 Nov the century was moved to today because of Sunday's rain and sleet forecast.
 
-**Sun 29.11. Long trainer ride (instead of the century)** (planned)
+**Sun 29.11. Long trainer ride (instead of the century)** (done)
 
-- Goal: Aerobic volume (goal a/b) without the wet roads; first test of the CamelBak bottles.
-- Where / duration: indoor, fan level 1; 2:00-2:15 h (the lower end after Saturday's 85 TSS).
-- Targets: ERG about 125 W (= Stages about 126-128 W: at 130 W the KICKR reads only about 1.5% low), cap Stages 135 W; optional late in the ride: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups, nothing longer.
-- Feel: easy, RPE 3.
-- Checks: long-ride log (both FITs); bottle test (malto in the CamelBak Podium: taste, valve, drinking every 10-15 min).
+- Goal: Aerobic volume (goal a/b) without the wet roads.
+- Where / duration: indoor, fan level 1; 2:00-2:15 h (done: 2:00 h, TSS 96).
+- Targets: ERG about 125 W, cap Stages 135 W; done: ERG 120 W = KICKR 119.5 W, Stages 121 W; HR 133-136, decoupling 1.9%.
+- Feel: easy, RPE 3 (done: RPE 4, feel 5, legs 6).
+- Checks: long-ride log (both FITs); the bottle test moved (bottles cleaned first).
 - Notes: [Pat 28 Nov] Indoors, 2+ hours without prolonged efforts, perhaps some openers [mine: agreed]. [mine 28 Nov, after Saturday's ride] 2:00-2:15 h rather than 2:30 (Saturday was 90 min at ERG 130 W, TSS 85 instead of 35-45; TSB going into Tuesday about -8 with 2:00 h vs -10.5 with 2:30 h); ERG about 125 W: on 28 Nov ERG 130 W read Stages 131 W (KICKR / Stages 0.986), so at Z2 the KICKR is now only about 1.5% low (about 3.5% at 175-230 W); 130 W is the top of Z2 (75% of 175 W; 30% of Saturday's seconds were in Z3 by the Stages). Fan level 1, cadence 85-90; bottles [Pat 28 Nov: the CamelBak Podium arrived 27 Nov, not tested yet]: two 710 ml with about 40 g malto each, drink every 10-15 min from about 20-30 min; openers only late and short: 2 x 1 min at about 185 W (Stages) and 2 x 10 s spin-ups; carbohydrate about 40 g/h from the first hour (over 75 min), 500-750 ml/h. Forecast that ruled the century out (yr.no 28 Nov 11:20 UTC; wetter.net 13:15): dry and overcast until 13-14 h, then light rain or sleet at 2-3 C from 14-15 h; a 09:30 start at 0 C after a frost night would have been needed to finish dry.
 
 
 ## Week 4 (about 7.5-8.5 h of riding with the century (about 5.5-6.5 h without) + 55 min run; sketch)
 
-**Mon 30.11. Rest (school sports)** (sketch)
+**Mon 30.11. Rest (school sports)** (done)
 
-- Goal: Fresh for Tuesday's test.
+- Goal: Fresh for Tuesday's test (TSB about -7 going into Tuesday).
 - Where / duration: -; -.
 - Targets: -.
 - Feel: light.
 - Checks: resting HR on Tue morning.
-- Notes: Bike swap: back on the trainer on Mon 30 or Tue 1 Dec before the aerobic check (with his dad; week 4 is a trainer week); after the remount: KICKR cable slack, wheel, brakes and shifting checked, Stages zero offset in the warm-up on Tue.
+- Notes: Rest; school sports (light). The bike stays on the trainer (since 26 Nov; the 28 Nov swap was cancelled with the century) until Saturday evening. TSB going into Tuesday about -7 [digest 30 Nov]. Strava export of 30 Nov in the repo (requested on the morning of 30 Nov, link at 08:25: the next request is possible from about 08:30 on Mon 7 Dec, after the century).
 
-**Tue 01.12. 20-min test + Z2 (moved from Sat 5 Dec)** (sketch)
+**Tue 01.12. 20-min test + Z2 (moved from Sat 5 Dec)** (done)
 
-- Goal: Mid-plan FTP check (sets the FTP and the interval watts for weeks 5-6); W' recalibration.
-- Where / duration: indoor, fan level 1 (warm-up) / 3 (test) / 1 (Z2); MyWhoosh resistance or dynamic, gradient feel 0%, no ERG; 75-90 min.
-- Targets: 30 min warm-up with 3 x 1 min at about 195 W (Stages); min 0-3 at 195-200 W, min 3-10 at 200-205 W, +3-5 W at min 10 if RPE <= 7, hold to min 16-17, then all-out (Stages, the Edge file is the reference); Z2 after.
-- Feel: all-out, RPE 9-10.
-- Checks: test: go/no-go, both FITs, RPE at 5 / 10 / 15 / 20 min, room temperature.
-- Notes: Moved from Sat 5 Dec [Pat 28 Nov: agreed] so that the 100 km can go on Sunday 6 Dec. Freshness: Sunday easy (2-2.5 h Z2), Monday rest (school sports, light); no run Sun/Mon (guard window). Go/no-go: rested, resting HR at most about 52-53, no symptoms. Indoors: MyWhoosh resistance or dynamic mode on a course with some elevation and gradient feel 0% [Pat 22 Nov: a fully flat course reads the distance slightly high], not ERG; fan level 3, window and door closed; bib shorts worth trying; no app switching. Expected about 200-210 W fresh [mine, revised 26 Nov after the 10 min at 232.3 W: 2P CP 185 / W' 28 kJ gives 209 W, the power law through 10 and 60 min 208 W; the old forecast 184-188 W used CP = FTP 175]. FTP from it: CP = 2 x P20 - 232.3 W, FTP = 0.96 x CP, capped by 0.95 x P20; weeks 5-6 use it if 181 W or more (coach_notes.md section 6). Send both FITs, RPE at 5/10/15/20 min, room temperature and fan level. Afterwards the FTP and the interval watts for weeks 5-6 (Tue 8 and Thu 10 Dec, Tue 15 Dec).
+- Goal: Mid-plan FTP check: planning FTP 185 W from 1 Dec (CP rule 190 W, capped until the TTE check); CP 198 W / W' 20.4 kJ.
+- Where / duration: indoor, fan 1 / 3 / 1; MyWhoosh resistance or dynamic, gradient feel 0%, no ERG; 75-90 min (done: 61 min, TSS 89).
+- Targets: planned: min 0-3 210-213 W, 3-9 207-210 W, checkpoints at min 10 and 15, min 18-20 all-out; done: Stages 215.3 W (min 1-12 about 210 W, min 12-18 about 214 W, last 2 min 249 W, last minute 270 W), KICKR 209.2 W.
+- Feel: all-out (done: RPE 8 / 8.5 / 9 / 9.5 at 5 / 10 / 15 / 20 min, 8 overall).
+- Checks: test: resting HR 53, zero offset after 8 min, both FITs.
+- Notes: Done [Pat 1 Dec; mine]: Stages 215.3 W for 20 min (Edge lap 2; per minute 207-218 to min 17, then 220 / 228 / 270; halves 210.1 / 220.5 W), KICKR 209.2 W (0.972), HR 181.3 avg, 183.4 in the last 15 min, max 193, cadence 93; RPE 8 / 8.5 / 9 / 9.5 at 5 / 10 / 15 / 20 min, 8 overall, feel 6, legs 9, soreness 0, sleep 7 h, resting HR 53 (slightly raised); room 14.0 -> 16.7 C; zero offset after 8 min. FTP [mine; Pat proposed 185]: CP = 2 x 215.3 - 232.3 = 198.3 W, 0.96 x CP = 190.4 W (cap 0.95 x P20 = 204.5 W), so planning FTP 185 W (capped until the TTE check); load metrics in December use 185 W; W' for intervals.icu at FTP 185: about 20 kJ (the integral model needs 18.5 kJ for this test and 19.8 kJ for the 26 Nov 10 min). Pacing [mine]: the first 12 min sat at about 210 W (plan 207-213), the min-10 raise came at min 12 (214 W), the min-15 raise was not taken, and the last 2 min at 249 W (last minute 270 W, a 10-s peak of 326 W) show W' left: about 2-3 W more were likely possible with the min-15 step (Pat's own estimate too).
 
-**Wed 02.12. Z2 ride** (sketch)
+**Wed 02.12. Z2 ride** (planned)
 
 - Goal: Easy volume the day after the test (no run: guard window).
 - Where / duration: indoor, fan level 1; 60-75 min.
-- Targets: KICKR 120-130 W (cap 140).
-- Feel: easy, RPE 3.
-- Notes: Easy volume the day after the test; no run today (guard window: no run the day after an all-out test of 20 min or more). KICKR 120-130 W (cap 140), fan 1, no efforts.
+- Targets: ERG 120 W (Stages about 121 W), cap Stages 135 W, 85-90 rpm, no efforts.
+- Feel: easy, RPE 2-3.
+- Notes: Easy volume the day after the test; no run today (guard window: no run the day after an all-out test of 20 min or more). ERG 120 W (Stages about 121 W), fan 1, 85-90 rpm, no efforts, 60-75 min. Evening: the run forecast for Thursday (yr.no, wetter.net) and the century forecast for Sunday (recheck; decision Thursday).
 
-**Thu 03.12. Run, about 9 km (laps U1 + run home)** (sketch)
+**Thu 03.12. Run, about 9 km: 5 laps U1 + U5 home [Pat 1 Dec: confirmed]** (planned)
 
-- Goal: Long-run build: about 9 km again; +1 lap only if the 25 Nov run's leg pain stayed away (new shoes).
-- Where / duration: outdoor; home about 14:30, laps done by about 16:55 (the park closes 17:00); about 9 km, about 53-55 min.
+- Goal: Long-run build: about 9 km again, comparable with 25 Nov; +1 lap only once a run stays pain-free.
+- Where / duration: outdoor; home about 14:30, at the park by about 15:45, laps done by 16:55 (the park closes 17:00; sunset 16:29); about 8.9 km, about 53-55 min.
 - Targets: 6:00-6:10 /km.
-- Feel: conversational.
-- Checks: long-run check; where and when any leg pain starts; which shoes.
-- Notes: The week's run (moved from Wed: the test is on Tue) [mine]; Thursdays work [Pat 25 Nov: home about 14:30]; school sports first (light). Distance [mine]: hold about 9 km rather than add a lap while the leg pain keeps appearing from lap 4 (10 and 25 Nov); +1 lap again once a run stays pain-free. Timing [Pat 25 Nov]: the Schlosspark closes at 17:00 from November to February: start the laps by about 16:00, or run the 2.4-3 km to the park as the warm-up and home afterwards (the run home counts, as on 25 Nov). Phone at 100% (not 71%), inside pocket; strap wet and checked after the first 500 m; light or reflective vest for the way home after sunset (16:31). New shoes [Pat 26 Nov: a newer pair to try next week]: note which pair and whether the thigh stays quiet.
+- Feel: conversational, RPE 3-4.
+- Checks: long-run check: where and when any leg pain starts; which shoes; phone at 100%.
+- Notes: The week's run [Pat 1 Dec: Thursday confirmed]: Thursday is the only day the guard windows leave (Wednesday follows the test, Friday is out, Saturday is the day before the century). Forecast (30 Nov): yr.no about 5 C at 13 h, light rain mostly in the morning; wetter.net 5-6 C, 2.8 mm for the day: light rain is no reason to skip; heavy or steady rain -> skip this week's run. Route: 5 laps U1 + U5 home (8.85 km on 25 Nov), so the leg-pain check is comparable; at the park by about 15:45 (school sports first, light), laps done by 16:55 (the park closes 17:00), sunset 16:29: a light or reflective vest for the way home. Distance [mine]: hold about 9 km while the right-thigh pain keeps appearing from lap 4 (10 and 25 Nov); +1 lap once a run stays pain-free. 6:00-6:10 /km, RPE 3-4. Phone at 100%, airplane mode with location on, inside pocket; strap wet and checked after the first 500 m. New shoes [Pat 26 Nov: a newer pair to try]: note which pair and whether the thigh stays quiet. No run on Saturday (the day before the century).
 
-**Fri 04.12. Rest (badminton)** (sketch)
+**Fri 04.12. Rest (badminton)** (planned)
 
 - Goal: Fresh for the weekend.
 
-**Sat 05.12. Aerobic check #2 + easy Z2 (moved from Tue 1 Dec)** (sketch)
+**Sat 05.12. Chain clean, then aerobic check #2 + easy Z2 (moved from Tue 1 Dec)** (planned)
 
-- Goal: Aerobic trend (goal a); legs loose for Sunday.
+- Goal: Aerobic trend (goal a); the clean-chain meter comparison; legs loose for Sunday.
 - Where / duration: indoor, check setup as on 17 Nov (fan 1 for the warm-up and 130 W, 2 from the 150 W block); bike off the trainer in the evening with his dad; 60-75 min.
-- Targets: check: 20 min at KICKR 130 W, 10 min at KICKR 150 W (ERG, the 17 Nov scale), then KICKR 120-130 W (cap 140).
+- Targets: Stages zero offset in the warm-up; check: 20 min at KICKR ERG 130 W, 10 min at KICKR ERG 150 W (the 17 Nov setup), then ERG 120 W.
 - Feel: easy, RPE 3-4.
-- Checks: aerobic check #2 (both FITs; also the KICKR / Stages ratio at 130 / 150 W).
-- Notes: Aerobic check #2, moved from Tue 1 Dec: same setup as 17 Nov (fan level 1 for the warm-up and the 130 W block, level 2 from the 150 W block, window and door closed, room temperature, cadence 85-90, KICKR ERG 130 / 150 W as on 17 Nov so the HR stays comparable; both FITs, which also give the KICKR / Stages ratio at 130 and 150 W after the 26-27 Nov offset). Not the day after a run (Thu run, Fri rest), a test or a long ride. Then easy Z2, 60-75 min in total; the day before the century: nothing harder. Evening: the bike off the trainer with his dad, a short check (brakes, gears, tyre pressure), lights and Edge charged, food packed.
+- Checks: aerobic check #2 (both FITs: HR of the last 10 min at 130 W and the last 5 min at 150 W, the KICKR / Stages ratio with a clean chain).
+- Notes: [Pat 1 Dec: the chain and the bike get cleaned on Saturday.] Before the ride [Pat 28 Nov: the chain gets cleaned before the bike goes outside; mine: before the check, so this ride gives the clean-chain KICKR / Stages ratio at 130 and 150 W against 28-29 Nov (dirty chain: about 0.98-1.00 at 120-130 W) and the 17 Nov baseline (1.06 at 130 W)]: clean and lube the chain, wipe off the excess. Aerobic check #2, moved from Tue 1 Dec: same setup as 17 Nov (fan level 1 for the warm-up and the 130 W block, level 2 from the 150 W block, window and door closed, room temperature, cadence 85-90): 10 min easy with the Stages zero offset at about min 8, 20 min at KICKR ERG 130 W, 10 min at KICKR ERG 150 W, then ERG 120 W; 60-75 min in total; both FITs; note the HR of the last 10 min at 130 W and the last 5 min at 150 W. The Thursday run is two days earlier: fine for the check. The day before the century: nothing harder. Evening: the bike off the trainer with his dad, a short check ride or spin (brakes, gears through all sprockets, tyre pressure), lights and Edge charged, food packed (malto, the croissant, gummies, money or card), bottles cleaned and filled.
 
-**Sun 06.12. First 100 km (C27 century), provisional: Thursday's forecast decides; fallback a long trainer ride and the century on 13 Dec** (sketch)
+**Sun 06.12. First 100 km (C27 century), provisional: Thursday's forecast decides; fallback a 2:00-2:30 h trainer ride and the century on 13 Dec** (planned)
 
 - Goal: Milestone: first 100 km (goal b).
-- Where / duration: outdoor; start 11:00-11:30, 11:40 at the latest (sunset 16:28); 100.1 km, about 4:10-4:30 h moving + 15-20 min stops (fallback: 2:00-2:30 h indoors).
-- Targets: Stages 115-125 W (cap 135) evenly, Edge alert 140 W, climbs up to about 150 W; no segment efforts.
+- Where / duration: outdoor; start 11:00-11:30 once above about 2 C, 11:45 at the latest (sunset 16:28); 100.1 km, about 4:10-4:30 h moving + 15-20 min stops (fallback: 2:00-2:30 h indoors).
+- Targets: Stages 115-125 W evenly (cap 135, Edge alert 140 W), climbs up to about 150 W; no segment efforts.
 - Feel: easy, RPE 3-5 late on.
-- Checks: long-ride log; Stages zero offset after about 10 min.
-- Notes: Provisional [mine, 28 Nov]: yr.no (28 Nov) shows 6 Dec dry, partly cloudy to cloudy, very light wind (1-4 km/h), about -2.4 C at 07 h and 1.5-2 C at midday; 8 days out the forecast is unreliable: recheck Wed 2 Dec, decide Thu 3 Dec. Cold: ice risk on shaded paths in the morning after a frost night, so start late morning once above 0 C; sunset 16:28 (latest start about 11:40 with 20-30 min of stops). Fallback: a long trainer ride (2:00-2:30 h) and the century on Sun 13 Dec. The century plan below (written for 29 Nov) applies; clock times and the wind model are recomputed in the week before: C27 century, revised 22-23 Nov [Pat: same komoot tour 3379567079, waypoints changed: reversed, home via the Rösberg descent, refill earlier in Düren; on 23 Nov the start via Heide, km 27-33 via Eschweiler über Feld and the B 264 at Golzheim, km 57-62 via Disternich]: 100.1 km, +262 m (my smoothing), 50 sharp turns; furthest point 29.1 km from home at the refill (km 39.2). Model at 120 W (factor 1.046): 4:19 h moving in the forecast ESE wind about 14 km/h (yr.no, 23 Nov 08:21 UTC: ESE 12-14 km/h, -2 C at 07 h, 2.9 C at 13 h, dry): 1:24 h to the JET with the wind behind, 2:54 h back into it, including the longest straight (11.3 km ESE, km 69-80) straight into the wind; calm 4:08, WSW 17 km/h 4:27, E 20 km/h 4:30 h. From an 11:15 start (moving only, ESE): km 25 12:08, the JET 12:39, km 75 14:31, km 89 15:11, home 15:34; with 15-20 min of stops about 15:50-15:55 (sunset 16:32; Pat's window to 16:47-16:52). Start 11:00-11:30, at the latest 11:45. Clock checks: at km 25 (Nörvenich) by 13:00 (13:20 in calm or a west wind; 12:50 in an east wind of 20 km/h) -> the full route, else cut km 25 -> km 53.5 (6.6 km straight line; check the roads; about 78 km) and refill at the Aral at km 23.8; leave the JET by 13:40 (14:00 in calm or a west wind): after km 33 no cut saves more than about 7 km, so if later: no further stops, 125-130 W on the flat (saves 5-10 min), finish by sunset + 20 min. Refill: JET, Nideggener Straße 175, Düren-Rölsdorf (km 39.2, 20 m off; OSM Sun 08-23 h: verify); fallbacks PM Friedrich-Ebert-Platz (km 37.0, 24/7 per OSM), Westfalen Nikolaus-Otto-Straße (km 41.4), Total Morschenich (km 33.8, 24/7). Optional top-up: Aral Bonner Straße 70, Weilerswist (km 74.4, 52 m off, 24/7 per OSM); Shell Heimerzheim (km 81.2). Fluid [Pat 22 Nov: 2 x 710 ml CamelBak expected by Sunday, perhaps a 620 ml one; about 1.42 l before the refill, about 2 l in total]: sip every 10-15 min, about 350-450 ml/h; at the JET (about 1:30 h in) about 0.5-0.65 l drunk: top both bottles up to full, which then carry him about 3:05 h (enough up to about 450 ml/h); if less than about 0.5 l is left at km 75, top up there (2-3 min), or carry the 620 ml bottle in a back pocket as the reserve. Fuel [Pat 22 Nov: the pre-ride meal counts; step by step]: breakfast about 150 g carbohydrate 2-3 h before; about 45 g malto per 710 ml bottle (about 6%) and one pre-weighed bag of about 40-45 g for the top-up at the JET; food (the croissant, about 30 gummies: about 75-80 g) in small portions from about 1:30 h; in total about 190 g = about 45 g/h from 0:45 h. Stops: the JET 6-8 min (incl. the pee stop), the rest traffic; target under 15-20 min. Power: 115-125 W evenly, cap 135 W (Edge alert 140 W), up to about 150 W on the climbs (km 2.2, 39.5 right after the refill, 80.3 up the Ville); hold the watts, not the speed, into the headwind home. No segment efforts: Erp-Friesheim (km 64.7) and L33 ost (km 70.2) are the tempting flat ones; Knallgas runter (km 88.7) is the descent: ride it controlled (cold, leaves, low sun); Kierberger, Liblarer, Erdbeer-Radweg, the Nörvenich TTs and the Kurfürsten Sprints are ridden in reverse. Long bib shorts, warm gloves, toe covers or overshoes worth it at about 2 C, lights on from the start.
+- Checks: long-ride log; Stages zero offset after about 10 min; go/no-go on Thursday and Sunday morning.
+- Notes: Provisional [mine, 30 Nov]: decision on Thursday 3 Dec with the Wednesday-evening and Thursday forecasts. Forecasts of 30 Nov disagree: yr.no -1 C at 07 h, about 1 C at 13 h, almost no wind, dry, dew point below 0; wetter.net 1 / 8 C, NW gusts 21 km/h, 0.6 mm, heavily cloudy. Go criteria [mine]: dry roads (no rain in the 12 h before the start), at least about 3 C by late morning and no frost, hoarfrost or freezing fog on the roads when he starts (start once above about 2 C), gusts under about 35 km/h, legs fine (feel 5 or more, soreness 2/10 or less, resting HR at most about 53). An all-day 0-2 C (yr.no now) means ice risk on shaded paths and 4.5 h of cold for a 56 kg rider: then the fallback, a 2:00-2:30 h trainer ride and the century on Sun 13 Dec. Sunset 16:28: latest start 11:45 [planner 30 Nov: 4:09-4:21 h moving at 120 W in calm to 15 km/h wind; mine: plus about 2-3% for the denser cold air and winter kit, so about 4:15-4:30 h, plus 15-20 min of stops; finish by 16:43-16:48 leaves about 11:50-12:10, so 11:45 keeps a small buffer]; a late-morning start 11:00-11:30 is the plan. Kit at 0-4 C: the long bib shorts and joggers, long sleeve, the jacket, warm gloves, toe covers or overshoes worth it, a buff. The century plan below (written for 29 Nov) applies; clock times and the wind model are recomputed in the week before: C27 century, revised 22-23 Nov [Pat: same komoot tour 3379567079, waypoints changed: reversed, home via the Rösberg descent, refill earlier in Düren; on 23 Nov the start via Heide, km 27-33 via Eschweiler über Feld and the B 264 at Golzheim, km 57-62 via Disternich]: 100.1 km, +262 m (my smoothing), 50 sharp turns; furthest point 29.1 km from home at the refill (km 39.2). Model at 120 W (factor 1.046): 4:19 h moving in the forecast ESE wind about 14 km/h (yr.no, 23 Nov 08:21 UTC: ESE 12-14 km/h, -2 C at 07 h, 2.9 C at 13 h, dry): 1:24 h to the JET with the wind behind, 2:54 h back into it, including the longest straight (11.3 km ESE, km 69-80) straight into the wind; calm 4:08, WSW 17 km/h 4:27, E 20 km/h 4:30 h. From an 11:15 start (moving only, ESE): km 25 12:08, the JET 12:39, km 75 14:31, km 89 15:11, home 15:34; with 15-20 min of stops about 15:50-15:55 (sunset 16:32; Pat's window to 16:47-16:52). Start 11:00-11:30, at the latest 11:45. Clock checks: at km 25 (Nörvenich) by 13:00 (13:20 in calm or a west wind; 12:50 in an east wind of 20 km/h) -> the full route, else cut km 25 -> km 53.5 (6.6 km straight line; check the roads; about 78 km) and refill at the Aral at km 23.8; leave the JET by 13:40 (14:00 in calm or a west wind): after km 33 no cut saves more than about 7 km, so if later: no further stops, 125-130 W on the flat (saves 5-10 min), finish by sunset + 20 min. Refill: JET, Nideggener Straße 175, Düren-Rölsdorf (km 39.2, 20 m off; OSM Sun 08-23 h: verify); fallbacks PM Friedrich-Ebert-Platz (km 37.0, 24/7 per OSM), Westfalen Nikolaus-Otto-Straße (km 41.4), Total Morschenich (km 33.8, 24/7). Optional top-up: Aral Bonner Straße 70, Weilerswist (km 74.4, 52 m off, 24/7 per OSM); Shell Heimerzheim (km 81.2). Fluid [Pat 22 Nov: 2 x 710 ml CamelBak expected by Sunday, perhaps a 620 ml one; about 1.42 l before the refill, about 2 l in total]: sip every 10-15 min, about 350-450 ml/h; at the JET (about 1:30 h in) about 0.5-0.65 l drunk: top both bottles up to full, which then carry him about 3:05 h (enough up to about 450 ml/h); if less than about 0.5 l is left at km 75, top up there (2-3 min), or carry the 620 ml bottle in a back pocket as the reserve. Fuel [Pat 22 Nov: the pre-ride meal counts; step by step]: breakfast about 150 g carbohydrate 2-3 h before; about 45 g malto per 710 ml bottle (about 6%) and one pre-weighed bag of about 40-45 g for the top-up at the JET; food (the croissant, about 30 gummies: about 75-80 g) in small portions from about 1:30 h; in total about 190 g = about 45 g/h from 0:45 h. Stops: the JET 6-8 min (incl. the pee stop), the rest traffic; target under 15-20 min. Power: 115-125 W evenly, cap 135 W (Edge alert 140 W), up to about 150 W on the climbs (km 2.2, 39.5 right after the refill, 80.3 up the Ville); hold the watts, not the speed, into the headwind home. No segment efforts: Erp-Friesheim (km 64.7) and L33 ost (km 70.2) are the tempting flat ones; Knallgas runter (km 88.7) is the descent: ride it controlled (cold, leaves, low sun); Kierberger, Liblarer, Erdbeer-Radweg, the Nörvenich TTs and the Kurfürsten Sprints are ridden in reverse. Long bib shorts, warm gloves, toe covers or overshoes worth it at about 2 C, lights on from the start.
 
 
 ## Week 5 (about 7-8 h of riding + about 1 h run; sketch)
@@ -295,10 +295,10 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 
 - Goal: Longer steady state (goal c).
 - Where / duration: indoor, fan 1 / 2 for the interval; 75-90 min.
-- Targets: 20 min at 95-98% of the FTP set on 1 Dec (FTP 175: 166-172 W; FTP 182: 173-178 W; Stages scale, KICKR ERG about 3% lower while the offset lasts); rest KICKR 120-130 W (cap 140).
+- Targets: 20 min at 176-181 W on the Stages (95-98% of the planning FTP 185; KICKR ERG about 3% lower while the offset lasts: recheck after the 5 Dec chain clean); rest KICKR 120-130 W (cap 140).
 - Feel: RPE 6-7.
 - Checks: interval log.
-- Notes: Interval watts [mine, 28 Nov; Pat asked for a small bump]: as % of the FTP set by the 1 Dec 20-min test (not of 175 W unless the test confirms it): 1 x 20 at 95-98%. The evidence for the bump is aerobic, not anaerobic: 17-18 Nov 159-160 W at RPE 6-6.5 (he felt an hour was possible), 27 Nov 15 min at 181 W at RPE 5 (feel 4), and the 10-min 232 W; steady states stay at or below 100% of the FTP, since they train the sustained side (his weaker one). Stop rule: power more than 5% below target for over a minute, or RPE above 8 before the last third. Indoors: ERG targets on the KICKR about 3% lower than the Stages values while the 26-27 Nov offset lasts (recheck at the 5 Dec aerobic check; at Z2 the offset is only about 1.5%: 28 Nov).
+- Notes: Interval watts [mine, 28 Nov; Pat asked for a small bump; FTP 185 from 1 Dec]: 1 x 20 at 95-98% = 176-181 W on the Stages. The evidence for the bump is aerobic, not anaerobic: 17-18 Nov 159-160 W at RPE 6-6.5 (he felt an hour was possible), 27 Nov 15 min at 181 W at RPE 5 (feel 4), the 10-min 232 W and the 20-min 215 W; steady states stay at or below 100% of the FTP, since they train the sustained side (his weaker one). Stop rule: power more than 5% below target for over a minute, or RPE above 8 before the last third. Indoors: ERG targets on the KICKR about 3% lower than the Stages values while the offset lasts (1 Dec: 0.972 at 215 W; recheck at the 5 Dec aerobic check after the chain clean).
 
 **Wed 09.12. Run, about 9-10 km** (sketch)
 
@@ -308,27 +308,26 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 - Feel: conversational.
 - Checks: long-run check.
 
-**Thu 10.12. 2 x 10 min steady state + Z2** (sketch)
+**Thu 10.12. Z2 + 3 x 1 min openers (the TTE check follows on Saturday); 2 x 10 min at 179-185 W only if the check moves to the Christmas break** (sketch)
 
-- Goal: Steady state near threshold (goal c).
-- Where / duration: indoor, fan 1 / 2; 75-90 min.
-- Targets: 2 x 10 min at 97-100% of the FTP (FTP 175: 170-175 W; FTP 182: 177-182 W), 5 min easy between; rest KICKR 120-130 W (cap 140).
-- Feel: RPE 6.5-7.5.
-- Checks: interval log.
-- Notes: 2 x 10 at 97-100% of the FTP from 1 Dec; 5 min easy between; not the day after the long ride. If Tuesday's 1 x 20 ended above RPE 7.5, use the lower end. If Pat chooses the TTE check on Sat 12 Dec: Z2 60-75 min with 3 x 1 min at about 105% instead (freshness).
+- Goal: Freshness for the TTE check.
+- Where / duration: indoor, fan 1 / 2; 60-75 min.
+- Targets: KICKR 120-130 W (cap 140); 3 x 1 min at about 195 W (105%), 3 min easy between.
+- Feel: easy, RPE 3.
+- Notes: With the TTE check on Sat 12 Dec (the century done on 6 Dec): Z2 60-75 min with 3 x 1 min at about 195 W (105%) for freshness; no run (Wed 9 is the run, 3 days before the check). If the check moves to the Christmas break: 2 x 10 at 97-100% = 179-185 W on the Stages, 5 min easy between; if Tuesday's 1 x 20 ended above RPE 7.5, use the lower end.
 
 **Fri 11.12. Rest (badminton)** (sketch)
 
 - Goal: Fresh for the weekend.
 
-**Sat 12.12. TTE check [Pat 29 Nov: yes] if the century was ridden on 6 Dec; otherwise an easy Z2 ride (the check then in the Christmas break)** (sketch)
+**Sat 12.12. TTE check at 185 W [Pat 29 Nov: yes] if the century was ridden on 6 Dec; otherwise an easy Z2 ride (the check then in the Christmas break)** (sketch)
 
-- Goal: Easy volume before the long ride (or: how long he can hold his FTP, goal c).
-- Where / duration: indoor or outdoor (bike swap as needed); the TTE check indoors; 60-90 min (TTE check about 90-100 min).
-- Targets: KICKR 120-130 W (cap 140) / Stages 115-125 W (cap 135); TTE check: hold the FTP set on 1 Dec (the CP rule: likely 175-190 W on the Stages, never the 20-min average of about 200-210 W; resistance mode) until he cannot or 60 min.
-- Feel: easy, RPE 2-3 (TTE check: hard, ends at exhaustion or 60 min).
-- Checks: TTE check: time to exhaustion at the 1 Dec FTP.
-- Notes: TTE check [Pat 29 Nov: Sat 12 Dec if the century happens on 6 Dec (preferred), else the Christmas break; the 60-min cap is fine]. Target: the FTP set on 1 Dec by the CP rule (likely 175-190 W; e.g. P20 210 W -> CP 188 -> FTP 180 W), not the 20-min average (about 200-210 W, which lasts only about 20-25 min). [mine 28 Nov, Pat's TTE idea] after a 20-25 min warm-up (3 x 1 min at about 105%), hold the FTP set on 1 Dec on the Stages (resistance or dynamic mode, gradient feel 0%, fan 3, no ERG), seated, 85-95 rpm, until he cannot hold FTP - 5 W for 30 s or until 60 min; note the time and RPE every 10 min. Reading: under 30 min = FTP too high (about -3%); 30-45 min = FTP right, TTE short (typical for his level); 45-60 min = FTP right, TTE good; 60 min at RPE 8 or less = FTP +2-3%. Only if the century was ridden on 6 Dec (a century on 13 Dec the day after is out); run Wed 9 Dec (3 days before: guard window kept); Thu 10 Dec lightened.
+- Goal: How long he holds the planning FTP (goal c; confirms or moves the FTP).
+- Where / duration: indoor (resistance or dynamic mode, gradient feel 0%, fan 3); the bike back on the trainer after the century; about 90-100 min with warm-up and cool-down.
+- Targets: TTE check: 185 W on the Stages (the planning FTP; never the 20-min average) until 180 W cannot be held for 30 s, or 60 min; expected about 45-55 min [mine].
+- Feel: hard, ends at exhaustion or 60 min.
+- Checks: TTE check: time, RPE every 10 min, both FITs.
+- Notes: TTE check [Pat 29 Nov: Sat 12 Dec if the century happens on 6 Dec (preferred), else the Christmas break; the 60-min cap is fine; Pat 1 Dec: FTP 185 for now, verified by the next tests]. Target: 185 W on the Stages, the planning FTP (CP rule 190 W capped at 185), not the 20-min average (215 W, which lasts about 20 min). Expected [mine, power law through the 20-min 215.3 W and an hour power of 175-183 W]: about 45-55 min at 185 W. Protocol: 20-25 min warm-up (3 x 1 min at about 195 W), then 185 W on the Stages (resistance or dynamic mode, gradient feel 0%, fan 3, no ERG), seated, 85-95 rpm, until he cannot hold 180 W for 30 s or until 60 min; time and RPE every 10 min; malto in the bottle; both FITs. Reading: under 30 min = FTP too high (about -3%, i.e. 180 W); 30-45 min = FTP right, TTE short; 45-60 min = FTP right, TTE good; 60 min at RPE 8 or less = FTP +2-3% (189-190 W, the CP rule's value). Only if the century was ridden on 6 Dec (a century on 13 Dec the day after is out); run Wed 9 Dec (3 days before: guard window kept); Thu 10 Dec lightened.
 
 **Sun 13.12. Long outdoor ride 80-110 km (the century if 6 Dec did not happen)** (sketch)
 
@@ -346,14 +345,14 @@ Planning FTP 175 W (12 Nov hour test; reset by the 20-min test on Tue 1 Dec). Si
 
 - Goal: Recovery after the long ride.
 
-**Tue 15.12. Aerobic check #3 + 2 x 10 min** (sketch)
+**Tue 15.12. Aerobic check #3 + 2 x 10** (sketch)
 
 - Goal: Aerobic trend (goal a); last steady state of the plan (goal c).
 - Where / duration: indoor, check setup as on 17 Nov; 80-95 min.
-- Targets: check 20 min at KICKR 130 W + 10 min at 150 W; 2 x 10 min at 98-100% of the FTP (FTP 175: 172-175 W; FTP 182: 178-182 W); rest KICKR 120-130 W (cap 140).
+- Targets: check 20 min at KICKR 130 W + 10 min at 150 W; 2 x 10 min at 181-185 W on the Stages (98-100% of the FTP after the TTE check); rest KICKR 120-130 W (cap 140).
 - Feel: RPE 6.5-7.5 in the intervals.
 - Checks: aerobic check #3; interval log.
-- Notes: Aerobic check #3 (the third point of the trend: 17 Nov, 5 Dec, 15 Dec) + the last steady state: 2 x 10 at 98-100% of the FTP. Not the day after the long ride (Mon rest between).
+- Notes: Aerobic check #3 (the third point of the trend: 17 Nov, 5 Dec, 15 Dec) + the last steady state: 2 x 10 at 98-100% of the FTP (181-185 W at FTP 185; the TTE check may move it). Not the day after the long ride (Mon rest between).
 
 **Wed 16.12. Run, about 10 km** (sketch)
 
