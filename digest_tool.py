@@ -27,7 +27,7 @@ DATA_START = "2026-09-01"                      # data basis (Pat 20 Nov): rides 
 RIDER_KG = 56.0                                # Pat 12 Nov
 SEC = {"5s": 5, "15s": 15, "30s": 30, "1min": 60, "2min": 120, "3min": 180, "5min": 300, "8min": 480, "10min": 600, "15min": 900, "20min": 1200,
        "30min": 1800, "45min": 2700, "60min": 3600, "90min": 5400, "120min": 7200, "150min": 9000}
-ZE = dict(ride=[132.5, 148.5, 162.5, 177.5], run=[149.5, 163.5, 172.5, 187.5])     # HR zone boundaries (cycling / running zones)
+ZE = dict(ride=[128.5, 145.5, 162.5, 177.5], run=[149.5, 163.5, 172.5, 187.5])     # HR zone boundaries (cycling / running zones)
 SIG = (0.03, 4.0)                              # stops-excluded best shown only if >= 3% and >= 4 W above the elapsed-based one
 
 
@@ -61,8 +61,15 @@ def sync_context(R, c, acts):
     """Append export activities from DATA_START that are missing from the context (defaults: feel 5, RPE from Strava). Returns (c, added)."""
     have = set(c["id"]); add = []
     kinds = {"Ride": "ride", "Virtual Ride": "vride", "VirtualRide": "vride", "Run": "run"}
+    # [30 Nov] duplicate guard: an Edge copy of an indoor ride still on Strava at export time starts within seconds of the MyWhoosh upload
+    # (29 Nov: 18:54:37 vs 18:54:34) and must not become a second session; skip any activity starting within 120 s of a context row
+    st0 = pd.to_datetime(c["start_local"].astype(str).str.replace("T", " "), errors="coerce").dropna()
     for r in acts.itertuples():
         if r.date < DATA_START or str(r.id) in have or r.type not in kinds or not isinstance(r.file, str): continue
+        t = pd.to_datetime(str(r.start_local).replace("T", " "), errors="coerce")
+        if pd.notna(t) and t.tzinfo is not None: t = t.tz_convert("Europe/Berlin").tz_localize(None)        # the export side is tz-aware, the context local
+        if pd.notna(t) and len(st0) and (abs(st0 - t) <= pd.Timedelta(seconds=120)).any():
+            print("sync: skipped %s (%s %s): starts within 120 s of a session already in the context (an Edge copy?)" % (r.id, r.type, r.start_local)); continue
         add.append(dict(id=str(r.id), date=r.date, start_local=str(r.start_local)[:19], kind=kinds[r.type], src="E", file="export:" + r.file,
                         rpe=r.rpe, rpe_src="strava", desc=r.desc if isinstance(r.desc, str) else "", feel=5, feel_src="default", hr_bad="", alt_m=65.0, ill=0))
     if add:
@@ -314,8 +321,8 @@ def hrr_summary(df):
 def write_digest(out, M, PMC, B, pre, strava, asof, export_name, export_last, calib, hci_n):
     rides = M[(M.kind != "run") & M.has_power].copy(); runs = M[M.kind == "run"].copy()
     L = ["# History digest: Pat, cycling | running\n",
-         "As of %s: %s, activities to %s; FIT files from the chat and the Strava connector (bests read %s). Generated with digest_tool.py v1 (cp_lib v1.16) from data/session_context.csv; tables: data/metrics.csv, data/hci.csv, data/pmc.csv, data/bests.csv.\n"
-         % (dd(asof) + " " + asof[:4], export_name, dd(export_last), dd(strava.get("read", asof))),
+         "As of %s: %s, activities to %s; FIT files from the chat and the Strava connector (bests read %s). Generated with digest_tool.py v1 (cp_lib v%s) from data/session_context.csv; tables: data/metrics.csv, data/hci.csv, data/pmc.csv, data/bests.csv.\n"
+         % (dd(asof) + " " + asof[:4], export_name, dd(export_last), dd(strava.get("read", asof)), re.search(r"\(v([\d.]+)", cp.__doc__ or "(v?").group(1)),
          "## 0. Context and conventions\n",
          "- **Data basis** (Pat, 20 Nov): rides with power and HR and all runs from 1 Sep 2026: %d outdoor rides, %d indoor rides, %d runs. Rides without power (7-20 Aug, 26 Sep) and the 29-31 Aug rides with power but no HR count only in the load history (CTL/ATL, weekly table) and the bests."
          % (((M.kind == "ride") & M.has_power).sum(), ((M.kind == "vride") & M.has_power).sum(), len(runs)),
@@ -328,7 +335,7 @@ def write_digest(out, M, PMC, B, pre, strava, asof, export_name, export_last, ca
          "- **HRR** (1-min HR recovery, bpm): drop from the HR peak after an effort (20 s at 90%+ FTP or faster than 5:30/km) to 60 s later, only when the next 60 s are a real recovery (rolling or standing, at most 65% FTP; runs slower than 7:30/km). mod = peak in Z3-Z4, max = peak in Z5. Cells: mod; max with avg, best (one value when there was one recovery).",
          "- **Decoupling** (%): efficiency of the first half over the second (NP/HR, runs speed/HR) without the first 10 min (runs 5) and the last 5 (runs 2); best = closest to 0. Meant for long easy rides. i = intervals or hard (distorted), s = short (under 40 min usable, runs 30), u = not enough data. Summaries use only unflagged and s values.",
          "- **EF** (efficiency factor): NP / average HR (W per bpm); runs metres per minute / HR. Indoor and outdoor EF are not comparable (fan, meter); compare like with like.",
-         "- **HR:** cleaned before all HR metrics (manual strap ranges, artefact scan, model-based dropout pass). Cycling zones <=132 / 133-148 / 149-162 / 163-177 / >=178 (LTHR 172, max 195); running <=149 / 150-163 / 164-172 / 173-187 / >=188 (LTHR 181, max 200). HR max values are the cleaned ones; 30-s max in brackets.",
+         "- **HR:** cleaned before all HR metrics (manual strap ranges, artefact scan, model-based dropout pass). Cycling zones <=128 / 129-145 / 146-162 / 163-177 / >=178 (Pat 1 Dec; 8-30 Nov <=132 / 133-148 / 149-162; LTHR 172, max 195); running <=149 / 150-163 / 164-172 / 173-187 / >=188 (LTHR 181, max 200). HR max values are the cleaned ones; 30-s max in brackets.",
          "- **Bests:** elapsed-based = Strava's power-curve convention (paused seconds count as 0 W); stops excluded = only moving seconds (Strava's average-power convention), shown in brackets only when it is clearly higher (3%% and 4 W). W/kg at %.0f kg." % RIDER_KG,
          "- **Weather:** Open-Meteo historical forecast (hourly, Brühl and Bibbona) and the Strava export's weather fields (Leutkirch); indoor room temperature from Pat's values or the room model (start 15.5 C, rise with duration and intensity).\n"]
     # 1. lookup

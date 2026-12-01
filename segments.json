@@ -11,7 +11,7 @@
   "note": "Pat 7 Nov: track only efforts with power >= 80% of the current PR effort's power, standing time included (elapsed-based power); Pat 22 Nov: also leave out efforts clearly below what he can do (v1.5: >= 70% of the capability curve at the effort's duration and >= 90% of FTP), counts stay complete; at most 10 listed per segment (the fastest 8 and the slowest 2)",
   "min_cap_frac": 0.7,
   "min_ftp_frac": 0.9,
-  "ftp": 175.0,
+  "ftp": 185.0,
   "max_listed": 10,
   "keep_worst": 2
  },
@@ -6368,8 +6368,8 @@
   }
  ],
  "capability": {
-  "asof": "2026-11-28",
-  "source": "best power by duration, max of outdoor and indoor Stages bests (history_digest.md section 2; 8 / 10 / 15 min from the 26 Nov 10-min all-out: 236.7 / 232.3 / 194.5 W); update with new bests",
+  "asof": "2026-12-01",
+  "source": "best power by duration, max of outdoor and indoor Stages bests (history_digest.md section 2; 8 / 10 / 15 min from the 26 Nov 10-min all-out: 236.7 / 232.3 / 194.5 W); 15 / 20 / 30 min from the 1 Dec 20-min test: 217 / 215 / 192 W; update with new bests",
   "points": [
    [
     5,
@@ -6409,15 +6409,15 @@
    ],
    [
     900,
-    195
+    217
    ],
    [
     1200,
-    184
+    215
    ],
    [
     1800,
-    176
+    192
    ],
    [
     2700,

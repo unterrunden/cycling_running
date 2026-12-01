@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cp_lib.py (v1.17, 2026-11-28) - reusable helpers for the 'cycling | running' coaching project.
+"""cp_lib.py (v1.18, 2026-12-01) - reusable helpers for the 'cycling | running' coaching project.
 
 Companion to analysis_tools.py (activity files -> reports / digest) and routes_tool.py (GPX route geometry).
 This module collects everything else that was written ad hoc during the chats:
@@ -28,16 +28,19 @@ from datetime import datetime, timezone, date as _date
 import numpy as np
 
 # ----------------------------------------------------------------------------- CONFIG
-CFG = dict(ftp=175.0,                                                 # planning FTP (W) from the 60-min trainer test of 12 Nov (Stages 175.1, KICKR 175.4); 180 W working value before
+CFG = dict(ftp=185.0,                                                 # planning FTP (W) since 1 Dec [Pat proposed, agreed]: the 20-min test (215.3 W) gives CP 198 -> 0.96 x CP = 190, capped
+                                                                      # at 185 until the TTE check; 175 W from the 60-min trainer test of 12 Nov (Stages 175.1, KICKR 175.4) to 30 Nov
            z2cap=135.0, tz="Europe/Berlin", home=(50.8438, 6.8942), sun_site=(50.94, 6.96),
            mass=68.0, cda=0.38, crr=0.005, rho=1.22, eta=0.98,           # rider 56 kg (Pat 12 Nov, measured; 60 kg before) + bike 10.1 + kit ~2 = 68 kg (72 until v1.7); hoods, cool autumn air
-           ride_hr_zones=(132, 148, 162, 177), run_hr_zones=(150, 164, 173, 188), run_lthr=181.0,   # cycling Z1-Z4 upper edges, inclusive (Pat 8 Nov; was 125/150/170/182); run zones as exclusive bounds (Z1 <150 ... Z5 >=188; Pat 17 Nov, was 130/160/175/190), run LTHR (17 Nov)
+           ride_hr_zones=(128, 145, 162, 177), run_hr_zones=(150, 164, 173, 188), run_lthr=181.0,   # cycling Z1-Z4 upper edges, inclusive (Pat 1 Dec, from the 1 Dec data fit; 8 Nov-30 Nov 132/148/162/177; before 125/150/170/182); run zones as exclusive bounds (Z1 <150 ... Z5 >=188; Pat 17 Nov, was 130/160/175/190), run LTHR (17 Nov)
            zone_edges=(0, .55, .75, .90, 1.05, 1.20, 1.50, 99),          # Coggan, as fractions of FTP
-           cp=185.0, wprime=28000.0,                                      # v1.17 (26 Nov, Stages scale): working 2P model for predictions 3-20 min. CP is NOT the FTP:
+           cp=198.0, wprime=20400.0,                                      # v1.18 (1 Dec): 2P through the 10-min (232.3 W, 26 Nov) and 20-min (215.3 W, 1 Dec) all-outs; 26-30 Nov 185 / 28 kJ.
+                                                                          # v1.17 (26 Nov, Stages scale): working 2P model for predictions 3-20 min. CP is NOT the FTP:
                                                                           # studies put CP 3-6% above FTP (Karsten 2021: +7 W; 2021 IJES: +16 W); the 10-min all-out of
                                                                           # 26 Nov (232.3 W) needs W' 28.4 kJ at CP 185. Until 26 Nov predictions used CP = FTP 175 / W' 20 kJ
                                                                           # and forecast 208 W for that 10 min (-10%).
-           wprime_icu=25000.0)                                            # W' for intervals.icu, whose W'bal uses the FTP (175) as CP and the integral model: the 26 Nov
+           wprime_icu=20400.0)                                            # W' for intervals.icu, whose W'bal uses the FTP (175) as CP and the integral model: the 26 Nov
+                                                                          # [1 Dec] Pat set 20400 J at FTP 185 (the integral model needs 18.5 kJ for the 1 Dec 20 min, 19.8 kJ for the 26 Nov 10 min)
                                                                           # 10 min needs 24.3 kJ there (wprime_needed(P, 175)['integral'])
                                                                           # [29 Nov] Pat set 25000 J (preliminary); recomputed on the whole tests/26_11_garmin.fit: 24.1 / 22.0 / 19.8 kJ at FTP 175 / 180 / 185
 G = 9.81
@@ -965,6 +968,35 @@ def hr_zone_optimise(win, ftp, z1=133, grid=((140, 152), (152, 166), (166, 182))
     return dict(edges=best[1], balanced=best[0])
 
 
+def hr_zone_review(files, bad=None, z1=128, n_boot=150, seed=1, grid=((138, 152), (152, 168), (168, 186))):
+    """v1.18 (1 Dec): cycling HR zones against power zones over many rides. files = {path: FTP at that date}; bad = {path: [(from_min,
+    to_min)]}. Windows from hr_power_windows (load_activity timelines; a file without speed gets S = 3 m/s, skip 10 min), power as a
+    fraction of that ride's FTP; hr_zone_optimise for the Z2/Z3, Z3/Z4, Z4/Z5 edges (z1 fixed), a bootstrap by ride (10/50/90th
+    percentiles) and, for the Z1/Z2 edge, HR at 55 / 75 / 90% FTP from a regression on windows at 50-80% FTP with one offset per ride
+    (median ride and 10-90% spread). 1 Dec, 13 rides 12 Nov-1 Dec, 756 windows: edges 143 / 162 / 175 (bootstrap 142-145 / 158-164 /
+    170-178), HR at 55% FTP about 129-130 (8 easy rides 126-133), slope 0.33 bpm/W at 185."""
+    per = {}
+    for path, ftp in files.items():
+        tl = load_activity(path)[2]
+        if not np.nansum(np.nan_to_num(np.asarray(tl["S"], float))):
+            tl = dict(P=tl["P"], H=tl["H"], S=np.full(len(tl["P"]), 3.0)); w = hr_power_windows(tl, skip_s=600, bad=(bad or {}).get(path))
+        else:
+            w = hr_power_windows(tl, bad=(bad or {}).get(path))
+        if len(w):
+            w = w.copy(); w[:, 0] = w[:, 0] / ftp; per[path] = w
+    W = np.vstack(list(per.values())); opt = hr_zone_optimise(W, 1.0, z1=z1, grid=grid)
+    rng = np.random.default_rng(seed); keys = list(per); bs = []
+    for _ in range(n_boot):
+        bs.append(hr_zone_optimise(np.vstack([per[k] for k in rng.choice(keys, len(keys))]), 1.0, z1=z1, grid=grid)["edges"][1:])
+    X, Y, G = [], [], []
+    for k, w in per.items():
+        m = (w[:, 0] >= 0.5) & (w[:, 0] <= 0.8)
+        if m.sum() >= 5: X += list(w[m, 0]); Y += list(w[m, 1]); G += [k] * int(m.sum())
+    ks = sorted(set(G)); A = np.c_[np.array(X), np.array([[g == k for k in ks] for g in G], float)]
+    coef = np.linalg.lstsq(A, np.array(Y), rcond=None)[0]; b, offs = coef[0], coef[1:]
+    hr_at = {f: (float(np.median(offs) + b * f), float(np.percentile(offs, 10) + b * f), float(np.percentile(offs, 90) + b * f)) for f in (0.55, 0.75, 0.90)}
+    return dict(n_windows=len(W), optimum=opt, bootstrap=np.percentile(np.array(bs), [10, 50, 90], axis=0), slope_per_ftp=float(b), hr_at=hr_at, windows=per)
+
 # ----------------------------------------------------------------------------- METERS (v1.17)
 def align_monotone(ref_p, other_p, lag_range=(-300, 400), win=90, step=30, min_sd=3.0, return_quality=False):
     """Lag path that maps a second recording onto a reference: other index = ref index - lag. Lags are found per window (win s, every
@@ -1237,11 +1269,11 @@ def pd_fit(bests, model="2p", lo=120, hi=900, cp=None):
 # ----------------------------------------------------------------------------- METRICS
 # Session metrics for the history digest (v1.15, 20 Nov 2026). A session is a dict x of 1 Hz arrays: t, P (W; 0 when not recorded), H (bpm),
 # C (rpm), D (m), V (m/s), mov (bool: moving; indoor = recording with power or speed). Build one with session_1hz(). Rules in coach_notes.md.
-FTP_MONTH = {"2026-08": 170.0, "2026-09": 170.0, "2026-10": 170.0, "2026-11": 175.0}   # load-metric FTP by month (Pat 20 Nov: 165/170/175; Sep raised to 170:
+FTP_MONTH = {"2026-08": 170.0, "2026-09": 170.0, "2026-10": 170.0, "2026-11": 175.0, "2026-12": 185.0}   # load-metric FTP by month (Dec: the 1 Dec 20-min test) (Pat 20 Nov: 165/170/175; Sep raised to 170:
                                                                                        # 22 Sep held 170.0 W for 60 min, stops excluded); later months: CFG['ftp']
 RUN_THR_PACE = 300.0                                                                   # s/km, run threshold pace for rTSS (intervals.icu 5:00/km) until a run test
 EASY_FRAC, TEMPO_FRAC = 0.77, 0.90                                                     # intensity shares: easy <= 77% FTP (easy cap), tempo 77-90%, threshold+ > 90%
-RIDE_Z3, RIDE_Z5, RUN_Z3, RUN_Z5 = 149, 178, 164, 188                                  # HR zone floors used by HRR (cycling / running zones)
+RIDE_Z3, RIDE_Z5, RUN_Z3, RUN_Z5 = 146, 178, 164, 188                                  # HR zone floors used by HRR (cycling / running zones)
 HR_PAR = dict(t_on=20.0, t_off=60.0, t_slow=900.0, clip=1.3)                           # HR model kinetics (grid search 20 Nov, rides and runs)
 
 

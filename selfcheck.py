@@ -83,7 +83,7 @@ def main():
         print("using %s" % os.path.basename(exp))
 
     def csv_loader():
-        df = cp.load_activities_csv(csv); old = df[df["date"] <= "2026-10-26"]; t = cp.csv_totals(old)
+        df = cp.load_activities_csv(csv); old = df[(df["date"] <= "2026-10-26") & df["file"].notna()]; t = cp.csv_totals(old)   # manual entries (no file; from 26 Nov) left out
         check("activities.csv to 26 Oct: 43 rides / 1259.4 km, 6 runs / 33.0 km", len(old) == 49 and t["Ride"]["n"] == 43 and abs(t["Ride"]["km"] - 1259.4) < 0.2 and t["Run"]["n"] == 6 and abs(t["Run"]["km"] - 33.0) < 0.2, "%d activities in the export, %d to 26 Oct" % (len(df), len(old)))
     if csv: guarded(csv_loader)
     else: skip("activities.csv loader", "no strava_export_*.zip found")
@@ -170,7 +170,7 @@ def main():
                   abs(r["hr_avg"] - 181.8) < 0.4 and abs(r["hr_last"] - 184.1) < 0.4 and 0.3 < r["drift_bpm_min"] < 0.65, "%.1f / %.1f, %+.2f" % (r["hr_avg"], r["hr_last"], r["drift_bpm_min"]))
         else: skip("run_tt_report 28 Oct", "tests/28_10.fit not in the repo (optional)")
         if not csv: return skip("run HR-pace model and zone fit", "no strava_export_*.zip found")
-        df = cp.load_activities_csv(csv); runs = df[df["type"].str.contains("Run") & (df["date"] <= "2026-10-28")]
+        df = cp.load_activities_csv(csv); runs = df[df["type"].str.contains("Run") & (df["date"] <= "2026-10-28") & df["file"].notna()]   # no manual entries
         bad = {"2026-10-23": [(22, 31)], "2026-10-26": [(17.3, 20.7)]}            # frozen strap values (held HR during stops / 186 s at 181)
         wins = {d: cp.run_hr_pace_windows(cp.run_1hz(os.path.join(act_dir, fn), bad=bad.get(d))) for d, fn in zip(runs["date"], runs["file"])}
         mdl = cp.run_hr_pace_model(wins, exclude=("2026-10-12",))
@@ -327,8 +327,15 @@ def main():
                   "r %.2f / %.2f; Stages %.1f, KICKR %.1f W" % (r28["align_r"], r["align_r"], w28["ref_w"], w28["other_w"]))
         kk, f = cp.pd_power_law(600, 232.3, 3600, 175.1)
         check("pd_power_law / pd_predict (v1.17): 10 / 60 min give k -0.158 and 20 min 208 W; CFG CP 185 / W' 28 kJ give 10 min 231.7 W",
-              abs(kk + 0.158) < 0.001 and abs(float(f(1200)) - 208.2) < 0.2 and abs(float(cp.pd_predict(600)) - 231.7) < 0.1,
-              "k %.3f, 20 min %.1f W, 2P 10 min %.1f W" % (kk, float(f(1200)), float(cp.pd_predict(600))))
+              abs(kk + 0.158) < 0.001 and abs(float(f(1200)) - 208.2) < 0.2 and abs(float(cp.pd_predict(600, cp=185.0, wprime=28000.0)) - 231.7) < 0.1,
+              "k %.3f, 20 min %.1f W, 2P 10 min %.1f W" % (kk, float(f(1200)), float(cp.pd_predict(600, cp=185.0, wprime=28000.0))))
+        g01, k01 = find("tests/01_12_garmin.fit"), find("tests/01_12_kickr.fit")
+        if g01:
+            P01 = np.nan_to_num(np.asarray(cp.load_activity(g01)[2]["P"], float)); c01 = np.cumsum(np.r_[0, P01])
+            p20 = float(((c01[1200:] - c01[:-1200]) / 1200).max())
+            check("20-min test 1 Dec (v1.18): best 20 min 215.3 W on the Stages; with P10 232.3 W the 2P CP is 198.3 W / W' 20.4 kJ; CFG CP 198 / W' 20.4 kJ predict 20 min 215.0 W",
+                  abs(p20 - 215.3) < 0.1 and abs(2 * p20 - 232.3 - 198.3) < 0.2 and abs(float(cp.pd_predict(1200)) - 215.0) < 0.1 and cp.ftp_for("2026-12-05") == 185.0,
+                  "P20 %.2f W, CP %.1f W, 2P 20 min %.1f W, Dec FTP %.0f" % (p20, 2 * p20 - 232.3, float(cp.pd_predict(1200)), cp.ftp_for("2026-12-05")))
     guarded(meters_26_11)
 
     def wprime():
@@ -426,6 +433,18 @@ def main():
         check("segments_tool v1.5: on_route of the 22 Nov ride: No10 revers and Metternich Climb forward, Otto-Wels-Sprint and Erp-Friesheim in reverse",
               names.get("No10 revers") == "fwd" and names.get("Metternich Climb") == "fwd" and names.get("Otto-Wels-Sprint") == "rev" and names.get("Erp-Friesheim") == "rev", str(on[:6]))
     guarded(tools_v3)
+
+    def digest_sync_guard():
+        import digest_tool as dt, pandas as pd, types
+        R = types.SimpleNamespace(data=tmp)
+        c = pd.DataFrame([dict(id="21170216199", date="2026-11-29", start_local="2026-11-29T18:54:34", kind="vride")])
+        t0 = pd.Timestamp("2026-11-29 18:54:37", tz="Europe/Berlin")
+        acts = pd.DataFrame([dict(id=21170230192, date="2026-11-29", type="Ride", file="activities/x.fit.gz", start_local=t0, rpe=None, desc=""),
+                             dict(id=1, date="2026-11-29", type="Ride", file="activities/y.fit.gz", start_local=t0 + pd.Timedelta(minutes=10), rpe=None, desc="")])
+        c2, add = dt.sync_context(R, c, acts)
+        check("digest_tool (30 Nov): the sync skips an Edge copy starting 3 s after a context session (29 Nov) but adds a ride 10 min later",
+              [a_["id"] for a_ in add] == ["1"], str([a_["id"] for a_ in add]))
+    guarded(digest_sync_guard)
 
     def doc_check():
         import cp_lib as cp
