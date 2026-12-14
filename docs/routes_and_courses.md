@@ -1,4 +1,4 @@
-# Routes and courses: Pat (cycling + running), status 30 Nov 2026
+# Routes and courses: Pat (cycling + running), status 9 Dec 2026
 
 Purpose: one place where Claude finds every route Pat uses, sorted by purpose, so a route can be picked for a session. New routes are analysed with `routes_tool.py` (GitHub repo) and added with the template at the end.
 
@@ -21,6 +21,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 ### Files
 - GPX formats [Pat, 7 Nov]: komoot's own export works only for routes inside his unlocked area (Rhein-Erft-Kreis); routes starting outside it are exported with a third-party tool, which writes route points (`<rtept>`, creator "komootGPXport") instead of track points. `routes_tool.py` reads both.
 - [21 Nov] Recorded rides on roads not in the zip get an entry from the Strava GPX of the ride (the planned route file, if there is one, replaces it later).
+- [9 Dec] The routes zip is now exports/all_routes_26_11_28.zip (year-first file dates; the same content as all_routes_28_11.zip, the name used in the older entries below).
 - [28 Nov] Current routes zip: all_routes_28_11.zip = everything in all_routes_22_11.zip (older entries still name that zip) plus C31-C33 and U5-U7 (40 entries); the 22 Nov zip can go from the repo.
 - [22 Nov] The komoot connector (route details plus a GPX link) works for Pat's tours by ID, but its GPX is simplified and trimmed (C30: 82.9 km with the start 1.1 km from home, vs 85.2 km in Pat's export; C29: 56.7 vs komoot's 58.7 km): good for distance, elevation and a first look, not for the geometry of an entry. Use Pat's own export.
 
@@ -28,7 +29,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 | Session | Routes | What the route must offer |
 |---|---|---|
 | Z2 endurance ride (60-90 km at weekends) | C10, C11, C14, C15, C17, C29 (ridden 21 Nov, many corners), C30 (86 km, ridden 22 Nov); shorter: C8, C9, C24, C32, C33 (the last three start about 11 km from home); Strava S routes | Flat to rolling, few stops, climbs under about 5% |
-| First 100 km | C27 (century, Pat's plan, now Sun 6 Dec, provisional; fallback 13 Dec); alternatives C25 (flatter), C16 (hillier) | Mostly flat, fuel and water stops, home before dusk |
+| First 100 km | C27 (century, Pat's plan: now Sun 13 Dec, provisional; Pat prefers Sundays: less traffic; else the Christmas break); alternatives C25 (flatter), C16 (hillier) | Mostly flat, fuel and water stops, home before dusk |
 | Steady state 10-30 min | C33 (8.6 / 8.0 km straights) and C32 (6.7 / 6.2 km), just south of Lechenich; C28 (km 21.5-32.9 S stretch and the following legs), C21 / C22 (17.7-18 km straight), C1 south stretch (10.7 km), C2 (11.7 km), C23 (10.2 and 9.5 km legs), C19, C17 (21 km), C14 (15.7 km), C10 (12.6 km) | 10+ km with at most 1-2 gentle direction changes and no traffic lights; constant slope is a plus |
 | 60-min test outdoors | C28 from about km 17 (ends about km 47-48) | 30-31 km with few turns, wind roughly cancelling |
 | 20-min test outdoors (the trainer is preferred) | C2 or C21 in any wind; the C1 south stretch in calm air or a headwind | About 9.5-12 km without interruptions (8 km into a 10 km/h headwind, 12 km with a 10 km/h tailwind) |
@@ -199,7 +200,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Wind [mine, time model at 120 W]: out west, back east, so an east wind is a tailwind out and a headwind for the second half (ESE 14 km/h: 1:24 h to the refill, 2:54 h back; the 11.3 km straight at km 69-80 points straight into it), a west wind the reverse (WSW 17 km/h: 2:14 / 2:12 h).
 - Distance from home [mine, straight line, km of route : km from home]: 0:0, 10:8, 20:15, 30:22, 40:29, 50:24, 60:19, 70:12, 80:14, 90:8, 100:0.
 - Time [mine, model factor 1.046, 23 Nov]: at 120 W 4:19 h moving with an ESE wind of 14 km/h, 4:08 calm, 4:27 WSW 17 km/h, 4:30 E 20 km/h, 4:32 SW 20 km/h; 115 W +5 min, 125 W -5 min. From an 11:15 start (moving only, ESE): km 25 12:08, the refill 12:39, km 75 14:31, km 89 15:11, home 15:34; add the stops ([Pat 22 Nov] target under 15-20 min).
-- Time for Sun 6 Dec [mine, 30 Nov; `analysis_tools.py --plan`, 120 W]: 4:09 h calm, 4:14 h WNW 10 km/h, 4:21 h ESE 15 km/h; plus perhaps 2-3% for the cold air (0-3 C) and winter kit, not in the model; from 11:15 home 15:23-15:35 moving only; sunset 16:28 (civil dusk 17:07); start 11:00-11:30, 11:45 at the latest; every clock check 5 min earlier than for 29 Nov.
+- Time for Sat 5 / Sun 6 Dec [mine, 30 Nov; sunset 16:28 both days; `analysis_tools.py --plan`, 120 W]: 4:09 h calm, 4:14 h WNW 10 km/h, 4:21 h ESE 15 km/h; plus perhaps 2-3% for the cold air (0-3 C) and winter kit, not in the model; from 11:15 home 15:23-15:35 moving only; sunset 16:28 (civil dusk 17:07); start 11:00-11:30, 11:45 at the latest; every clock check 5 min earlier than for 29 Nov.
 - Shortcuts [mine, straight-line gaps; check the roads]: km 15-20 to km 64.6 (6.6-7.1 km) = about 62-65 km in total; km 22-25 to km 53.5 (6.6-7.2 km) = about 76-78 km; from km 33 on no cut saves more than about 7 km.
 - Refills [mine; OSM via Nominatim, 22 Nov; verify the Sunday hours]: JET, Nideggener Straße 175, Düren-Rölsdorf (km 39.2, 20 m off; Pat's waypoint; Sun 08-23 h); PM Friedrich-Ebert-Platz, Düren (km 37.0, 32 m, 24/7); Westfalen, Nikolaus-Otto-Straße, Düren-Kreuzau (km 41.4, 56 m; 05:30-21 h / 24/7); Markant Distelrath (km 35.1, 26 m); Total Morschenich (km 33.8, 30 m, 24/7). Earlier: Aral Bahnhofstraße 57, Hochkirchen/Nörvenich (km 23.8, 170 m); Aral Liblar (km 8.3). Later top-ups: Aral Bonner Straße 70, Weilerswist (km 74.4, 52 m, 24/7), Shell Parkallee 3, Weilerswist (km 74.5, 110 m), Shell Vorgebirgsstraße 97, Heimerzheim (km 81.2, 39 m), Shell Bonn-Brühler-Straße 6, Merten (km 90.2, 31 m), PM Pingsdorfer Straße 51, Brühl (km 96.8, 24/7).
 - Segments on it [23 Nov, `segments_tool.on_route`, start km]: in riding direction Erp-Friesheim 64.7, L33 ost 70.2, Knallgas runter 88.7 (the Rösberg descent), Ortsschildsprint Brühl City 94.6; in reverse Kierberger Sprint 0.9, Liblarer->Bleibtreu See 5.5, Erdbeer-Radweg 11.4, Nörvenich 6k TT 20.7, Nörvenich 5km TT 22.2, Kurfürsten Sprint and Kurfürsten Sprint lang 99.3.
@@ -351,6 +352,10 @@ Starred in Strava in August (18) and September (1); all start at or near home ex
 - 5.00 km, +30/-20 m, steeper ups and downs; harder than the Schlosspark.
 - Good for: easy runs; not for a 5K trial.
 - [Pat] Ridden several times on the MTB; best full lap 11:40.
+
+### U8 (provisional): home -> Heider Bergsee -> home (Pat's run of 6 Dec, from the Strava track; no planned route file yet)
+- 10.0 km, +63 m (Strava), once round the lake; more elevation than the Schlosspark, so not for fast running [Pat]; no closing time.
+- Status: run 6 Dec 2026 in 57:00 moving (section 5 of coach_notes.md). [mine] Geometry not analysed yet: Pat's GPX (or komoot) would add it properly.
 
 ### U3: Heider Bergsee 10 km loop (komoot tour 3372509723)
 - Loop, 10.0 km, +53/-53 m, steepest 500 m +2.5%; start 2.2 km from home (50.8309 N, 6.8707 E); 16 sharp turns, longest straight 1.3 km.

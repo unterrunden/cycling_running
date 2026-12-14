@@ -1,4 +1,4 @@
-# Project memory mirror: Pat, cycling | running (1 Dec 2026)
+# Project memory mirror: Pat, cycling | running (14 Dec 2026)
 
 Fuller record of everything Pat has stated (facts, wishes, decisions), kept next to the compact Project memory files (topics/cycling.md, running.md, schedule.md, preferences.md). It began as a fallback when memory writes were blocked; since about 7 Nov the memory saves again, and [Pat 11 Nov] this file stays as the detailed, dated record (Markdown holds more than the memory files). Only Pat's statements go here; analyses belong in coach_notes.md.
 
@@ -363,6 +363,94 @@ aliases: [cycling training, power meter, FTP, 4DP, indoor trainer]
   - Had not committed the 30 Nov changes yet: wants one new handover with only the changed files (scripts included, as many as needed); the 30 Nov project instructions are pasted into the field (he recopies new ones)
 
 - 1 Dec (22:03): FTP set to 185 everywhere; W' 20400 J in intervals.icu (the value in the Python files); HR zones set exactly as proposed (he had thought 183 was only 2 above the current Z5 floor, as his idea was a +2 change; keeping 178 is entirely fine); fan levels on 1 Dec: 1 for the first 8 min, 2 for the ramp-up and the rest of the warm-up, 3 for the test and kept for the remaining time; the Edge copies are deleted (he thinks the 29 Nov one was already gone, possibly his mistake); he commits after this update and pastes the new instructions
+- 3 Dec (16:11): no run today: it is already 16:00 and he would only now get ready, without warm-up and the way to anywhere he would not start from home; asked for a ride he could do soon with some intensity (he feels recovered): 1 or 2 normal steady-state intervals, e.g. reintroducing a session lost to the test, with the slightly raised watts and the higher planning FTP; would understand holding back, but thinks 1-2 steady states are doable; waits for Claude before committing
+  - Wednesday's ride: did not feel good overall; had not eaten for a while (not the main factor, not very different from other days); legs okay but below average; hopes today is better; easing today's ride would be okay, as would the normal programme
+  - Session line 2 Dec: RPE 4, feel 3, legs 4, soreness 0, sleep 7 h, no resting HR, no food during the ride but eating and drinking before and after, fan level 1, room 17 -> 19 C
+  - Asked for a walkthrough of every file so the recent changes are in everywhere sensible
+- 3 Dec (19:42), the 2 x 10 ride (both FITs sent after a forgotten first attempt): hopefully mostly followed the protocol; felt quite a bit better than Wednesday if not perfect (HR still elevated a bit in his view, but a noticeable improvement)
+  - A small experiment in the intervals: comparatively very low cadence on the 1-min primer and the first 10-min interval, a very high cadence in the second, to gauge riding more intensely well below and above his typical rpm; quite fun
+  - Has mentioned it before but never as a real goal: a couple of controlled very low (and maybe high) cadence intervals now and then could raise the threshold at which his legs start to hurt, if Claude agrees; the low-cadence interval felt less exhausting physically, legs quite fine despite the high resistance, but not holdable anywhere close to an hour at that cadence; the high-cadence one quite intense physically, legs only hurting slightly at the end, also not holdable for an hour; interested in small benchmarks later (how long he lasts, or how much he holds for a given time, at really low and high cadences)
+  - Session line: RPE 5 overall (interval 1 RPE 5, less exhausting despite the legs hurting slightly at the end; interval 2 RPE 7 with the high cadence), feel 6, legs 7, soreness 0, sleep only 6 h (an exam today and more studying than intended; not the norm), resting HR unknown (likely a bit higher), nothing special; 650 ml (the 710 ml bottle) with 40 g malto, food about 2.5 h before; fan 1 for the warm-up, 2 from a minute before interval 1 (a short break to change it) to the end; room 15 -> 18 C
+  - Commits once the newest batch is in; asks for a swift pass over every file again
+
+### Weeks 4-5 (4-10 Dec)
+- 9 Dec (16:43), sent the 8 Dec Strava export and the FITs of 4, 5 and 6 Dec; the 3 Dec batch was not committed (superseded by the 9 Dec handover); asks for a full run-through of all files and a new handover, without holding back
+- Fri 4 Dec: a 1 km run to his grandma's at about 90-95% effort, no HR strap; thinks he could have held that pace all-out for about 2-2.5 km
+- Sat 5 Dec: a segment ride in the good weather instead of the century: not ready for it, and his dad was busy in the morning; prefers Sundays for the century (less traffic, mostly trailers); new 1- and 2-min bests and the KOM on No10 revers; Kendenicher Straße the hardest effort, neben der 18 bis nach Istanbul next
+- Sun 6 Dec: a run around the Heider Bergsee loop; new shoes (also his cycling shoes), no pain during or after, no stitches; legs heavier the next morning; the stops were not strap-related; missed his 10K best of 56:36 with a late push; the power bank kept the phone charging
+- Session line 4 / 5 / 6 Dec: RPE 8 / 6 / 5; '6 / 5 / 6 (0 / 2 / 1)' (feel or legs with soreness: asked 9 Dec); sleep 7 / 8.5 / 8.5 h; resting HR not taken; nothing special (no badminton on the Friday); about 1 l with about 40 g carbohydrate on the 5 Dec ride
+- Power bank: 20000 mAh, 22.5 W, 4 ports; he takes it when the phone is under about 75-80%
+- Mon 7 Dec had school sports (moved from 30 Nov), more intense than usual; no training on Monday or Tuesday; the legs are a bit heavy from it, but fine
+- Wed 9 Dec: the ride in the evening indoors (the bike back on the trainer by the evening)
+- Wants a transition spin on Fri 11 Dec to keep the 5th workout: strictly easy, up to 90 min is fine
+- Tests this year: the 4DP (Sun 20 Dec), the TTE check (possibly this week), and a last 5K or a 10K attempt; four tests are fine
+
+- 9 Dec (18:44), answers and new wishes:
+  - TTE check tomorrow: agreed if the legs are entirely fine again (and resting HR low); he says if it should move again
+  - Century: tried moving it several times, never worked (weather the main factor); still wants it this year, but after the plan or next year is fine, on a good day (more than 5 C to ride fully comfortably; sunshine and watching the sunset would be great); keep it variable, include it whenever load and mainly weather fit; Sunday 13 Dec very likely rain in his forecasts, so leave it out for now and reintroduce it when it is sensible and more certain, so it actually gets done
+  - 4DP: Sun 20 Dec stays the default; it might rain that day, so Saturday could be sensible, decided if something changes
+  - 10K all-out: a good idea; another 5K is not a big priority; goal (in the back of the mind) to break 50 minutes, which might be quite difficult; adjust the pacing protocol: rather heavy negative splits are his habit, but with less variance over the longer distance
+  - Forecasts: ideally always 2-4 sites cross-referenced, the sources saved somewhere so it stays consistent; he verifies from his Android phone or iPad
+  - Aerobic checks: today is fine, as is the other one before Christmas; another 60-min test is not relevant currently (kept for later)
+  - Week 5: still a run this week, on Saturday or Sunday, an endurance run of 10-11.5 km replacing one of the longer trainer sessions; both Saturday and Sunday stay workout days, both endurance-focused
+  - Chain: not cleaned on Saturday; washed and degreased on Tue 8 Dec, lubed on the dry chain on Wed 9 Dec, with a short untracked ride to check the gears (all fine) and spread the lube
+  - Session line 4-6 Dec: '6 / 5 / 6 (0 / 2 / 1)' was legs (with soreness); feel 6 / 4 / 6
+  - With the Sunday century off, the bike stays on the trainer (rainy weekend anyway): all weekend sessions indoors
+  - Bonnstraße Climb: screenshot of his six Strava efforts (12 Sep 1:28 192 W HR 169; 7 Aug 1:30; 20 Aug 1:31; 12 Aug 1:41; 13 Aug 1:42; 5 Dec 1:42 152 W HR 145)
+  - Rewrite wish: dates in file names as yy_mm_dd; the segments doc has grown large and could be split (no data removed) by town (Brühl, Hürth, Bornheim, plus a file for the rest for now); format up to Claude, this turn or separate turns
+  - A plethora of new segments to add; asked whether it could be done semi-automatically (e.g. a browser on his PC); otherwise he sends all data manually; wants a task list for the next turn, gives the segment data first so the whole batch runs in one uninterrupted turn; commit withheld until then
+- 9 Dec (21:48), the segment batch:
+  - Local Legend: add it to the batch somewhere concise, ideally not in the segment data rows
+  - Link the activity of each segment's best (fastest) effort below the ID (the activity ID as the clickable link, in brackets, just below the segment ID)
+  - Run once through all segments already in the list and check they are up to date (mainly whether the rank, place / athletes, still matches); this could be a routine of the weekly refresh
+  - Be careful with Strava rate limits and requests: he was recently blocked for a day just for scrolling through the pages of a few segments; wait a bit between segments or individual calls (a couple of seconds); still access everything needed with Chrome, keeping that in mind
+  - Run segments (15; 42622386 private: no place or percentage, '-'), all in one single run segment file; cycling segments (61 links; 42621843 private; watch for duplicates already in the list)
+  - Titles: leave out prefixes such as '[StaBo]' (29517183) and country letters (28001639); for segments inside or extending others a short note (e.g. 'driveby', 31900638)
+  - All-outs: Claude can declare those from the data
+  - Take the time needed; go through everything first and say if something is missing or needed before adding the segments
+- 10 Dec (22:36), back on Thursday evening with two rides done:
+  - The TTE check was not done on Thursday: the legs still felt slightly heavy (a bit better than the days before, not at peak); no resting HR taken that morning
+  - The Strava request limit did block him from viewing segments on Strava, but the block was lifted by now; finish the segments in this turn
+  - Idea: refresh segments briefly right after every ride (indoor rides too), only the segments ridden (run the ride analysis first, then view only those), so there are no hundreds of requests in one session; some indoor segments to come (none given yet, not a big priority); an indoor segment file with placeholders could already exist (one file is enough; Claude's choice)
+  - 9 Dec ride: did the aerobic check #2 and kept the ride rather short; HR up at times while doing things on his iPad, and the trainer acted up a bit (not optimal, still fine); RPE 3, feel 4, legs 3, soreness 3 (rather heaviness), sleep 7 h; nothing special except the late ride (not the norm, especially on weekdays; the bike was on the trainer only late), food about 2 h before; about 250 ml water without malto
+  - 10 Dec ride: wanted a more intense, test-like session anyway and remembered the ramp test, which he had wanted to do for a while: little lasting fatigue or soreness thanks to the short intense part; goal 300 W as the last minute (sceptical), managed; could likely have gone another 10-15 s at 320 W for a couple of watts more, but more or less all out; RPE 8, feel 5, legs 4, soreness 1, sleep 7.5 h, no resting HR, nothing special; eaten about 3 h before; about 250 ml water without malto, no fuel (short)
+  - MyWhoosh has no built-in 'start at 100 W, +20 W every minute' ramp (the classic Zwift one), so he built it himself; MyWhoosh's own ramp rises 9-10 W every minute, to keep in mind for later tests and comparisons; the ramp can be done more often than the tests (not that taxing)
+  - Rank refresh as a one-off: Claude finishes the segment pulling and the data, then gives him a short file (not for the repo) with all segment IDs clickable, in an order Claude chooses (e.g. Brühl, Hürth, ..., runs); he replies with rank / athletes for all of them in that order, groups directly after each other (an empty line at most); every existing and new segment in it; keep the Strava rate limits in mind (no long series of requests)
+  - Remaining week, a possibility: a short transition spin without efforts on Friday, an endurance ride on Saturday and perhaps the TTE check on Sunday if Claude agrees; otherwise the run of about 10-11.5 km (dropped again on the TTE path) or another long base ride
+- 11 Dec (07:42): will send the remaining data and the ranks later, then commit; the first two lessons are cancelled today, so the session can be done now: idea of a chill morning run, a lap or two shorter than planned (a bit more load than an hour of Z2 riding, still about 55 h before the test), as the weather is dry (rare these days); the transition spin would still be fine; legs no more sore or heavier without the test
+- 14 Dec (12:34), Monday, after the run on Friday and two aerobic rides at the weekend:
+  - The TTE check was omitted for now, but he still wants all three tests (TTE check, 4DP, 10K) this year; legs felt fine after the run and Saturday, but he decided against the test for Sunday quite early: plenty of time left and not optimal conditions
+  - Friday's run was taken slightly faster for that reason: not tempo pace yet, upper zone 2; the zones might not be fully accurate currently, as he could likely run a 5K a good chunk faster than 23:30 (the all-out a while back)
+  - Saturday's Garmin file did not make it onto Strava; he exported it from Garmin Connect (zip)
+  - Test planning, his options (he is flexible): (a) the TTE check on Tuesday, easier sessions up to Saturday, the 4DP as the finale of the 6-week plan, leaving ample space to prepare the run with a bit more volume; (b) only the 4DP this week on Sunday, then the TTE check and finally the 10K in the last days of the year
+  - Weather: consider whether the 4DP is feasible outside this week (Saturday, or even Thursday if necessary, but he would like the weekend), otherwise inside; future 4DP tests fully inside for better comparability, but another outside test makes sense to compare with the first one
+  - Running after the plan: maybe 2-3 runs a week for the rest of the year with slightly less cycling; likely 2 a week in the new year with the same number of rides
+  - Sunday: something he wanted to do and would love future plans or sessions to include occasionally: sustained tempo sections as part of aerobic base rides; this time an hour at 150 W, which felt fine but psychologically a bit tough with 90 min still to go (RPE of the tempo part about 6/10)
+  - Goals for that: increase the capability of riding at tempo for longer (e.g. 150 W for something like 3 hours later on) and increase the watts that are very comfortable to hold for an hour (around 150 now)
+  - RPE for the three sessions from Strava (accurate)
+  - Saturday: rode all the way through without stopping (no zero offset, not that relevant); Sunday: a break of about 6-7 min after the tempo part and another 2-3 min halfway through the final 90 min; a goal could be getting used to riding with barely any or no stops on prolonged aerobic and also tempo / threshold rides
+  - Room temperature and fan: Wed 9 Dec 15 -> 17 C, fan 1 the entire time; Thu 10 Dec 15.5 -> 18 C, fan 1 for the warm-up, 3 from just before the ramp to the end
+  - Friday's run: feel 4/10 (not optimal in the morning, not used to it), legs 4/10, soreness 2/10 (none by now), sleep 7.5 h, no fuel
+  - Saturday: feel 6/10, legs 5/10, soreness 1/10, sleep 8.5 h, no resting HR; both large bottles (realistically 650 ml) with about 50 g malto each, a small-medium Brötchen and a Milchbrötchen with chocolate pieces (35 g, not 35 g carbs), about 200 ml tea; room 15.5 -> 19 C, fan 1 all the way; meal about 3-3.5 h before
+  - Sunday: feel 5/10, legs 4/10 (slight fatigue in the legs after the tempo part and into the rest; not that used to riding with barely any stops), soreness 1/10, sleep 8.5 h; again 2 x 650 ml with 50 g malto each, a medium-large Brötchen, 200 ml tea; meal about 1.5-2 h before, so slightly less food on the ride, and carb-rich after as usual; room 15 -> 19 C, fan 1 the entire time, quite manageable with the sweat (HR decent); level 2 possible, the choice is Claude's
+  - The rankings follow later when he is home, then he commits to the outdated repo
+- 14 Dec (17:09-18:08), the built-in browser and the other platforms:
+  - Clicked the popup recommending Chrome / the in-app browser again; signed in to Strava in the built-in browser; will commit after the rank update so the repo is fully on par
+  - Happy to log into other platforms (komoot, intervals.icu, TrainingPeaks or others, also for other projects): logging in takes seconds and can help a lot; TrainingPeaks not needed (he does not really use it)
+  - The two extra run segments (Heider Bergsee South, Heider lange Runde): add them; he had noticed them but not included them originally
+  - Before the rank update: do the logins, take as much data from the sites as needed, write helpful scripts and computations, then the rank update as a separate next step; browse his profile pages on all sites as long and thoroughly as wanted
+  - Check this chat for scripts worth adding to the catalogue or the repo as helper scripts (a helper folder for quick access); unsure how Claude runs and retrieves scripts locally
+  - The komoot connector reconnected successfully
+  - Believes he fixed the three points (Garmin HR zones, intervals.icu resting HR, the 12 Dec RPE)
+  - Resting HR: on most days a guess between 50 and 55, entered on training days by feel, as he does not measure it often, without values of 51-54: take them with a grain of salt, not as definitive
+  - komoot routes: not to be included in the routes overview, as most are not that good and not needed for the best routes; he will say when he has new ones to add
+- 14 Dec (18:21-19:06), the ranks:
+  - Updated the Garmin zones again and synced manually via Garmin Connect on his phone; deleted the three Strava Edge copies so its performance scores match the other platforms better
+  - Gives the rank update himself from a regenerated clickable list
+  - Rank reply format: for the to-do segments only the athlete count (without '- / '); 't1/474' for a tied first place; the first four run segments 'already in the database' (sufficiently up to date)
+  - Would refrain from further automatic Strava requests for now; if the first four run segments were missing, he would give them later; after this update ready to commit
+  - Heart rate zones: confirmed the values in the Garmin settings (screenshot: max 195, LTHR 172, auto detect off, resting 50, zones 0-128 / 129-145 / 146-162 / 163-177 / 178-194, based on BPM), but an activity's time-in-zones view shows different values (Z4 166-180, Z5 above 180); will try again later
+
 ### Segments 28 Nov
 - 28 Nov: wants his Strava leaderboard placement (best effort) for all segments plus a percentile column (e.g. 10 of 100 = 10%); he looks them up about weekly (Mondays) and gives updates
 - 28 Nov, ranks in the order of the segments.md tables: attempted 173/4212, 9/202, 26/3293, 555/4338, 6/31, 26/1579, 25/239, 1 (tied)/473, 26/78, 102/2371, 2237/4929, 702/1238, 920/2135, 1749/7343, 198/1703, 162/1465, 8200/12615, 2488/3668, 808/2190, 4301/7576, 527/3466, 980/1883, 1003/1794, 962/1045, 1605/1677, 1235/4593, 2678/3938, 1031/5975, 1164/3307, 589/3195, 142/4327, 89/1432, 611/1777, 2908/2923, 3/97; not attempted (or no heavy / all-out effort yet) -/633, -/640, -/153, -/61, -/202, -/666, -/272, -/104, -/4582, -/3159, -/3120, -/6158, -/1351, -/1038, -/2787, -/1035, -/12, -/2126, -/469, -/150, -/389, -/367, -/31, -/4924, -/5173, -/25, 262/1059, -/399, -/288, -/168, -/276, -/44, -/327, -/859
@@ -539,4 +627,5 @@ aliases: [school breaks, school holidays]
 - Weekly commitments: school sports every Thursday (not intense) and every second Monday (had it on Mon 2 Nov; confirmed 16 Nov, 30 Nov, 14 Dec; sometimes cancelled, he will say); non-competitive badminton on Fridays is inconsistent (sometimes 2-3 weeks without) and usually does not happen during school breaks; it is never long or intense, so no session (mainly Saturday) needs toning down for it; he went on Fri 6 Nov; no other appointments for the plan period so far; he will tell me about new ones and any upcoming school-free days
 - 15 Nov: Mon 16 Nov no school (compensation day), so no school sports; unsure whether school sports happen in the coming week, he will say
 - 19 Nov: confirmed the every-second-Monday school-sports schedule (16 Nov, 30 Nov, 14 Dec); none on Mon 23 Nov (an earlier remark about 'next Monday' was a mix-up)
+- 9 Dec: the school sports of 30 Nov moved to Mon 7 Dec (more intense than usual); the next school-sports Monday is Mon 21 Dec, not 14 Dec
 - 22 Nov: no school on Tue 24 Nov
