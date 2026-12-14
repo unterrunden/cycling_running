@@ -9,7 +9,7 @@ Sources: Pat's Strava values (6, 8, 22 and 28 Nov), the connector's efforts (5 D
 (page, effort history, geometry; coach_notes.md section 11).
 
 <!-- auto:files -->
-| File (Project: claude/...) | Towns | Attempted | Ridden | To do | Efforts / tracked |
+| File (Project and docs/) | Towns | Attempted | Ridden | To do | Efforts / tracked |
 |---|---|---|---|---|---|
 | segments_bruehl.md | Brühl | 18 | 23 | 32 (0 far) | 203 / 28 |
 | segments_huerth.md | Hürth | 6 | 13 | 16 (0 far) | 48 / 12 |

@@ -1,4 +1,4 @@
-# Routes and courses: Pat (cycling + running), status 9 Dec 2026
+# Routes and courses: Pat (cycling + running), status 14 Dec 2026
 
 Purpose: one place where Claude finds every route Pat uses, sorted by purpose, so a route can be picked for a session. New routes are analysed with `routes_tool.py` (GitHub repo) and added with the template at the end.
 
@@ -159,7 +159,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Wind (8.9 km straight): south = crosswind, west = tailwind.
 - Overlap [mine, points within 40 m of a route in the zip]: about 72% lies on known routes (C11 40%, C27 35%, C25 28%, C1 27%); new roads mainly in km 5.9-25.4 (about 16 km).
 - Good for: a 60 km endurance loop from the door; many corners (0.68/km), so not for long steady blocks.
-- Segments on it (21 Nov): Such dir ein schnelles Hinterrad!, Erp-Friesheim, L33 ost, Knallgas runter (claude/segments.md); the Römersprint road is ridden in reverse (km 57.9-58.6), so no effort.
+- Segments on it (21 Nov): Such dir ein schnelles Hinterrad!, Erp-Friesheim, L33 ost, Knallgas runter (segments_other.md; Knallgas runter in segments_bornheim.md); the Römersprint road is ridden in reverse (km 57.9-58.6), so no effort.
 - Status: ridden Sat 21 Nov 2026 (60.4 km, Stages NP 157 W; 13 stops over 20 s, the longest 3.5 min at km 13.9). [Pat 22 Nov] A komoot tour, not shared before the ride; its GPX is in all_routes_22_11.zip [Pat 22 Nov].
 
 #### C10: Speedy loop (62km) (komoot tour 3268834956)
@@ -229,7 +229,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Geometry: 68 sharp turns (0.61/km); longest straights 18.5 km WSW (243°, +0.9%, km 20.1-38.6), 10.9 km NNE (24°, km 99.6-110.5), 8.3 km NNE (km 83.9-92.2). Main climbs: km 40.5 (2.4 km, +108 m), km 43.5 (1.6 km, +68 m), km 45.6 (1.7 km, +73 m), km 53.9 (4.3 km, +226 m).
 - Wind (18.5 km straight): south = quartering headwind, west = headwind on the way out; downwind home.
 - Good for: a long hilly ride with real climbs. [mine] Better after the first 100 km than before it.
-- [mine 28 Nov, tentative] The highest point (512 m near 50.615 N, 6.439 E) is about where the Kermeter direttissima segment tops out (513 m; Heimbach, far-away list in claude/segments.md), so the km 53.9 climb is probably on or near it.
+- [mine 28 Nov, tentative] The highest point (512 m near 50.615 N, 6.439 E) is about where the Kermeter direttissima segment tops out (513 m; Heimbach, far-away list in segments_other.md), so the km 53.9 climb is probably on or near it.
 - Status: new on 5 Nov 2026, not ridden yet.
 
 #### C31: Road cycling 120km (komoot tour 3409018165; Pat's GPX of 28 Nov, route export via the third-party tool)
@@ -296,8 +296,8 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - [Pat] The 1-3 min intervals of the 4-week sprint plan (31 Aug-27 Sep) were done on the Hessenweg between Walberberg and Keldenich: quiet and straight, used in both directions; the usual wind (from the Walberberg side) is a tailwind towards Keldenich. Used about 5 times during that plan, never before it. [mine] The 3.0 km ENE stretch at km 8.4-11.4 (50.798 N, 6.927 E to 50.809 N, 6.965 E) matches it by position and heading.
 - Good for: short hard intervals close to home; not for steady state.
 
-#### C6: benchmark segments (moved to claude/segments.md on 6 Nov 2026)
-- Segment definitions, PRs and every tracked effort now live in claude/segments.md (built by `segments_tool.py`); the notes below are the older list, all of it now in segments.md.
+#### C6: benchmark segments (moved to the segment docs on 6 Nov 2026)
+- Segment definitions, PRs and every tracked effort now live in the segment docs (segments.md and the town files, built by `segments_tool.py`); the notes below are the older list, all of it now in those docs.
 - Kurfürsten Sprint (0.48 km, 43 s) 305 W; VochemBerg III (0.56 km, 4.9%, 1:25) 277 W; Flammgasse Climb (Bornheim, 0.57 km, 9.8%, 2:16) 270 W; Mount Phantasialand (1.56 km, 3.5%, 3:41) 248 W; Raus aus der Stadt (1.16 km, 1:55) 246 W.
 - Kierberger Sprint (0.74 km): 279 W in 1:15 on 17 Oct (271 W in 1:09 on 27 Sep is still the best time).
 - Theodor-Heuss Downforce (1.27 km descent): 256 W in 1:43 (27 Sep).
