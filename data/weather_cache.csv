@@ -39,3 +39,5 @@ date,id,loc,temp,apparent,rh,wind_kmh,gust_kmh,precip_mm,cloud,rad,hours,wx_src
 2026-11-10,20934398125,bruehl,8.1,5.2,67.0,7.9,15.5,0.0,99.0,112.0,1.0,open-meteo historical-forecast
 2026-11-21,21072998634,bruehl,8.6,8.9,,8.6,14.0,,,,,strava export 22 Nov (weather columns; Edge mean 8.3 C; wind from 260 deg)
 2026-11-22,21086224355,bruehl,4.3,4.2,,4.3,10.8,,,,,strava export 22 Nov (weather columns; Edge mean 2.8 C; wind from 90 deg)
+2026-12-05,21239831286,bruehl,6.9,7.5,,7.6,15.1,,,,,strava export 8 Dec (weather columns; Edge mean 5.8 C; wind from 108 deg)
+2026-12-06,21252509193,bruehl,2.5,3.0,,4.3,10.4,,,,,strava export 8 Dec (weather columns; wind from 326 deg)

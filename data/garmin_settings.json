@@ -1,0 +1,193 @@
+{
+ "read": "2026-12-14 (Garmin Connect, built-in browser: user-settings, heartRateZones, powerZones, devices, FTP / LTHR history, maxmet)",
+ "device": {
+  "name": "Edge 540",
+  "firmware": "31.76",
+  "id": 3618300574
+ },
+ "user": {
+  "weight_kg": 56,
+  "height_cm": 177,
+  "vo2max_cycling": 59,
+  "vo2max_running": 59,
+  "threshold_hr_auto_detected": true,
+  "available_training_days": [
+   "MONDAY",
+   "WEDNESDAY",
+   "THURSDAY",
+   "SATURDAY",
+   "SUNDAY"
+  ],
+  "long_training_days": [
+   "SATURDAY",
+   "SUNDAY"
+  ]
+ },
+ "hr_zones_cycling": {
+  "method": "HR_MAX",
+  "max_hr": 193,
+  "lthr": 172,
+  "floors": [
+   51,
+   129,
+   146,
+   166,
+   181
+  ],
+  "as_ranges": "Z1 51-128, Z2 129-145, Z3 146-165, Z4 166-180, Z5 181-193",
+  "note": "14 Dec: differed from the 1 Dec set; Pat set them in the Garmin Connect app (19:05 screenshot: max 195, LTHR 172, auto-detect off, resting 50, 0-128 / 129-145 / 146-162 / 163-177 / 178-194); the account-level web API read Z4 163 but Z5 181 and max 193 at 19:10. Each activity keeps the zones it was recorded with: check the first ride from 15 Dec (hrTimeInZones boundaries)",
+  "api_19_10": {
+   "floors": [
+    51,
+    129,
+    146,
+    163,
+    181
+   ],
+   "max_hr": 193
+  },
+  "app_19_05_target": {
+   "floors": [
+    0,
+    129,
+    146,
+    163,
+    178
+   ],
+   "max_hr": 195,
+   "lthr": 172,
+   "auto_detect": false,
+   "resting": 50
+  }
+ },
+ "hr_zones_default": {
+  "method": "HR_MAX",
+  "max_hr": 202,
+  "floors": [
+   101,
+   121,
+   141,
+   162,
+   182
+  ]
+ },
+ "power_zones_cycling": {
+  "ftp": 185,
+  "floors": [
+   0,
+   101,
+   138,
+   167,
+   195,
+   222,
+   279
+  ]
+ },
+ "ftp_history": [
+  [
+   "2026-08-09",
+   150
+  ],
+  [
+   "2026-09-19",
+   157
+  ],
+  [
+   "2026-11-07",
+   170
+  ],
+  [
+   "2026-11-12",
+   170
+  ],
+  [
+   "2026-11-13",
+   175
+  ],
+  [
+   "2026-12-01",
+   185
+  ]
+ ],
+ "lthr_history_cycling": [
+  [
+   "2026-09-01",
+   178
+  ],
+  [
+   "2026-09-03",
+   181
+  ],
+  [
+   "2026-09-28",
+   170
+  ],
+  [
+   "2026-12-01",
+   172
+  ]
+ ],
+ "vo2max_cycling_changes": [
+  [
+   "2026-09-01",
+   57.8
+  ],
+  [
+   "2026-09-02",
+   59.2
+  ],
+  [
+   "2026-09-16",
+   60.9
+  ],
+  [
+   "2026-09-27",
+   60.9
+  ],
+  [
+   "2026-10-02",
+   60.2
+  ],
+  [
+   "2026-10-30",
+   59.6
+  ],
+  [
+   "2026-11-01",
+   58.4
+  ],
+  [
+   "2026-11-07",
+   57.2
+  ],
+  [
+   "2026-11-12",
+   56.3
+  ],
+  [
+   "2026-11-20",
+   57.1
+  ],
+  [
+   "2026-11-22",
+   58.1
+  ],
+  [
+   "2026-11-28",
+   58.6
+  ],
+  [
+   "2026-12-05",
+   59.1
+  ],
+  [
+   "2026-12-10",
+   59.5
+  ],
+  [
+   "2026-12-13",
+   59.4
+  ]
+ ],
+ "resting_hr_note": "Garmin's daily resting HR comes from the Edge's activity HR only (no wearable): 79 on 13 Dec; not a resting value, never use it"
+}

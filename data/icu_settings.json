@@ -1,0 +1,83 @@
+{
+ "read": "2026-12-14 (intervals.icu, built-in browser: /api/athlete settings, activities.csv, wellness.csv, power-curves); rechecked 14 Dec 18:15 after Pat's fixes: resting HR setting 50, wellness 14-15 Nov 50 (were 108 / 91), 13 Dec 50 added, RPE 12 Dec 5 (was 4); the CSV exports lagged the edits, the per-day / per-activity JSON had them",
+ "athlete_id": "i709812",
+ "ride": {
+  "types": [
+   "Ride",
+   "GravelRide",
+   "MountainBikeRide",
+   "VirtualRide"
+  ],
+  "ftp": 185,
+  "indoor_ftp": 185,
+  "w_prime": 20400,
+  "p_max": 715,
+  "lthr": 172,
+  "max_hr": 195,
+  "hr_zones": [
+   128,
+   145,
+   162,
+   177,
+   195
+  ],
+  "power_zones_pct": [
+   55,
+   75,
+   90,
+   105,
+   120,
+   150,
+   999
+  ],
+  "mmp_model": {
+   "type": "FFT_CURVES",
+   "cp": 194,
+   "w_prime": 18150,
+   "p_max": 715,
+   "ftp": 199
+  },
+  "updated": "2026-12-01T20:46:11Z"
+ },
+ "run": {
+  "lthr": 181,
+  "max_hr": 200,
+  "hr_zones": [
+   149,
+   163,
+   172,
+   187,
+   200
+  ],
+  "threshold_pace_mps": 3.3333333,
+  "threshold_pace": "5:00 /km",
+  "pace_zones_pct": [
+   77.5,
+   90,
+   100,
+   107,
+   114,
+   999
+  ],
+  "updated": "2026-12-01T20:46:29Z"
+ },
+ "weight_kg": 56,
+ "icu_resting_hr": 50,
+ "weight_sync": "STRAVA",
+ "gear_km": {
+  "huh": 1746.6,
+  "huh (indoor)": 756.4,
+  "mtb": 10.5
+ },
+ "sync": {
+  "strava": true,
+  "garmin_activities": true,
+  "garmin_wellness": true,
+  "garmin_upload_workouts": true,
+  "garmin_power_target": "POWER_LAP",
+  "wahoo": false,
+  "zwift": false
+ },
+ "power_curve_note": "intervals.icu's power curve mixes the KICKR (MyWhoosh files) and the Stages (outdoor rides); the type filter did not separate them. 20 min 209 W (1 Dec, KICKR), 60 min 175 W (12 Nov). vo2max_5m 57.6.",
+ "eftp": "Ride_eftp 197.8 W on 14 Dec (199 after the 1 Dec test)"
+}
