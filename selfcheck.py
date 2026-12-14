@@ -4,8 +4,9 @@
 Run in a fresh chat after cloning the repo:   pip install fitparse scipy pandas --break-system-packages ; python3 selfcheck.py
 It reproduces numbers that were validated against Strava / the chats (20 Sep ride, 22 Sep hour, route geometry, C19 loop, 5K trial, 4DP ...),
 so a silent bug introduced by a script change shows up as FAIL. SKIP = the needed data file is not in the repo.
-Data (repo folder, data/ or tests/): the newest strava_export_<dd_mm>.zip, every all_routes_*.zip (zips can be replaced by
-newer ones with the same name pattern) and the files in tests/ (dd_mm_<name>: FITs, streams and digest CSVs; see README.md).
+Data (exports/, the repo folder, data/ or tests/): the newest exports/strava_export_<yy_mm_dd>.zip, every exports/all_routes_*.zip (zips can be
+replaced by newer ones with the same name pattern) and the files in tests/ (yy_mm_dd_<name>: FITs, streams and digest CSVs; see README.md).
+Dates in file names [9 Dec]: year first (26_12_08), read by cp_lib.date_key (old dd_mm names still work).
 """
 import os, sys, glob, zipfile, tempfile, traceback
 from datetime import date
@@ -14,7 +15,7 @@ import numpy as np
 RES = []
 
 
-BASES = (HERE, os.path.join(HERE, "data"), os.path.join(HERE, "tests"))
+BASES = (os.path.join(HERE, "exports"), HERE, os.path.join(HERE, "data"), os.path.join(HERE, "tests"))
 
 
 def find(*names):
@@ -26,13 +27,11 @@ def find(*names):
 
 
 def find_all(pattern):
-    """All files matching a glob pattern in the repo folder, data/ and tests/, newest first (by the dd_mm date in the name, else file time)."""
-    import re
+    """All files matching a glob pattern in exports/, the repo folder, data/ and tests/, newest first (by the date in the name,
+    cp_lib.date_key: yy_mm_dd, old dd_mm still read; else file time)."""
+    import cp_lib as cp
     out = [p for b in BASES for p in glob.glob(os.path.join(b, pattern))]
-    def key(p):
-        m = re.search(r"_(\d\d)_(\d\d)\.zip$", p)
-        return (int(m.group(2)), int(m.group(1))) if m else (0, 0)
-    return sorted(out, key=lambda p: (key(p), os.path.getmtime(p)), reverse=True)
+    return sorted(out, key=lambda p: (cp.date_key(p) or (0, 0, 0), os.path.getmtime(p)), reverse=True)
 
 
 def check(name, ok, detail=""):
@@ -148,8 +147,8 @@ def main():
     guarded(routes)
 
     def run5k():
-        f = find("28_10.fit")
-        if not f: return skip("5K trial tests", "tests/28_10.fit not in the repo (optional)")
+        f = find("26_10_28.fit")
+        if not f: return skip("5K trial tests", "tests/26_10_28.fit not in the repo (optional)")
         r = cp.run_finish_report(f, show=False); sp = [round(s["time_s"] * 1000 / (s["to_m"] - s["from_m"])) for s in r["splits"]]
         check("5K 28 Oct: km splits 5:04 4:57 4:51 4:35 4:03", all(abs(x - y) <= 1 for x, y in zip(sp, [304, 297, 291, 275, 243])), str([cp.fmt_t(x) for x in sp]))
         check("5K 28 Oct: second half 11.6-11.8% faster", 11.3 < r["halves"]["faster_pct"] < 12.0, "%.1f%%" % r["halves"]["faster_pct"])
@@ -163,12 +162,12 @@ def main():
         v = cp.vdot(5000, 1410); p30, p60 = cp.vdot_pace(v, 30), cp.vdot_pace(v, 60); fz = cp.friel_run_hr_zones(181)
         check("run zones: VDOT 41.2 (23:30 5K), all-out 30 / 60 min 4:45 / 4:56, Friel Z4 at LTHR 181 = 172-180",
               abs(v - 41.2) < 0.1 and abs(p30 - 285) < 2 and abs(p60 - 296) < 2 and fz[3] == ("Z4", 172, 180), "VDOT %.2f, %s / %s, %s" % (v, cp.fmt_t(p30), cp.fmt_t(p60), fz[3]))
-        f = find("28_10.fit")
+        f = find("26_10_28.fit")
         if f:
             r = cp.run_tt_report(f, show=False)
             check("run_tt_report 28 Oct 5K: HR 181.8 average, 184.1 over the last 20 min, drift about +0.5 bpm/min",
                   abs(r["hr_avg"] - 181.8) < 0.4 and abs(r["hr_last"] - 184.1) < 0.4 and 0.3 < r["drift_bpm_min"] < 0.65, "%.1f / %.1f, %+.2f" % (r["hr_avg"], r["hr_last"], r["drift_bpm_min"]))
-        else: skip("run_tt_report 28 Oct", "tests/28_10.fit not in the repo (optional)")
+        else: skip("run_tt_report 28 Oct", "tests/26_10_28.fit not in the repo (optional)")
         if not csv: return skip("run HR-pace model and zone fit", "no strava_export_*.zip found")
         df = cp.load_activities_csv(csv); runs = df[df["type"].str.contains("Run") & (df["date"] <= "2026-10-28") & df["file"].notna()]   # no manual entries
         bad = {"2026-10-23": [(22, 31)], "2026-10-26": [(17.3, 20.7)]}            # frozen strap values (held HR during stops / 186 s at 181)
@@ -182,8 +181,8 @@ def main():
     guarded(run_zone_tools)
 
     def fourdp():
-        f = find("01_11.fit")
-        if not f: return skip("4DP report (1 Nov)", "tests/01_11.fit not in the repo (optional)")
+        f = find("26_11_01.fit")
+        if not f: return skip("4DP report (1 Nov)", "tests/26_11_01.fit not in the repo (optional)")
         r = cp.fourdp_report(f, show=False); b = r["blocks"]; sp = r["sprints"]
         check("4DP 1 Nov: 5 min 230.8 W, 20 min 183.9 W, 1 min 312.0 W (best windows)", abs(b["5min"]["avg_w"] - 230.8) < 0.5 and abs(b["20min"]["avg_w"] - 183.9) < 0.5 and abs(b["1min"]["avg_w"] - 312.0) < 0.5, "%.1f / %.1f / %.1f W" % (b["5min"]["avg_w"], b["20min"]["avg_w"], b["1min"]["avg_w"]))
         check("4DP 1 Nov: sprints 672 / 686 W, meter consistent with physics", len(sp) == 2 and abs(sp[0]["best5s_w"] - 672) < 2 and abs(sp[1]["best5s_w"] - 686) < 2 and all(0.8 < x["energy"]["ratio"] < 1.25 for x in sp), str([(round(x["best5s_w"]), round(float(x["energy"]["ratio"]), 2)) for x in sp]))
@@ -193,20 +192,20 @@ def main():
     guarded(fourdp)
 
     def meters():
-        f = find("06_11_stages_series.json"); j = find("06_11_kickr_streams.json")
-        if not (f and j): return skip("KICKR vs Stages (6 Nov)", "tests/06_11_stages_series.json or tests/06_11_kickr_streams.json not in the repo (optional)")
+        f = find("26_11_06_stages_series.json"); j = find("26_11_06_kickr_streams.json")
+        if not (f and j): return skip("KICKR vs Stages (6 Nov)", "tests/26_11_06_stages_series.json or tests/26_11_06_kickr_streams.json not in the repo (optional)")
         import json
         s = json.load(open(f)); ref = {k: np.array([np.nan if v is None else v for v in s[k]], float) for k in ("t", "p", "hr", "cad")}; d = json.load(open(j))
         r1 = cp.meter_offset(ref, cp.stream_series(d["vr1"]["streams"], d["vr1"]["start_local"]), show=False)
         r2 = cp.meter_offset(ref, cp.stream_series(d["vr2"]["streams"], d["vr2"]["start_local"]), show=False)
         check("KICKR vs Stages 6 Nov: MyWhoosh clock -51 s / -2 s, KICKR 6-10% above Stages", abs(r1["lag_s"] + 51) <= 3 and abs(r2["lag_s"]) <= 3 and 1.06 < r1["ratio"] < 1.11 and 1.06 < r2["ratio"] < 1.11,
               "lags %+d / %+d s, ratios %.3f / %.3f" % (r1["lag_s"], r2["lag_s"], r1["ratio"], r2["ratio"]))
-        g7, k7 = find("07_11_garmin.fit"), find("07_11_kickr.fit")
+        g7, k7 = find("26_11_07_garmin.fit"), find("26_11_07_kickr.fit")
         if g7 and k7:
             r7 = cp.meter_offset(cp.fit_series(g7), cp.fit_series(k7), show=False)
             check("KICKR vs Stages 7 Nov (both FITs, 1 Hz): lag -3 s, KICKR about 4% above Stages", abs(r7["lag_s"] + 3) <= 2 and 1.02 < r7["ratio"] < 1.06, "lag %+d s, ratio %.3f" % (r7["lag_s"], r7["ratio"]))
-        else: skip("KICKR vs Stages 7 Nov", "tests/07_11_*.fit not in the repo (optional)")
-        g11, k11 = find("tests/11_11_garmin.fit"), find("tests/11_11_kickr.fit")
+        else: skip("KICKR vs Stages 7 Nov", "tests/26_11_07_*.fit not in the repo (optional)")
+        g11, k11 = find("tests/26_11_11_garmin.fit"), find("tests/26_11_11_kickr.fit")
         if g11 and k11:
             gs, ks = cp.fit_series(g11), cp.fit_series(k11); t0 = gs["t"][0]; cut = [(t0 + 3678, t0 + 3814)]     # KICKR power cable out (Edge min 61.3-63.6)
             rh = cp.meter_offset(gs, ks, show=False, mask=cut); rp = cp.meter_offset(gs, ks, show=False, align="power", mask=cut)
@@ -214,12 +213,12 @@ def main():
             check("KICKR vs Stages 11 Nov: MyWhoosh HR 4 s behind the Edge (HR lag -4 s), power lag 0 s, KICKR +2% at 120-150 W",
                   abs(rh["lag_s"] + 4) <= 1 and abs(rp["lag_s"]) <= 1 and rp["align"] == "p" and 1.01 < ratio[(120, 150)] < 1.03,
                   "HR lag %+d s, power lag %+d s, 120-150 W ratio %.3f" % (rh["lag_s"], rp["lag_s"], ratio[(120, 150)]))
-        else: skip("KICKR vs Stages 11 Nov", "tests/11_11_*.fit not in the repo (optional)")
+        else: skip("KICKR vs Stages 11 Nov", "tests/26_11_11_*.fit not in the repo (optional)")
     guarded(meters)
 
     def digest():
-        rc, uc = find("tests/09_11_digest_rides.csv"), find("tests/09_11_digest_runs.csv")
-        if not (rc and uc): skip("history digest generator", "tests/09_11_digest_*.csv not in the repo"); return
+        rc, uc = find("tests/26_11_09_digest_rides.csv"), find("tests/26_11_09_digest_runs.csv")
+        if not (rc and uc): skip("history digest generator", "tests/26_11_09_digest_*.csv not in the repo"); return
         out = os.path.join(tmp, "digest.md")
         virt = cp.parse_bests("8min=176@2026-11-04, 10min=177@2026-11-04")
         cp.make_history_digest(rc, uc, out, strava_now=cp.parse_bests("5s=686@2026-11-01, 20min=184@2026-11-01"), strava_virtual=virt,
@@ -241,27 +240,27 @@ def main():
         r = cp.aerobic_check(ser, other=o, show=False)
         ok = [r[0]["found"] and abs(r[0]["length_s"] - 1200) <= 30 and abs(r[0]["hr_last"] - 136.25) < 0.5, r[1]["found"] and abs(r[1]["avg_w"] - 150) < 1,
               abs(r[0].get("other_ratio", 0) - 1.04) < 0.005, not r[0]["short"]]
-        f = find("tests/07_11_kickr.fit")
+        f = find("tests/26_11_07_kickr.fit")
         if f: ok.append(not cp.aerobic_check(f, show=False)[0]["found"])      # hilly 7 Nov ride: no steady 130 W block
         check("aerobic_check: finds the 130 W / 150 W blocks, HR of the last 10 min, meter ratio; none on a hilly ride", all(ok), str(ok))
-        k11, g11 = find("tests/11_11_kickr.fit"), find("tests/11_11_garmin.fit")
+        k11, g11 = find("tests/26_11_11_kickr.fit"), find("tests/26_11_11_garmin.fit")
         if k11 and g11:
             a = cp.aerobic_check(k11, other=g11, show=False)
             check("aerobic_check 11 Nov (check 0, old fan): 130 W HR 149.6, 150 W HR 160.9, Stages/KICKR 0.979 / 0.991",
                   a[0]["found"] and a[1]["found"] and abs(a[0]["hr_last"] - 149.6) < 0.3 and abs(a[1]["hr_last"] - 160.9) < 0.3
                   and abs(a[0]["other_ratio"] - 0.979) < 0.005 and abs(a[1]["other_ratio"] - 0.991) < 0.005,
                   "HR %.1f / %.1f, ratios %.3f / %.3f" % (a[0]["hr_last"], a[1]["hr_last"], a[0]["other_ratio"], a[1]["other_ratio"]))
-        else: skip("aerobic_check 11 Nov", "tests/11_11_*.fit not in the repo (optional)")
+        else: skip("aerobic_check 11 Nov", "tests/26_11_11_*.fit not in the repo (optional)")
     guarded(aerobic)
 
     def peak_and_docs():
-        g11 = find("tests/11_11_garmin.fit")
+        g11 = find("tests/26_11_11_garmin.fit")
         if g11:
             r = cp.hr_peak_clean(g11, show=False)
             check("hr_peak_clean 11 Nov: record max 194, clean peak 192.9 / 192.5 bpm (5 / 10 beats), 98.5% clean",
                   r["record_max"] == 194 and abs(r["peak5"] - 192.9) < 0.2 and abs(r["peak10"] - 192.5) < 0.2 and abs(r["clean_pct"] - 98.5) < 0.2,
                   "max %.0f, %.1f / %.1f, %.1f%%" % (r["record_max"], r["peak5"], r["peak10"], r["clean_pct"]))
-        else: skip("hr_peak_clean 11 Nov", "tests/11_11_garmin.fit not in the repo (optional)")
+        else: skip("hr_peak_clean 11 Nov", "tests/26_11_11_garmin.fit not in the repo (optional)")
         raw = "# A\r\nx\r\n \r\n## B\r\ntext\r\n### C\r\n```\r\n# not a heading\r\n```\r\n \r\n"
         want = "# A\nx\n\n## B\ntext\n\n### C\n```\n# not a heading\n```\n"
         check("normalize_md: CRLF, blank lines with a space, blank line before headings (not inside code fences)", cp.normalize_md(raw) == want)
@@ -269,15 +268,15 @@ def main():
 
     def cli():
         import subprocess
-        f = find("tests/01_11.fit")
-        if not f: return skip("analysis_tools CLI", "tests/01_11.fit not in the repo (optional)")
+        f = find("tests/26_11_01.fit")
+        if not f: return skip("analysis_tools CLI", "tests/26_11_01.fit not in the repo (optional)")
         out = subprocess.run([sys.executable, os.path.join(HERE, "analysis_tools.py"), f], capture_output=True, text=True, timeout=300).stdout
         check("analysis_tools CLI on the 4DP file: runs, FTP default taken from cp_lib.CFG (%.0f W)" % cp.CFG["ftp"], ("At FTP %d W" % cp.CFG["ftp"]) in out, out[:0])
     guarded(cli)
 
     def hour_test():
-        g12, k12 = find("tests/12_11_garmin.fit"), find("tests/12_11_kickr.fit")
-        if not (g12 and k12): return skip("hour test 12 Nov", "tests/12_11_*.fit not in the repo (optional)")
+        g12, k12 = find("tests/26_11_12_garmin.fit"), find("tests/26_11_12_kickr.fit")
+        if not (g12 and k12): return skip("hour test 12 Nov", "tests/26_11_12_*.fit not in the repo (optional)")
         h = cp.hour_test_report(g12, other=k12, show=False)
         check("hour test 12 Nov: 175.1 W Stages, KICKR ratio 1.00, LTHR estimate 173.2, decoupling about +1%",
               abs(h["avg_w"] - 175.1) < 0.2 and abs(h["other_avg_w"] / h["avg_w"] - 1.0) < 0.01 and abs(h["lthr_est"] - 173.2) < 0.3 and 0 < h["decoupling_pct"] < 2.5,
@@ -285,8 +284,8 @@ def main():
     guarded(hour_test)
 
     def meter_checks():
-        g11, k11, g12, k12 = find("tests/11_11_garmin.fit"), find("tests/11_11_kickr.fit"), find("tests/12_11_garmin.fit"), find("tests/12_11_kickr.fit")
-        if not (g11 and k11 and g12 and k12): return skip("meter_offset checks", "tests/11_11_* or 12_11_*.fit not in the repo (optional)")
+        g11, k11, g12, k12 = find("tests/26_11_11_garmin.fit"), find("tests/26_11_11_kickr.fit"), find("tests/26_11_12_garmin.fit"), find("tests/26_11_12_kickr.fit")
+        if not (g11 and k11 and g12 and k12): return skip("meter_offset checks", "tests/26_11_11_* or 12_11_*.fit not in the repo (optional)")
         m11 = cp.meter_offset(cp.fit_series(g11), cp.fit_series(k11), align="power", show=False)
         m12 = cp.meter_offset(cp.fit_series(g12), cp.fit_series(k12), align="power", show=False)
         e = m11["erg"]; good = [x["lag_s"] for x in m11["seg"] if x["ok"]]
@@ -302,8 +301,8 @@ def main():
     guarded(meter_checks)
 
     def check1_17_11():
-        g, k = find("tests/17_11_garmin.fit"), find("tests/17_11_kickr.fit")
-        if not (g and k): return skip("aerobic check #1 17 Nov", "tests/17_11_*.fit not in the repo (optional)")
+        g, k = find("tests/26_11_17_garmin.fit"), find("tests/26_11_17_kickr.fit")
+        if not (g and k): return skip("aerobic check #1 17 Nov", "tests/26_11_17_*.fit not in the repo (optional)")
         a = cp.aerobic_check(k, other=g, show=False); e = cp.erg_blocks(cp.fit_series(g), cp.fit_series(k))
         b150 = [x for x in e if abs(x["other_w"] - 149.6) < 1]
         check("aerobic check #1 17 Nov (v1.14): 130 W block from min 10 (not the later Z2 block), HR 135.1 / 146.4 (Edge), 150 W block Stages about 146.5 W (local alignment)",
@@ -313,13 +312,13 @@ def main():
     guarded(check1_17_11)
 
     def meters_26_11():
-        g, k = find("tests/26_11_garmin.fit"), find("tests/26_11_kickr.fit")
-        if not (g and k): return skip("meter_compare 26 Nov", "tests/26_11_*.fit not in the repo (optional)")
+        g, k = find("tests/26_11_26_garmin.fit"), find("tests/26_11_26_kickr.fit")
+        if not (g and k): return skip("meter_compare 26 Nov", "tests/26_11_26_*.fit not in the repo (optional)")
         r = cp.meter_compare(g, k, windows=[(1210, 1810)], show=False); w = r["windows"][0]
         check("meter_compare 26 Nov (v1.17): lag path through the MyWhoosh freezes (27 s in the 10-min all-out, about 222 s at the end); Stages 232.3 W, KICKR about 223.5 W",
               abs(w["ref_w"] - 232.3) < 0.2 and 222.5 < w["other_w"] < 224.5 and r["lag"][1500] == 27 and abs(r["lag"][-1] - 222) <= 2,
               "Stages %.1f, KICKR %.1f W, lag %d / %d s" % (w["ref_w"], w["other_w"], r["lag"][1500], r["lag"][-1]))
-        g28, k28 = find("tests/28_11_garmin.fit"), find("tests/28_11_kickr.fit")
+        g28, k28 = find("tests/26_11_28_garmin.fit"), find("tests/26_11_28_kickr.fit")
         if g28 and k28:
             r28 = cp.meter_compare(g28, k28, windows=[(600, 1800)], show=False); w28 = r28["windows"][0]
             check("meter_compare 28 Nov: a ride held at 130 W in ERG flags the alignment as unreliable (r < 0.45) while 26 Nov is clean (r > 0.55); window: Stages 131.2 W, KICKR 129.4 W",
@@ -329,7 +328,7 @@ def main():
         check("pd_power_law / pd_predict (v1.17): 10 / 60 min give k -0.158 and 20 min 208 W; CFG CP 185 / W' 28 kJ give 10 min 231.7 W",
               abs(kk + 0.158) < 0.001 and abs(float(f(1200)) - 208.2) < 0.2 and abs(float(cp.pd_predict(600, cp=185.0, wprime=28000.0)) - 231.7) < 0.1,
               "k %.3f, 20 min %.1f W, 2P 10 min %.1f W" % (kk, float(f(1200)), float(cp.pd_predict(600, cp=185.0, wprime=28000.0))))
-        g01, k01 = find("tests/01_12_garmin.fit"), find("tests/01_12_kickr.fit")
+        g01, k01 = find("tests/26_12_01_garmin.fit"), find("tests/26_12_01_kickr.fit")
         if g01:
             P01 = np.nan_to_num(np.asarray(cp.load_activity(g01)[2]["P"], float)); c01 = np.cumsum(np.r_[0, P01])
             p20 = float(((c01[1200:] - c01[:-1200]) / 1200).max())
@@ -339,8 +338,8 @@ def main():
     guarded(meters_26_11)
 
     def wprime():
-        f = find("tests/01_11.fit")
-        if not f: return skip("W' tools", "tests/01_11.fit not in the repo (optional)")
+        f = find("tests/26_11_01.fit")
+        if not f: return skip("W' tools", "tests/26_11_01.fit not in the repo (optional)")
         a, ex, tl = cp.load_activity(f); P = np.nan_to_num(tl["P"])
         n = cp.wprime_needed(P, 175); w, tau = cp.wbal(P, 175, 18000, "integral")
         fit = cp.pd_fit({120: 279.3, 180: 257.7, 300: 230.8, 480: 202.5, 600: 202.2, 900: 187.4, 1200: 183.9})
@@ -352,8 +351,8 @@ def main():
 
     def virtual_fit_skip():
         import segments_tool as st
-        fs = [find("tests/07_11_kickr.fit"), find("tests/07_11_garmin.fit")]
-        if not all(fs): skip("segments: indoor FITs skipped", "tests/07_11_*.fit not in the repo"); return
+        fs = [find("tests/26_11_07_kickr.fit"), find("tests/26_11_07_garmin.fit")]
+        if not all(fs): skip("segments: indoor FITs skipped", "tests/26_11_07_*.fit not in the repo"); return
         sub = [st._from_fit_bytes(open(f, "rb").read()).get("sub_sport") for f in fs]
         check("segments: MyWhoosh and Edge indoor FITs are marked indoor (load_rides skips them)", all(x in ("virtual_activity", "indoor_cycling") for x in sub), str(sub))
     guarded(virtual_fit_skip)
@@ -386,10 +385,10 @@ def main():
     guarded(segment_rules)
 
     def segments():
-        if not os.path.exists(os.path.join(HERE, "segments.json")): return skip("segments", "segments.json not in the repo")
+        if not os.path.exists(os.path.join(HERE, "data", "segments.json")): return skip("segments", "data/segments.json not in the repo")
         if not csv: return skip("segments", "no strava_export_*.zip found")
         import segments_tool as st
-        data = st.load_segments(os.path.join(HERE, "segments.json")); seg = {s["id"]: s for s in data["segments"]}
+        data = st.load_segments(os.path.join(HERE, "data", "segments.json")); seg = {s["id"]: s for s in data["segments"]}
         import gzip
         f = ride("2026-09-27"); raw = open(f, "rb").read(); acts = {"0927": st._from_fit_bytes(gzip.decompress(raw) if f.endswith(".gz") else raw)}
         fp = st.fingerprint(acts, km=1.56, time_s=221, w=248, cad=88, hr=183, hrmax=189, show=False)
@@ -398,9 +397,9 @@ def main():
         check("segments: 27 Sep Flammgasse 136 s / 270 W; Kierberger 2 efforts 106 s + 69 s (Strava 109 / 69 s)",
               len(e1) == 1 and abs(e1[0]["time_s"] - 136) <= 1 and abs(e1[0]["w"] - 270.3) < 1.5 and len(e2) == 2 and abs(e2[1]["time_s"] - 69) <= 1 and abs(e2[0]["time_s"] - 108) <= 3,
               "%s / %s" % ([round(e["time_s"]) for e in e1], [round(e["time_s"]) for e in e2]))
-        f21 = os.path.join(HERE, "tests", "21_11_garmin.fit")
+        f21 = os.path.join(HERE, "tests", "26_11_21_garmin.fit")
         if not os.path.exists(f21) or not all(k in seg for k in (7228295, 17985090, 18357516)):
-            return skip("segments: 21 Nov efforts", "tests/21_11_garmin.fit or the 22 Nov segments missing")
+            return skip("segments: 21 Nov efforts", "tests/26_11_21_garmin.fit or the 22 Nov segments missing")
         a21 = {"21_11": st._from_fit_bytes(open(f21, "rb").read())}
         e3 = st.find_efforts(a21, seg[7228295]["ref"]); e4 = st.find_efforts(a21, seg[17985090]["ref"]); e5 = st.find_efforts(a21, seg[18357516]["ref"])
         check("segments (22 Nov): 21 Nov Erp-Friesheim 303 s / 156 W and Knallgas runter 62 s (Strava 303 s / 156.3 W, 62 s); Romersprint ridden in reverse = no effort",
@@ -417,8 +416,8 @@ def main():
     guarded(segments)
 
     def tools_v3():
-        f22 = os.path.join(HERE, "tests", "22_11_garmin.fit")
-        if not os.path.exists(f22): return skip("tools v3 (22 Nov)", "tests/22_11_garmin.fit not in the repo")
+        f22 = os.path.join(HERE, "tests", "26_11_22_garmin.fit")
+        if not os.path.exists(f22): return skip("tools v3 (22 Nov)", "tests/26_11_22_garmin.fit not in the repo")
         import routes_tool as rt, analysis_tools as at
         fac = rt.calibrate_time(f22, 131.3, 12973)
         check("routes_tool v3: time model on the 22 Nov ride (86.9 km track, 131.3 W, 216:13 moving) -> factor 1.049 (21 Nov: 1.043; TIME_FACTOR 1.046)",
@@ -480,7 +479,7 @@ def main():
         exp = sorted(find_all("strava_export_*.zip"))
         if not exp or not find("session_context.csv"): return skip("digest_tool", "export zip or data/session_context.csv missing")
         import digest_tool as dg, tempfile, json
-        need = [f for f in ("14_11_garmin.fit", "15_11_garmin.fit", "18_11_garmin.fit", "20_11_garmin.fit") if not find(f)]
+        need = [f for f in ("26_11_14_garmin.fit", "26_11_15_garmin.fit", "26_11_18_garmin.fit", "26_11_20_garmin.fit") if not find(f)]
         if need: return skip("digest_tool", "chat FITs missing in tests/: " + ", ".join(need))
         tmp = tempfile.mkdtemp(); out = os.path.join(tmp, "digest.md")
         M, S, P, B = dg.main(["--root", HERE, "--export", find_all("strava_export_09_11.zip")[0] if find_all("strava_export_09_11.zip") else exp[0],
@@ -492,13 +491,102 @@ def main():
         check("digest_tool: indoor Stages 20 Nov 30 s 449.0 W, 12 Nov 60 min 175.1 W", abs(bd("2026-11-20", "el_30s") - 449.0) < 0.2 and abs(bd("2026-11-12", "el_60min") - 175.1) < 0.1)
         check("digest_tool: 12 Nov hour test NP 175.5 W, TSS 100.5 (FTP 175)", abs(g("2026-11-12", "np_w") - 175.5) < 0.1 and abs(g("2026-11-12", "tss") - 100.5) < 0.3, "%.1f" % g("2026-11-12", "tss"))
         check("digest_tool: 22 Sep TSS 109 at FTP 170 (NP 177.7)", abs(g("2026-09-22", "tss") - 109.2) < 0.5, "%.1f" % g("2026-09-22", "tss"))
-        ref = json.load(open(find("hci_reference.json"))); h = S[(S.flag.fillna("") == "") & (S.date <= ref.get("calibrated", "2026-11-20"))].HCI.dropna()
+        ref = json.load(open(find("hci_reference.json"))); h = S[(S.flag.fillna("") == "") & (S.date <= ref.get("last", ref.get("calibrated", "2026-11-20")))].HCI.dropna()
         check("digest_tool: HCI of the reference sessions has median 75, P10 about 55, P90 about 88", abs(h.median() - 75) < 1 and abs(h.quantile(.1) - 55) < 3 and abs(h.quantile(.9) - 88) < 3 and len(h) == ref["n"],
               "median %.1f P10 %.1f P90 %.1f n %d" % (h.median(), h.quantile(.1), h.quantile(.9), len(h)))
         check("digest_tool: 11 Nov HR max 194 survives the cleaning; 17 Oct (strap) has no HCI", g("2026-11-11", "hr_max") == 194 and S[S.date == "2026-10-17"].flag.iloc[0] == "-")
         txt = open(out, encoding="utf-8").read()
         check("digest_tool: digest has sections 0-8 and the split per-ride tables 5a / 5b", all(("## %d." % i) in txt for i in range(9)) and "### 5a." in txt and "### 5b." in txt)
     guarded(digest_v2)
+
+    def tidy_26_12_09():                                                  # v1.19 / segments_tool v1.7 (9 Dec): file dates and the doc split
+        import cp_lib as cp, segments_tool as st
+        ok = (cp.date_key("exports/strava_export_26_12_08.zip") == (26, 12, 8) and cp.date_key("strava_export_08_12.zip") == (26, 12, 8)
+              and cp.date_key("tests/26_11_06_kickr_streams.json") == (26, 11, 6) and cp.date_key("tests/06_11_kickr_streams.json") == (26, 11, 6)
+              and cp.date_key("all_routes_26_11_28.zip") == (26, 11, 28) and cp.date_key("README.md") is None
+              and sorted(["a_27_01_05.zip", "a_26_12_08.zip"], key=cp.date_key)[-1] == "a_27_01_05.zip")
+        check("cp.date_key (v1.19): yy_mm_dd and old dd_mm names, sorting across the year change", ok)
+        if not os.path.exists(os.path.join(HERE, "data", "segments.json")): return skip("segment doc split", "data/segments.json not in the repo")
+        data = st.load_segments(); g = st.doc_groups(data); ids = [i for v in g.values() for i in v]
+        t = "x\n<!-- auto:a -->\nold\n<!-- /auto:a -->\ny"
+        check("segments_tool v1.7: every segment in exactly one town file (Brühl, Hürth, Bornheim, other); auto blocks replaced",
+              len(ids) == len(set(ids)) == len(data["segments"]) and set(g) >= {"bruehl", "huerth", "bornheim", "other"}
+              and st._splice(t, "a", "new") == "x\n<!-- auto:a -->\nnew\n<!-- /auto:a -->\ny", "%s" % {k: len(v) for k, v in g.items()})
+    guarded(tidy_26_12_09)
+
+    def segments_v18():                                                   # segments_tool v1.8 (9 Dec): Strava sync, names, estimates
+        import segments_tool as st, numpy as np
+        txt = ("M|1|ride|0|[StaBo] Test (DE)|Brühl|0.5|10|2.0|60|70|10||100|50|7|50|0||2|130\n"
+               "E|1|111|2026-12-01T10:00|60|60|250|170|180|90|1\nE|1|112|2026-12-02T10:00|70|70|220|165|175|88|2\n"
+               "M|2|ride|0|X|Brühl|0.5|10|2.0|60|70|10||1|1|1|1|0||1|99\nE|2|113|2026-12-03T10:00|98|98||||| 1")
+        meta, eff, bad = st.parse_strava_lines(txt)
+        ok = (len(eff) == 3 and meta[1]["n"] == 2 and len(bad) == 1 and "segment 2" in bad[0]
+              and st.clean_name("[StaBo] Schallenburg-Sprint") == "Schallenburg-Sprint" and st.clean_name("Weg (DE)") == "Weg"
+              and st.clean_name("Sprint \U0001F1E9\U0001F1EA") == "Sprint")
+        check("segments_tool v1.8: Strava lines parsed with the per-segment checksum; titles cleaned", ok, "%d efforts, problems %s" % (len(eff), bad))
+        ms = [(0.5, 60, 250.0), (0.5, 80, 200.0)]
+        ok = st._bounded(300.0, 70, ms) == 250.0 and st._bounded(150.0, 70, ms) == 200.0 and st._bounded(220.0, 70, ms) == 220.0
+        f, n = st._model_factor({"elev_diff": 10, "grade_pct": 2.0}, None, [], 60)
+        check("segments_tool v1.8: physics estimates stay between his faster and slower measured efforts; factor 1 without one", ok and (f, n) == (1.0, 0))
+    guarded(segments_v18)
+
+    def segments_v19():                                                   # segments_tool v1.9 (10 Dec): the per-ride refresh
+        import segments_tool as st
+        meta, eff, bad = st.parse_strava_lines("H|5|2|130\nE|5|111|2026-12-01T10:00|60|60|250|170|180|90|1\nE|5|112|2026-12-02T10:00|70|70|220|165|175|88|2\nH|6|1|50\n")
+        ok = meta[5].get("history_only") and meta[5]["n"] == 2 and len(eff) == 2 and bad == ["segment 6: 0 efforts / 0 s copied, page says 1 / 50 s"]
+        check("segments_tool v1.9: history-only (H) lines parsed with the checksum", ok, str(bad))
+        data = {"segments": [dict(id=1, name="a", status="attempted", strava_pr=dict(time_s=60), ranks=[dict(rank=3)]),
+                             dict(id=2, name="b", status="ridden", strava_pr=dict(time_s=100), ranks=[]),
+                             dict(id=3, name="c", status="todo", strava_pr=None, ranks=[dict(rank=None)], private=True)]}
+        perf = {"segment_efforts": [dict(segment_id="1", elapsed_time=65), dict(segment_id="2", elapsed_time=120), dict(segment_id="1", elapsed_time=58),
+                                    dict(segment_id="3", elapsed_time=40), dict(segment_id="9", elapsed_time=10)]}
+        pl = st.ride_refresh_plan(perf, data)
+        check("segments_tool v1.9: ride_refresh_plan: listed segments only, pages for a new PR or a missing rank, none for private ones",
+              pl["history"] == [1, 2, 3] and pl["page"] == [1, 2], str(pl))
+        g = st.doc_groups({"segments": [dict(id=1, sport="vride", place="x"), dict(id=2, sport="run"), dict(id=3, place="Brühl")],
+                           "docs": {"split": {"Brühl": "bruehl"}, "indoor": "indoor"}})
+        check("segments_tool v1.9: MyWhoosh segments go to the indoor file", g == {"indoor": [1], "run": [2], "bruehl": [3]}, str(g))
+    guarded(segments_v19)
+
+    def ramp_26_12_10():                                                  # cp.ramp_report (v1.20, 10 Dec)
+        f, g = find("26_12_10_garmin.fit"), find("26_12_10_kickr.fit")
+        if not f: return skip("ramp report", "tests/26_12_10_garmin.fit missing")
+        r = cp.ramp_report(f, other=g, show=False)
+        rat = [x.get("ratio") for x in r["steps"] if x["target"] >= 240]
+        check("ramp 10 Dec: 11 full steps, MAP 299.4 W (Stages, s 10-60 of the 300 W step), best minute 296.7 W, HR max 194",
+              r["n_steps"] == 11 and abs(r["map"] - 299.4) < 0.5 and abs(r["best60"] - 296.7) < 0.3 and r["hr_max"] == 194, "%.1f / %.1f" % (r["map"], r["best60"]))
+        check("ramp 10 Dec: HR recovery about 42 bpm; W'bal 1.5-2.5 kJ at the end (CP 198 / W' 20.4 kJ); KICKR = Stages within 1% at 240-300 W",
+              r["hrr"] and 40 < r["hrr"]["drop"] < 45 and 1500 < r["wbal_end"] < 2500 and (not g or all(abs(x - 1) < 0.01 for x in rat)),
+              "%.1f / %.0f / %s" % (r["hrr"]["drop"] if r["hrr"] else -1, r["wbal_end"], rat))
+    guarded(ramp_26_12_10)
+
+    def tempo_26_12_13():                                                 # cp.tempo_report (v1.21, 14 Dec)
+        f, g = find("26_12_13_garmin.fit"), find("26_12_13_kickr.fit")
+        if not f or not g: return skip("tempo report", "tests/26_12_13_garmin.fit / _kickr.fit missing")
+        r = cp.tempo_report(f, other=g, show=False)
+        b = r[0] if len(r) == 1 else None
+        check("tempo 13 Dec: one ERG block of about 59.5 min at Stages 144.3 W (KICKR 149.6 W, ratio 1.036), the Z2 blocks below 70% FTP left out",
+              b is not None and abs(b["minutes"] - 59.5) < 0.5 and abs(b["stages_w"] - 144.3) < 0.4 and abs(b["ratio"] - 1.036) < 0.004,
+              str([(round(x["minutes"], 1), round(x["stages_w"], 1)) for x in r]))
+        check("tempo 13 Dec: HR flat (drift within +-1.5 bpm), decoupling within +-2% on both meters; a window without the KICKR gives the same block",
+              b is not None and abs(b["drift_bpm"]) < 1.5 and abs(b["dec_stages"]) < 2 and abs(b["dec_kickr"]) < 2
+              and abs(cp.tempo_report(f, windows=[(30.5, 90.0)], show=False)[0]["stages_w"] - 144.3) < 0.4,
+              "%.1f / %.1f / %.1f" % ((b["drift_bpm"], b["dec_stages"], b["dec_kickr"]) if b else (0, 0, 0)))
+    guarded(tempo_26_12_13)
+
+    def helpers_26_12_14():                                               # cp.pmc_project (v1.22) and helpers/ (14 Dec)
+        import pandas as pd, importlib.util
+        p = pd.read_csv(os.path.join(HERE, "data", "pmc.csv")); last = p.iloc[-1]
+        r = cp.pmc_project([("d1", 0), ("d2", 100)], pmc_csv=os.path.join(HERE, "data", "pmc.csv"), show=False)
+        c1 = last.ctl - last.ctl / 42.0; a1 = last.atl - last.atl / 7.0
+        check("pmc_project: TSB of the first planned day = CTL - ATL of the last pmc.csv day; the next day uses the updated values",
+              abs(r[0][4] - round(last.ctl - last.atl, 1)) < 0.06 and abs(r[1][4] - round(c1 - a1, 1)) < 0.06, str(r))
+        spec = importlib.util.spec_from_file_location("rank_list", os.path.join(HERE, "helpers", "rank_list.py"))
+        rl = importlib.util.module_from_spec(spec); spec.loader.exec_module(rl)
+        g = rl.parse_reply("173 / 4212\n1 (tied) / 473\n\n- / 633\n2. 45 / 1,551\n")
+        check("rank_list.parse_reply: ranks, ties, no effort, numbered lines, thousands separators, groups split at empty lines",
+              g == [[(173, False, 4212), (1, True, 473)], [(None, False, 633), (45, False, 1551)]], str(g))
+    guarded(helpers_26_12_14)
 
     n = {k: sum(1 for x in RES if x[0] == k) for k in ("PASS", "FAIL", "SKIP")}
     print("\nSUMMARY: %(PASS)d passed, %(FAIL)d failed, %(SKIP)d skipped" % n)

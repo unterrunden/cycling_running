@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cp_lib.py (v1.18, 2026-12-01) - reusable helpers for the 'cycling | running' coaching project.
+"""cp_lib.py (v1.22, 2026-12-14; v1.22: pmc_project; v1.21: tempo_report; v1.20: ramp_report) - reusable helpers for the 'cycling | running' coaching project.
 
 Companion to analysis_tools.py (activity files -> reports / digest) and routes_tool.py (GPX route geometry).
 This module collects everything else that was written ad hoc during the chats:
@@ -42,7 +42,7 @@ CFG = dict(ftp=185.0,                                                 # planning
            wprime_icu=20400.0)                                            # W' for intervals.icu, whose W'bal uses the FTP (175) as CP and the integral model: the 26 Nov
                                                                           # [1 Dec] Pat set 20400 J at FTP 185 (the integral model needs 18.5 kJ for the 1 Dec 20 min, 19.8 kJ for the 26 Nov 10 min)
                                                                           # 10 min needs 24.3 kJ there (wprime_needed(P, 175)['integral'])
-                                                                          # [29 Nov] Pat set 25000 J (preliminary); recomputed on the whole tests/26_11_garmin.fit: 24.1 / 22.0 / 19.8 kJ at FTP 175 / 180 / 185
+                                                                          # [29 Nov] Pat set 25000 J (preliminary); recomputed on the whole tests/26_11_26_garmin.fit: 24.1 / 22.0 / 19.8 kJ at FTP 175 / 180 / 185
 G = 9.81
 
 
@@ -1113,6 +1113,65 @@ def hour_test_report(path, other=None, dur=3600, block_s=300, lthr_last_s=1200, 
     return res
 
 
+def ramp_report(path, other=None, start_w=100.0, step_w=20.0, step_s=60, show=True):
+    """Ramp test (v1.20, 10 Dec) [Pat 10 Dec: his own MyWhoosh ERG ramp, 100 W + 20 W per minute; repeatable, less taxing than the
+    tests]. path = the Edge FIT (Stages), other = the MyWhoosh FIT (KICKR, optional; aligned by power over the ramp). The ramp end is the
+    last second at 80% or more of the best minute before the power drops; the steps are counted back from it in step_s blocks while the
+    block averages keep falling by about step_w. Per step: Stages (seconds 10-60), KICKR and the ratio, cadence, HR average and at the
+    end. MAP = the last full step (Stages) plus step_w x the share of the next step held at 90% of its target or more; the
+    ramp-test FTP convention 0.75 x the best minute is printed for comparison only (10 Dec: 223 W against an FTP of 185 W and a 20-min
+    power of 215 W: his FTP / MAP is about 0.62, not 0.75). Also the 1-min HR recovery (if the next minute is easy), W'bal at the
+    end (CFG cp / wprime, differential model) and the best 60 s. 10 Dec: MAP 296.7 W, HR 192 at the end, HRR 42.8 bpm, W'bal 1.8 kJ."""
+    s = fit_series(path) if isinstance(path, str) else path; t0, P, H, C = _series_1hz(s)
+    r60 = np.convolve(P, np.ones(60) / 60, "valid"); i60 = int(np.argmax(r60)); best60 = float(r60[i60])
+    end = i60 + 60
+    while end < len(P) and P[end] >= 0.8 * best60: end += 1
+    while end > i60 + 60 and P[end - 1] < 0.6 * best60: end -= 1
+    # the last full step ends where the 60-s block before it is the highest; walk back while blocks fall by about step_w
+    e = i60 + 60; steps = []
+    while e - step_s >= 0:
+        a = e - step_s; m = float(P[a + 10:e].mean())
+        if steps and (m > steps[-1]["stages"] - 0.4 * step_w or m < start_w - 0.6 * step_w): break
+        steps.append(dict(start_s=a, stages=m, cad=float(np.nanmean(C[a:e])), hr_avg=float(np.nanmean(H[a:e])), hr_end=float(np.nanmean(H[e - 10:e])),
+                          hr_max=float(np.nanmax(H[a:e]))))
+        e = a
+    steps = steps[::-1]
+    for k, x in enumerate(steps): x["target"] = start_w + step_w * k
+    n = len(steps); last = steps[-1]; extra = 0
+    tgt_next = last["target"] + step_w; j = last["start_s"] + step_s
+    while j < len(P) and P[j] >= 0.9 * tgt_next and extra < step_s: extra += 1; j += 1
+    mapw = last["stages"] + step_w * extra / step_s
+    if other is not None:
+        o = fit_series(other) if isinstance(other, str) else other; u0, Q, _, _ = _series_1hz(o)
+        a, b = steps[0]["start_s"], last["start_s"] + step_s; best = (-2.0, 0)
+        for lag in range(-180, 181):
+            k0 = a + t0 - u0 + lag; k1 = k0 + (b - a)
+            if k0 < 0 or k1 > len(Q): continue
+            r = np.corrcoef(P[a:b], Q[k0:k1])[0, 1]
+            if r > best[0]: best = (r, lag)
+        for x in steps:
+            k0 = x["start_s"] + 10 + t0 - u0 + best[1]; x["kickr"] = float(Q[k0:k0 + step_s - 10].mean()); x["ratio"] = x["kickr"] / x["stages"]
+    hrr = None; pe = last["start_s"] + step_s + extra
+    if pe + 62 < len(P) and P[pe:pe + 60].mean() < 0.3 * best60:
+        pk = np.nanmax(H[max(0, pe - 5):pe + 15]); hrr = dict(peak=float(pk), at60=float(np.nanmean(H[pe + 58:pe + 63])))
+        hrr["drop"] = hrr["peak"] - hrr["at60"]
+    wb, _ = wbal(P, cp=CFG["cp"], wprime=CFG["wprime"], model="differential")
+    res = dict(steps=steps, n_steps=n, last_full_w=last["stages"], extra_s=extra, map=mapw, best60=best60, ramp_ftp75=0.75 * best60,
+               ftp_over_map=CFG["ftp"] / mapw, hr_max=float(np.nanmax(H)), hrr=hrr, wbal_end=float(wb[min(pe, len(wb) - 1)]),
+               wbal_min=float(wb.min()))
+    if show:
+        print("ramp: %d full steps from %.0f W (+%.0f W per %d s); last full step Stages %.1f W, %d s of the next; MAP %.1f W (%.2f W/kg)"
+              % (n, start_w, step_w, step_s, last["stages"], extra, mapw, mapw / 56.0))
+        for x in steps:
+            print("  %3.0f W  Stages %6.1f%s  cad %3.0f  HR avg %5.1f  end %5.1f" % (x["target"], x["stages"],
+                  ("  KICKR %6.1f  ratio %.3f" % (x["kickr"], x["ratio"])) if "kickr" in x else "", x["cad"], x["hr_avg"], x["hr_end"]))
+        print("best 60 s %.1f W; ramp-FTP convention 0.75 x best minute = %.0f W (planning FTP %.0f = %.2f of MAP); HR max %.0f"
+              % (best60, 0.75 * best60, CFG["ftp"], CFG["ftp"] / mapw, res["hr_max"]))
+        if hrr: print("HR recovery: %.0f -> %.1f in 60 s (%.1f bpm)" % (hrr["peak"], hrr["at60"], hrr["drop"]))
+        print("W'bal at the end of the ramp %.0f J (CP %.0f W, W' %.0f J; differential model)" % (res["wbal_end"], CFG["cp"], CFG["wprime"]))
+    return res
+
+
 def aerobic_check(path, targets=(130, 150), tol=10.0, min_s=(1200, 600), last_s=(600, 300), lag_s=180, other=None, show=True, align="power", max_dev=4.0):
     """Aerobic check (progress check for goal a, every second week): 20 min at 130 W, then 10 min at 150 W, inside the Z2 part of a ride
     (KICKR, fan, usual room). `path` = FIT path or a fit_series()/stream_series() dict. For each target, the candidate stretches are those
@@ -1730,6 +1789,118 @@ def make_history_digest(rides_csv, runs_csv, out_md, strava_now=None, strava_vir
     if after_archive_md:
         L += ["\n## 8. After the export\n"] + list(after_archive_md)
     open(out_md, "w", encoding="utf-8").write("\n".join(L) + "\n"); return len("\n".join(L))
+
+
+# ----------------------------------------------------------------------------- FILES (v1.19)
+def date_key(name):
+    """v1.19 (9 Dec): (yy, mm, dd) from a file name, for sorting across years. New names carry yy_mm_dd (26_12_08: strava_export_26_12_08.zip,
+    tests/26_12_01_garmin.fit, all_routes_26_11_28.zip); old names dd_mm (08_12, all from 2026) are still read. None if the name has no date.
+    The one shared date rule for selfcheck, digest_tool and segments_tool [Pat 1 Dec: year first, so names sort chronologically]."""
+    b = os.path.basename(str(name))
+    m = re.search(r"(?<!\d)(\d\d)_(\d\d)_(\d\d)(?!\d)", b)
+    if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31: return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"(?<!\d)(\d\d)_(\d\d)(?!\d)", b)
+    if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31: return (26, int(m.group(2)), int(m.group(1)))
+    return None
+
+
+def date_iso(name):
+    """'2026-12-08' from a dated file name (date_key), else None."""
+    k = date_key(name)
+    return None if k is None else "20%02d-%02d-%02d" % k
+
+
+def newest_file(pattern, root=None, folders=("exports", "", "data")):
+    """v1.19: the newest file matching a glob pattern (e.g. 'strava_export_*.zip') in exports/, the repo root or data/, by date_key, then
+    by file time; None if there is none."""
+    import glob
+    root = root or os.path.dirname(os.path.abspath(__file__))
+    c = [p for f in folders for p in glob.glob(os.path.join(root, f, pattern))]
+    if not c: return None
+    return max(c, key=lambda p: (date_key(p) or (0, 0, 0), os.path.getmtime(p)))
+
+
+def tempo_report(path, other=None, windows=(), min_s=1200, min_pct=0.70, ftp=None, bin_s=600, skip_s=600, show=True):
+    """Long steady blocks inside a base ride (the tempo-block protocol, coach_notes.md section 6; v1.21, 14 Dec). `path` = the Edge FIT
+    (Stages, the reference); `other` = the MyWhoosh / KICKR FIT: then the blocks are the ERG stretches of at least `min_s` s whose KICKR
+    level is at least min_pct x FTP (min_pct=0 lists the Z2 blocks too), each aligned on its own (MyWhoosh drops paused time, so the lag
+    moves by the length of every stop: 13 Dec about -494 s before the 7:39 break). Without `other`, give `windows` as (start_min, end_min)
+    on the Edge file's elapsed clock (outdoor tempo). Per block: Stages and KICKR averages and their ratio, % of FTP, cadence, HR per
+    `bin_s`, the HR drift (the last 10 min against the 10 min after the first `skip_s` s) and the decoupling of the halves after `skip_s`
+    s on both meters (Pa:HR; on long ERG blocks the KICKR basis is the steadier one, the left-only Stages drifts by a few watts).
+    13 Dec: 59.5 min (15 s trimmed at each end), Stages 144.3 W (78% of FTP), KICKR 149.6 W (1.036), HR 147.0-149.3 per 10 min, drift -0.7 bpm,
+    decoupling -1.6% (Stages) / -0.5% (KICKR). A stop is 10 s or more under 30 W; only the longest moving stretch of a window is kept.
+    Returns a list of dicts."""
+    ftp = float(ftp or CFG["ftp"]); s = fit_series(path) if isinstance(path, str) else path
+    t0, P, H, C = _series_1hz(s); blocks = []
+    if other is not None:
+        o = fit_series(other) if isinstance(other, str) else other; u0, Q = _grid(o)
+        tt = np.sort(np.asarray(s["t"], float)); gaps = np.diff(tt); pause = float(gaps[gaps > 5].sum()) if len(gaps) else 0.0
+        Pz = np.nan_to_num(P); Qz = np.nan_to_num(Q); best = (-2.0, 0)
+        for lag in range(-900 - int(pause), 901 + int(pause), 2):         # coarse ride-wide lag (meter_offset convention)
+            s0 = u0 + lag - t0; a = max(0, -s0); b = min(len(Qz), len(Pz) - s0)
+            if b - a < 600: continue
+            r = np.corrcoef(Pz[s0 + a:s0 + b], Qz[a:b])[0, 1]
+            if np.isfinite(r) and r > best[0]: best = (float(r), lag)
+        for e in erg_blocks(s, o, lag_s=best[1], min_s=min_s, local=True, max_lag=150 + int(pause)):
+            if e["other_w"] < min_pct * ftp: continue
+            ra = int(round(e["start_min"] * 60)) + u0 + e["lag_s"] - t0
+            blocks.append((ra + 15, ra + e["length_s"] - 15, e["other_w"], e["lag_s"], e["r"]))
+    else:
+        for w0, w1 in windows: blocks.append((int(w0 * 60), int(w1 * 60), np.nan, None, np.nan))
+    out = []
+    for a, b, kw, lag, r in blocks:
+        low = P[a:b] <= 30; mv = np.ones(len(low), bool); k = 0          # a stop = 10 s or more under 30 W (a short coast to drink is not)
+        while k < len(low):
+            if low[k]:
+                k1 = k
+                while k1 < len(low) and low[k1]: k1 += 1
+                if k1 - k >= 10: mv[k:k1] = False
+                k = k1
+            else: k += 1
+        runs = []; k = 0                                                   # keep the longest moving stretch: a stop inside the window
+        while k < len(mv):                                                 # (or an alignment that slips across a break) must not enter
+            if mv[k]:
+                k1 = k
+                while k1 < len(mv) and mv[k1]: k1 += 1
+                runs.append((k, k1)); k = k1
+            else: k += 1
+        if not runs: continue
+        k, k1 = max(runs, key=lambda x: x[1] - x[0])
+        if (k, k1) != (0, len(mv)) and k > 0: k += 60                     # after a restart HR lags: skip its first minute
+        a, b = a + k, a + k1
+        if b - a < min(min_s, 600): continue
+        p = P[a:b]; h = H[a:b]; c = C[a:b]; n = b - a
+        hr_bins = [float(np.nanmean(h[k:k + bin_s])) for k in range(0, n - bin_s // 2, bin_s)]
+        k0 = min(skip_s, n // 3); w = min(600, (n - k0) // 2)
+        drift = float(np.nanmean(h[n - w:]) - np.nanmean(h[k0:k0 + w])) if w >= 120 else np.nan
+        m = k0 + (n - k0) // 2; ef = lambda x, hh: np.nanmean(x) / np.nanmean(hh)
+        dec_s = (ef(p[k0:m], h[k0:m]) / ef(p[m:], h[m:]) - 1) * 100
+        dec_k = (np.nanmean(h[m:]) / np.nanmean(h[k0:m]) - 1) * 100 if np.isfinite(kw) else np.nan   # ERG: constant KICKR power
+        d = dict(start_min=a / 60, minutes=n / 60, stages_w=float(np.nanmean(p)), kickr_w=kw, ratio=kw / float(np.nanmean(p)) if np.isfinite(kw) else np.nan,
+                 pct_ftp=float(np.nanmean(p)) / ftp * 100, cad=float(np.nanmean(c)), hr=float(np.nanmean(h)), hr_bins=hr_bins, drift_bpm=drift,
+                 dec_stages=float(dec_s), dec_kickr=float(dec_k) if np.isfinite(dec_k) else np.nan, lag_s=lag, r=r)
+        out.append(d)
+        if show:
+            print("block at %.1f min: %.1f min, Stages %.1f W (%.0f%% FTP)%s, cadence %.0f, HR %.1f; per %d min %s; drift %+.1f bpm; decoupling Stages %+.1f%%%s"
+                  % (d["start_min"], d["minutes"], d["stages_w"], d["pct_ftp"], (", KICKR %.1f W (%.3f)" % (kw, d["ratio"])) if np.isfinite(kw) else "",
+                     d["cad"], d["hr"], bin_s // 60, " / ".join("%.1f" % x for x in hr_bins), drift, dec_s,
+                     (", KICKR %+.1f%%" % dec_k) if np.isfinite(dec_k) else ""))
+    return out
+
+def pmc_project(plan, pmc_csv="data/pmc.csv", show=True):
+    """Form (TSB) for planned days (v1.22, 14 Dec): plan = [(date or label, tss), ...] continuing the day after the last row of
+    data/pmc.csv (digest_tool: CTL 42-day, ATL 7-day, simple 1/n EWMA; TSB of a day = CTL - ATL of the day before, as in the digest).
+    Returns [(label, tss, ctl, atl, tsb)]. Used for test timing: 14 Dec, the 4DP on Sun 20 Dec at TSB about +4 against -6 for a TTE
+    check on Tue 15."""
+    import pandas as pd
+    p = pd.read_csv(pmc_csv); ctl, atl = float(p.ctl.iloc[-1]), float(p.atl.iloc[-1]); out = []
+    for lab, tss in plan:
+        tsb = ctl - atl
+        ctl += (tss - ctl) / 42.0; atl += (tss - atl) / 7.0
+        out.append((lab, tss, round(ctl, 1), round(atl, 1), round(tsb, 1)))
+        if show: print("%-12s TSS %5.0f  TSB on the day %+5.1f  -> CTL %5.1f  ATL %5.1f" % (lab, tss, tsb, ctl, atl))
+    return out
 
 
 # ----------------------------------------------------------------------------- INDEX

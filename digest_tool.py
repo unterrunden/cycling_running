@@ -9,11 +9,11 @@ pass, session HR offsets) -> loads (TSS / rTSS, intensity shares) -> CTL/ATL/TSB
 Inputs (data/): session_context.csv (one row per session from the data basis, 1 Sep 2026: id, date, start_local, kind ride/vride/run,
 src E/F/C, file 'export:activities/<f>' | 'tests/<f>' | 'stream:data/<json>', rpe, feel (default 5), fan, room_start/room_end, hr_bad
 'from-to;from-to' minutes, km_override (MyWhoosh km for Edge files without distance), alt_m, ill 0/1, notes), weather_cache.csv (outdoor
-weather per session), strava_bests.json (connector best efforts, Ride and VirtualRide, with the date read), run_10_11_stream.json (unused since 21 Nov: tests/10_11.fit).
+weather per session), strava_bests.json (connector best efforts, Ride and VirtualRide, with the date read), run_26_11_10_stream.json (unused since 21 Nov: tests/26_11_10.fit).
 Calibration files (written by --calibrate, read otherwise): hci_ctx_coef.csv, hci_rpe_coef.csv, hci_reference.json.
 Outputs (data/): metrics.csv, pmc.csv, factors.csv, hci.csv, bests.csv; the digest markdown (--out).
 
-Usage:  python3 digest_tool.py --export strava_export_22_11.zip --out docs/history_digest.md [--calibrate] [--asof 2026-11-22]
+Usage:  python3 digest_tool.py --export exports/strava_export_26_11_22.zip --out docs/history_digest.md [--calibrate] [--asof 2026-11-22]
         New activities in the export that are missing from session_context.csv are appended with defaults (check and edit them, then rerun).
 Recalibrate (--calibrate) about monthly or after big changes (new fan, new meter); the HCI scale then shifts a little.
 """
@@ -194,7 +194,10 @@ def calibrate(R, models, F):
     B["indoor"] = (B.fancat != "out") * 1.0; B["nofan"] = (B.fancat == "nofan") * 1.0; B["oldfan"] = (B.fancat == "oldfan") * 1.0
     B["t_c"] = B.temp - 18; B["feel_d"] = B.feel - 5; B["atl_d"] = B.atl - 35
     cols = ["indoor", "t_c", "nofan", "oldfan", "feel_d", "atl_d", "rpe_dev"]
-    X = np.column_stack([np.ones(len(B))] + [B[k].values for k in cols]); y = B.b.values
+    X = np.column_stack([np.ones(len(B))] + [B[k].values.astype(float) for k in cols]); y = B.b.values.astype(float)
+    ok = np.isfinite(X).all(axis=1) & np.isfinite(y)                      # 9 Dec: a ride without a context value (temperature, RPE) is left out of the fit
+    if (~ok).any(): print("calibrate: left out (missing context):", ", ".join("%s %s" % (d, ", ".join(k for k, v in zip(cols, r[1:]) if not np.isfinite(v))) for d, r in zip(B.date.values[~ok], X[~ok])))
+    X, y = X[ok], y[ok]
     cf = np.linalg.lstsq(X, y, rcond=None)[0]; e = y - X @ cf; s2 = e @ e / (len(y) - X.shape[1]); se = np.sqrt(np.diag(s2 * np.linalg.pinv(X.T @ X)))
     shr = np.maximum(0, 1 - 1 / np.maximum((cf / se) ** 2, 1e-9)); shr[:2] = 1.0
     pd.DataFrame(dict(name=["intercept"] + cols, coef=cf, se=se, shrink=shr, used=cf * shr)).to_csv(os.path.join(R.data, "hci_ctx_coef.csv"), index=False)
@@ -236,7 +239,9 @@ def hci_scores(R, C, recal=False, asof=""):
     v["D_raw"] = cp.hci_badness(v.L_raw, v.R, v.Z_raw, scales); v["D_adj"] = cp.hci_badness(v.L_adj, v.R, v.Z_adj, scales)
     v["alpha"] = 0.35 + 0.25 * np.minimum(1, np.abs(v.c) / 8); v["D"] = (1 - v.alpha) * v.D_raw + v.alpha * v.D_adj
     if recal or not os.path.exists(fn):
-        ref = sorted(v.loc[v.flag == "", "D"].tolist()); json.dump(dict(scales=scales, D=ref, n=len(ref), calibrated=asof), open(fn, "w"), indent=1)
+        ref = sorted(v.loc[v.flag == "", "D"].tolist())
+        last = str(v.loc[v.flag == "", "date"].max()) if "date" in v else asof            # 10 Dec: the newest session in the reference set
+        json.dump(dict(scales=scales, D=ref, n=len(ref), calibrated=asof, last=last), open(fn, "w"), indent=1)
     ref = json.load(open(fn))["D"]
     for k in ("D", "D_raw", "D_adj"):
         v["HCI" + k[1:]] = [cp.scale_score(cp.hci_percentile(x, ref)) for x in v[k]]
@@ -468,18 +473,19 @@ def write_digest(out, M, PMC, B, pre, strava, asof, export_name, export_last, ca
 
 
 def export_label(path, last):
-    m = re.search(r"(\d\d)_(\d\d)", os.path.basename(path))
-    if not m: return "Strava export " + os.path.basename(path)
-    d_ = date(int(last[:4]), int(m.group(2)), int(m.group(1))); return "Strava export of %d %s (%s)" % (d_.day, d_.strftime("%b %Y"), os.path.basename(path).replace(".zip", ".zip"))
+    k = cp.date_key(path)                                                   # v1.19: yy_mm_dd names (old dd_mm still read)
+    if not k: return "Strava export " + os.path.basename(path)
+    d_ = date(2000 + k[0], k[1], k[2]); return "Strava export of %d %s (%s)" % (d_.day, d_.strftime("%b %Y"), os.path.basename(path).replace(".zip", ".zip"))
 
 
 # ----------------------------------------------------------------------------- main
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0]); ap.add_argument("--root", default=os.path.dirname(os.path.abspath(__file__)))
-    ap.add_argument("--export", required=True); ap.add_argument("--out", default="docs/history_digest.md"); ap.add_argument("--calibrate", action="store_true")
+    ap.add_argument("--export", default=None, help="Strava export zip (default: the newest exports/strava_export_*.zip)"); ap.add_argument("--out", default="docs/history_digest.md"); ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--asof", default=date.today().isoformat()); ap.add_argument("--tables", default=None, help="folder for the output tables (default data/)")
     ap.add_argument("--quiet", action="store_true"); ap.add_argument("--no-sync", action="store_true", help="do not append new export activities to the context")
     a = ap.parse_args(argv)
+    a.export = a.export or cp.newest_file("strava_export_*.zip", root=a.root)   # v1.19: default = the newest export
     R = Root(a.root, a.export); acts = cp.load_activities_csv(os.path.join(R.export, "activities.csv")); acts["id"] = acts["id"].astype(str)
     c, added = (read_context(R), []) if a.no_sync else sync_context(R, read_context(R), acts)
     if added and not a.quiet: print("added to session_context.csv (check feel / fan / notes):", [(x["date"], x["kind"]) for x in added])
