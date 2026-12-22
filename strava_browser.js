@@ -1,4 +1,4 @@
-// strava_browser.js (v4, 10 Dec 2026): read Pat's Strava segment data in his own Chrome (Claude in Chrome extension) or in the Claude desktop
+// strava_browser.js (v5, 20 Dec 2026; v4 10 Dec): read Pat's Strava segment data in his own Chrome (Claude in Chrome extension) or in the Claude desktop
 // app's built-in browser (signed in to Strava since 14 Dec; the same calls, javascript tool on a strava.com tab), slowly paced.
 // Use: open any strava.com page in a tab of the Claude tab group while Pat is signed in, paste this file with the javascript tool, then
 //   patSyncStart([...ids], {private: [42621843], me: '<his Strava display name>'})       new segments: page + effort history (M / E lines)
@@ -8,6 +8,10 @@
 //      gives the IDs for the history run and the few pages to read (a new PR or no rank yet)]
 //   patSyncStatus()  -> progress (state, done / total, requests, last id, errors, minutes)
 //   patSyncDump()    -> writes the lines not yet read into the tab as one <pre>; read them with get_page_text, save them (lines_NN.txt)
+//   patSyncRestore() -> v5: the lines of the last run from localStorage (after a closed tab), then patSyncDump()
+// v5 (20 Dec): a private segment is recognised from the page: the words 'Private Segment' AND the segment's own count 'attempts by 1 person'
+// (the first 'attempts by N' on the page). 'Private Segment' is in every segment page's text, and 'attempts by 1 person' can appear further
+// down, so either test alone flagged all 32 public segments of 20 Dec (segments_tool fixes such lines: people > 1 = public). opt.private still forces it. Pat's private segments get no rank (the leaderboard shows only him).
 // 'me' (for the Local Legend check) comes from the Strava connector's get_athlete_profile at run time: no names are stored in the repo.
 // Without it the Local Legend field stays empty.
 // Pacing [Pat 9 Dec: Strava once blocked him for a day; 9 Dec: HTTP 429 after about 120 requests in 10 min at 2.6-4 s gaps, and still
@@ -31,6 +35,11 @@ function patSyncStart(ids, opt = {}) {
   const g0 = opt.gap ?? 13000, g1 = opt.jitter ?? 4000, MAX = opt.max ?? 50;
   window.__pj = { lines: [], done: 0, total: ids.length, errs: [], state: 'running', t0: Date.now(), last: null, req: 0 };
   window.__dumped = 0;
+  // v5: a copy of the lines in localStorage every 5 s, so a closed tab loses nothing (20 Dec: the tab vanished after 37 requests and
+  // 95 unread lines were lost); patSyncRestore() in a new strava.com tab brings them back.
+  clearInterval(window.__saver);
+  window.__saver = setInterval(() => { try { localStorage.setItem('patSync_lines', JSON.stringify({ t: Date.now(), state: window.__pj.state,
+    req: window.__pj.req, done: window.__pj.done, lines: window.__pj.lines })); } catch (e) {} if (window.__pj.state !== 'running') clearInterval(window.__saver); }, 5000);
   (async () => {
     const J = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -67,7 +76,7 @@ function patSyncStart(ids, opt = {}) {
           const title = doc.title || '', dist = t.match(/Distance\s*([\d.,]+)\s*(km|m)(?![a-z])/);
           const ll = t.match(/Most Efforts\s*(.{1,80}?)\s*Local Legend\s*-?\s*([\d,]+)\s*efforts/);
           const type = (title.match(/Strava (\w+) Segment/) || [])[1] || '', isLL = !!(ME && ll && ll[1].includes(ME));
-          M = [PAGE ? 'P' : 'M', id, type, PRIV.has(id) ? 1 : 0, clean(title.split(' | ')[0]), clean((title.match(/Segment in ([^,|]+)/) || [])[1]),
+          M = [PAGE ? 'P' : 'M', id, type, (PRIV.has(id) || (/Private Segment/.test(t) && num(g(/attempts by ([\d,]+) (?:people|person)/)) === '1')) ? 1 : 0, clean(title.split(' | ')[0]), clean((title.match(/Segment in ([^,|]+)/) || [])[1]),
             dist ? (dist[2] === 'km' ? num(dist[1]) : String(parseFloat(dist[1]) / 1000)) : '',
             num(g(/Elevation Gain\s*(-?[\d.,]+)\s*m/)), num(g(/Avg Grade\s*(-?[\d.,]+)\s*%/)), num(g(/Lowest Elev\s*(-?[\d.,]+)\s*m/)),
             num(g(/Highest Elev\s*(-?[\d.,]+)\s*m/)), num(g(/Elev Difference\s*(-?[\d.,]+)\s*m/)), g(/Climb Category\s*(HC|[1-4])/) || '',
@@ -103,6 +112,14 @@ function patSyncStatus() {
   const p = window.__pj;
   return JSON.stringify({ state: p.state, done: p.done, total: p.total, req: p.req, last: p.last, lines: p.lines.length,
     dumped: window.__dumped, errs: p.errs.slice(-3), min: ((Date.now() - p.t0) / 60000).toFixed(1), hidden: document.hidden });
+}
+
+function patSyncRestore() {
+  const j = JSON.parse(localStorage.getItem('patSync_lines') || 'null');
+  if (!j) return 'nothing stored';
+  window.__pj = { lines: j.lines, done: j.done, total: j.done, errs: [], state: 'restored (' + j.state + ')', t0: j.t, last: null, req: j.req };
+  window.__dumped = 0;
+  return 'restored ' + j.lines.length + ' lines from ' + new Date(j.t).toLocaleTimeString() + ', state ' + j.state + ', ' + j.req + ' requests';
 }
 
 function patSyncDump() {

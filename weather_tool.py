@@ -93,8 +93,39 @@ def table(dates, hours, lat=50.83, lon=6.90, gfs=False):
     return S
 
 
+def verdict(S, day, hours, rain_mm=0.2, gust_go=35.0, gust_stop=40.0, max_wet_sources=1):
+    """18 Dec: the outdoor-test rule of coach_notes section 6 applied to the table's sources: outdoors if at most `max_wet_sources`
+    source has an hour with rain >= rain_mm in the window and the median of the sources' maximum gusts is below gust_go; 'borderline'
+    (Pat decides) up to gust_stop; otherwise indoors. yr.no's 6-hour rain sums are spread over 6 hours. Returns (word, lines)."""
+    wet, gusts, lines = [], [], []
+    for src, data in S.items():
+        rr, gg = [], []
+        for hh in hours:
+            r = data.get("%s %02d" % (day, hh))
+            if not r: continue
+            rain = r.get("rain"); rain = (rain / 6.0 if (rain is not None and r.get("rain6")) else rain)
+            if rain is not None: rr.append(rain)
+            if r.get("gust") is not None: gg.append(r["gust"])
+        if not rr and not gg: continue
+        mr = max(rr) if rr else None; mg = max(gg) if gg else None
+        if mr is not None and mr >= rain_mm - 1e-9: wet.append(src)
+        if mg is not None: gusts.append(mg)
+        lines.append("%-6s max rain %s mm/h, max gust %s km/h" % (src, fmt(mr, "%.1f"), fmt(mg)))
+    g = sorted(gusts)[len(gusts) // 2] if gusts else None
+    if len(wet) > max_wet_sources: word = "indoors (rain in %d sources: %s)" % (len(wet), ", ".join(wet))
+    elif g is not None and g >= gust_stop: word = "indoors (median max gust %.0f km/h)" % g
+    elif g is not None and g >= gust_go: word = "borderline (median max gust %.0f km/h: Pat decides)" % g
+    else: word = "outdoors (dry in %d of %d sources; median max gust %s km/h)" % (len(lines) - len(wet), len(lines), fmt(g))
+    return word, lines
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--dates", nargs="+", required=True); ap.add_argument("--hours", default="9-17")
     ap.add_argument("--lat", type=float, default=50.83); ap.add_argument("--lon", type=float, default=6.90); ap.add_argument("--gfs", action="store_true")
+    ap.add_argument("--verdict", action="store_true", help="apply the outdoor-test rule (dry, gusts) to each date's hours")
     a = ap.parse_args(); h0, h1 = [int(x) for x in a.hours.split("-")]
-    table(a.dates, range(h0, h1 + 1), a.lat, a.lon, a.gfs)
+    S = table(a.dates, range(h0, h1 + 1), a.lat, a.lon, a.gfs)
+    if a.verdict:
+        for d in a.dates:
+            word, lines = verdict(S, d, range(h0, h1 + 1))
+            print("\n%s %02d-%02d h: %s" % (d, h0, h1, word)); print("\n".join("  " + x for x in lines))

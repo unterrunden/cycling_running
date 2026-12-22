@@ -139,11 +139,11 @@ def main():
             lc = rt.loop_closure(c19); r19 = rt.analyse(c19)
             check("C19: loop only, 16.5 km, closes, +23 m, 4 corners", lc.get("closed") and abs(lc["loop_km"] - 16.5) < 0.2 and abs(lc["loop_asc"] - 23) < 3 and len(r19["turns"]) == 4, "loop %.1f km, +%.0f m, %d turns" % (lc.get("loop_km", 0), lc.get("loop_asc", 0), len(r19["turns"])))
         else: skip("C19 loop closure", "uninterrupted loop GPX not found")
-        c1 = g("4dp v2.gpx")
+        c1 = g("4dp v4.gpx")                                             # 20 Dec: v4 (new ending from km 43.1 via the Roesberg descent; the first export of 19 Dec had a 180-deg spur at km 43.28, 62.3 km, 35 / 20 turns); v3 55.5 km, 28 / 16 turns, +156/-162 m; v2 55.1 km, 28 / 17
         if c1:
             r0 = rt.analyse(c1); r1 = rt.analyse(c1, merge_km=0.35)
-            check("C1 (4dp v2): 55.1 km, 28 raw / 17 merged turns, +166/-168 m (merge rule, smoothing)", abs(r0["km"] - 55.1) < 0.2 and len(r0["turns"]) == 28 and len(r1["turns"]) == 17 and abs(r0["asc"] - 166) < 6 and abs(r0["dsc"] - 168) < 6, "%.1f km, %d / %d turns, +%.0f/-%.0f" % (r0["km"], len(r0["turns"]), len(r1["turns"]), r0["asc"], r0["dsc"]))
-        else: skip("C1 geometry (merge rule, smoothing)", "4dp v2.gpx not found in the routes zip")
+            check("C1 (4dp v4, Pat's export of 20 Dec): 62.0 km, 32 raw / 19 merged turns, no U-turn, +157/-168 m (merge rule, smoothing)", abs(r0["km"] - 61.98) < 0.2 and len(r0["turns"]) == 32 and len(r1["turns"]) == 19 and sum(abs(b) > 150 for a, b in r0["turns"]) == 0 and abs(r0["asc"] - 157) < 6 and abs(r0["dsc"] - 168) < 6, "%.1f km, %d / %d turns, +%.0f/-%.0f" % (r0["km"], len(r0["turns"]), len(r1["turns"]), r0["asc"], r0["dsc"]))
+        else: skip("C1 geometry (merge rule, smoothing)", "4dp v4.gpx not found in the routes zip")
     guarded(routes)
 
     def run5k():
@@ -332,9 +332,9 @@ def main():
         if g01:
             P01 = np.nan_to_num(np.asarray(cp.load_activity(g01)[2]["P"], float)); c01 = np.cumsum(np.r_[0, P01])
             p20 = float(((c01[1200:] - c01[:-1200]) / 1200).max())
-            check("20-min test 1 Dec (v1.18): best 20 min 215.3 W on the Stages; with P10 232.3 W the 2P CP is 198.3 W / W' 20.4 kJ; CFG CP 198 / W' 20.4 kJ predict 20 min 215.0 W",
-                  abs(p20 - 215.3) < 0.1 and abs(2 * p20 - 232.3 - 198.3) < 0.2 and abs(float(cp.pd_predict(1200)) - 215.0) < 0.1 and cp.ftp_for("2026-12-05") == 185.0,
-                  "P20 %.2f W, CP %.1f W, 2P 20 min %.1f W, Dec FTP %.0f" % (p20, 2 * p20 - 232.3, float(cp.pd_predict(1200)), cp.ftp_for("2026-12-05")))
+            check("20-min test 1 Dec (v1.18): best 20 min 215.3 W on the Stages; with P10 232.3 W the 2P CP is 198.3 W / W' 20.4 kJ; the 1 Dec model CP 198 / W' 20.4 kJ predicts 20 min 215.0 W (CFG since 20 Dec: 205 / 16 kJ)",
+                  abs(p20 - 215.3) < 0.1 and abs(2 * p20 - 232.3 - 198.3) < 0.2 and abs(float(cp.pd_predict(1200, cp=198.0, wprime=20400.0)) - 215.0) < 0.1 and cp.ftp_for("2026-12-05") == 185.0,
+                  "P20 %.2f W, CP %.1f W, 2P 20 min %.1f W, Dec FTP %.0f" % (p20, 2 * p20 - 232.3, float(cp.pd_predict(1200, cp=198.0, wprime=20400.0)), cp.ftp_for("2026-12-05")))
     guarded(meters_26_11)
 
     def wprime():
@@ -429,8 +429,8 @@ def main():
               "%.1f km NP %.0f TSS %.0f stops %d (%d s) %s %+d dec %.1f" % (r["load"]["km"], r["load"]["np_w"], r["load"]["tss"], len(r["stops"]), r["elapsed_s"] - r["moving_s"], r["finish"], r["min_after_sunset"], r["dec"]["dec"]))
         import segments_tool as st
         on = st.on_route(f22); names = {n: d for k, n, d in on}
-        check("segments_tool v1.5: on_route of the 22 Nov ride: No10 revers and Metternich Climb forward, Otto-Wels-Sprint and Erp-Friesheim in reverse",
-              names.get("No10 revers") == "fwd" and names.get("Metternich Climb") == "fwd" and names.get("Otto-Wels-Sprint") == "rev" and names.get("Erp-Friesheim") == "rev", str(on[:6]))
+        check("segments_tool v1.5: on_route of the 22 Nov ride: No10 revers and Metternich Climb forward, Otto-Wels-Sprint and Erp -> Friesheim in reverse",
+              names.get("No10 revers") == "fwd" and names.get("Metternich Climb") == "fwd" and names.get("Otto-Wels-Sprint") == "rev" and names.get("Erp -> Friesheim") == "rev", str(on[:6]))
     guarded(tools_v3)
 
     def digest_sync_guard():
@@ -555,8 +555,8 @@ def main():
         rat = [x.get("ratio") for x in r["steps"] if x["target"] >= 240]
         check("ramp 10 Dec: 11 full steps, MAP 299.4 W (Stages, s 10-60 of the 300 W step), best minute 296.7 W, HR max 194",
               r["n_steps"] == 11 and abs(r["map"] - 299.4) < 0.5 and abs(r["best60"] - 296.7) < 0.3 and r["hr_max"] == 194, "%.1f / %.1f" % (r["map"], r["best60"]))
-        check("ramp 10 Dec: HR recovery about 42 bpm; W'bal 1.5-2.5 kJ at the end (CP 198 / W' 20.4 kJ); KICKR = Stages within 1% at 240-300 W",
-              r["hrr"] and 40 < r["hrr"]["drop"] < 45 and 1500 < r["wbal_end"] < 2500 and (not g or all(abs(x - 1) < 0.01 for x in rat)),
+        check("ramp 10 Dec: HR recovery about 42 bpm; W'bal at the end within 1 kJ of 0 (CFG CP 205 / W' 16 kJ since 20 Dec: a maximal ramp ends empty; CP 198 / 20.4 kJ left 1.5-2.5 kJ); KICKR = Stages within 1% at 240-300 W",
+              r["hrr"] and 40 < r["hrr"]["drop"] < 45 and abs(r["wbal_end"]) < 1000 and (not g or all(abs(x - 1) < 0.01 for x in rat)),
               "%.1f / %.0f / %s" % (r["hrr"]["drop"] if r["hrr"] else -1, r["wbal_end"], rat))
     guarded(ramp_26_12_10)
 
@@ -587,6 +587,165 @@ def main():
         check("rank_list.parse_reply: ranks, ties, no effort, numbered lines, thousands separators, groups split at empty lines",
               g == [[(173, False, 4212), (1, True, 473)], [(None, False, 633), (45, False, 1551)]], str(g))
     guarded(helpers_26_12_14)
+
+    def course_sim_26_12_18():                                            # course_sim.py v1 (18 Dec): wind physics, calibration, simulation
+        import course_sim as cs, glob, zipfile, gzip, tempfile
+        h = cs.head_component([0, 180, 90], 0, 10.0)
+        check("course_sim: headwind component +10 riding into the wind, -10 with it, 0 across; air density 1.25-1.29 at 9.5 C / 1032 hPa",
+              abs(h[0] - 10) < 1e-9 and abs(h[1] + 10) < 1e-9 and abs(h[2]) < 1e-9 and 1.25 < cs.air_density(9.5, 1032, 100) < 1.29, str(h))
+        obs = [dict(ts=0, wind=10.0, wdir=350.0, temp=8.0), dict(ts=3600, wind=10.0, wdir=10.0, temp=8.0)]
+        W, D = cs.wind_at(obs, [1800])
+        check("course_sim.wind_at: interpolates winds as vectors (350 and 10 deg -> about 0 deg, not 180)", D[0] < 1 or D[0] > 359, "%.1f / %.1f" % (W[0], D[0]))
+        n = 2000; la = 50.80 - np.arange(n) * 10 / 111320.0; lo = np.full(n, 6.70)
+        route = cs.route_from_points(la, lo, np.zeros(n))
+        r = cs.simulate(route, [(600, 200.0)], 0.5, 0, None, 0.55, 0.44, 0.005)
+        v_ref = cp.speed_from_power(200.0, 0.0, 0.0, cda=0.44, crr=0.005, rho=1.25)
+        check("course_sim.simulate: flat, calm, 200 W, CdA 0.44: steady speed equals cp.speed_from_power (within 0.3 km/h); 10 m resampling keeps the length",
+              abs(r[0]["v_end"] - v_ref) < 0.3 and 0 <= float(np.sum(cs.hav(la[:-1], lo[:-1], la[1:], lo[1:]))) - route["s"][-1] < 10.01,
+              "%.2f vs %.2f km/h" % (r[0]["v_end"], v_ref))
+        wind = lambda t: (20.0, 180.0, 8.0)                                # 20 km/h from the south; the test route runs south
+        a = cs.simulate(route, [(600, 200.0)], 0.5, 0, wind, 0.55, 0.44)[0]; b = cs.simulate(route, [(600, 200.0)], 0.5, 0, wind, 0.0, 0.44)[0]
+        check("course_sim.simulate: a headwind slows the rider (k 0.55: 11 km/h at the rider), k 0 ignores it", a["kmh"] < b["kmh"] - 3 and abs(a["head"] - 11.0) < 0.2,
+              "%.1f vs %.1f km/h, head %.1f" % (a["kmh"], b["kmh"], a["head"]))
+        ex = sorted(glob.glob(os.path.join(HERE, "exports", "strava_export_*.zip")), key=cp.date_key)
+        if ex and os.path.exists(cs.OBS_CSV):
+            z = zipfile.ZipFile(ex[-1]); tmp = os.path.join(tempfile.mkdtemp(), "nov01.fit")
+            open(tmp, "wb").write(gzip.decompress(z.read("activities/21983729526.fit.gz")))
+            import datetime as _dt
+            t0 = _dt.datetime(2026, 11, 1, 13, 50, 46, tzinfo=_dt.timezone.utc).timestamp()
+            act, mod, _ = cs.replay(tmp, t0, t0 + 1196, k=0.55, cda=0.354, crr=0.005)
+            check("course_sim.replay: the 1 Nov 20 min (182.8 W, near calm) at CdA 0.354 covers the measured 10.0 km within 1% (DWD obs from the cache)",
+                  abs(act - 10.0) < 0.05 and abs(mod - act) / act < 0.01, "%.2f vs %.2f km" % (mod, act))
+        else:
+            skip("course_sim.replay 1 Nov", "no export or no data/wind_obs.csv")
+        f4 = cs.route_file("4dp v4.gpx")                                   # 20 Dec: bare names from the newest routes zip
+        if f4:
+            r4 = cs.load_route("4dp v4.gpx"); i = int(np.searchsorted(r4["s"], 20810))
+            check("course_sim.route_file / load_route: '4dp v4.gpx' from the newest routes zip, 62.0 km; the Vinger Weg turn at km 20.81 heads south",
+                  abs(r4["s"][-1] / 1000 - 61.98) < 0.1 and r4["name"] == "4dp v4.gpx" and 160 < r4["hd"][i + 5] < 185 and cs.route_file("no such route.gpx") is None,
+                  "%.2f km, heading %.0f after the turn" % (r4["s"][-1] / 1000, r4["hd"][i + 5]))
+        else:
+            skip("course_sim.route_file", "4dp v4.gpx not in exports/all_routes_*.zip")
+    guarded(course_sim_26_12_18)
+
+    def tools_26_12_18():                                                # cp v1.23 (hr_bump_scan, edge_settings), run_pacing, weather_backfill (18 Dec)
+        import importlib.util, pandas as pd
+        x = cp.run_1hz(os.path.join(HERE, "tests", "26_12_18.fit")); b = cp.hr_bump_scan(x["H"], x["V"])
+        y = cp.run_1hz(os.path.join(HERE, "tests", "26_12_11.fit"))
+        check("hr_bump_scan: the 18 Dec run has one bump, min 21.5-22.6, peak 173 (session_context hr_bad 21.4-22.6); the 11 Dec run none",
+              len(b) == 1 and abs(b[0][0] - 21.5) <= 0.2 and abs(b[0][1] - 22.6) <= 0.2 and b[0][2] == 173 and cp.hr_bump_scan(y["H"], y["V"]) == [], str(b))
+        s16, bad16 = cp.edge_settings(os.path.join(HERE, "tests", "26_12_16_garmin.fit"))
+        s17, bad17 = cp.edge_settings(os.path.join(HERE, "tests", "26_12_17_garmin.fit"))
+        check("edge_settings: 16 Dec as expected (custom zones, max 195, FTP 185, 56 kg); 17 Dec flags the flip (percent_max_hr, max 193)",
+              bad16 == [] and s16["hr_mode"] == "custom" and len(bad17) == 2 and s17["max_hr"] == 193, str(bad17))
+        spec = importlib.util.spec_from_file_location("run_pacing", os.path.join(HERE, "helpers", "run_pacing.py"))
+        rp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rp)
+        vd, rows = rp.predict(5000, 23 * 60 + 30); r10 = [r for r in rows if r[0] == 10000][0]
+        cr, kms = rp.track_splits(5000, rp.t2s("22:15")); c15, _ = rp.track_splits(1500, rp.t2s("5:50"))
+        cn, kn = rp.track_splits(5000, rp.t2s("22:15"), ["4:38", "4:32", "4:28", "4:24", "4:13"])
+        check("run_pacing: 23:30 5K = VDOT 41.2, 10K 48:45 (VDOT) / 49:00 (Riegel 1.06); 5000 m in 22:15 = 1:46.8 laps from the 200 m mark; "
+              "1500 m in 5:50 = 1:10 to the first line, then 1:33.3; the km profile keeps 22:15 and its km splits",
+              abs(vd - 41.2) < 0.05 and abs(r10[1] - 2925) < 3 and abs(r10[2] - 2940) < 3 and cr[0][0] == 200 and abs(cr[1][2] - 106.8) < 0.05
+              and len(cr) == 13 and abs(c15[0][1] - 70.0) < 0.05 and abs(c15[1][2] - 93.33) < 0.05 and abs(cn[-1][1] - 1335) < 1e-6
+              and abs(kn[0][1] - 278) < 1e-6 and abs(kn[1][1] - 550) < 1e-6, "%.2f %s" % (vd, [round(v) for v in r10[1:3]]))
+        bm = rp.benchmark("8:55", 7, "4:40", 300)
+        check("run_pacing.benchmark: the 24 Dec reading rules (A RPE 7 -> 22:15 course; B +300 m -> 1500 m about 5:50) and a VDOT reading",
+              "22:15" in bm["rule_5000"] and "5:50" in bm["rule_1500"] and abs(bm["pred_1500_from_b"] - 350) < 5, "%.1f s" % bm["pred_1500_from_b"])
+        w = pd.read_csv(os.path.join(HERE, "data", "weather_cache.csv"), dtype={"id": str})
+        c = pd.read_csv(os.path.join(HERE, "data", "session_context.csv"), dtype=str, keep_default_na=False)
+        miss = c[c.kind.isin(["ride", "run"]) & ~c.id.isin(w.id)]
+        check("weather_cache: every outdoor ride and run has a weather row (helpers/weather_backfill.py fills gaps; the HCI needs the temperature)",
+              len(miss) == 0, ", ".join(miss.date + " " + miss.id))
+    guarded(tools_26_12_18)
+
+    def verdict_week_26_12_18():                                         # weather_tool.verdict, plans/week_summary.py (18 Dec)
+        import importlib.util, weather_tool as wt
+        hrs = range(11, 17)
+        dry = {s: {"2026-12-20 %02d" % h: dict(rain=0.0, gust=g) for h in hrs} for s, g in (("a", 24), ("b", 30), ("c", 26))}
+        one_wet = {k: dict(v) for k, v in dry.items()}; one_wet["c"] = {"2026-12-20 %02d" % h: dict(rain=0.2 if h == 13 else 0.0, gust=26) for h in hrs}
+        two_wet = dict(one_wet); two_wet["b"] = {"2026-12-20 %02d" % h: dict(rain=0.4, gust=30) for h in hrs}
+        gusty = {s: {"2026-12-20 %02d" % h: dict(rain=0.0, gust=g) for h in hrs} for s, g in (("a", 36), ("b", 38), ("c", 44))}
+        v = [wt.verdict(x, "2026-12-20", hrs)[0].split()[0] for x in (dry, one_wet, two_wet, gusty)]
+        yr6 = {"yr": {"2026-12-20 12": dict(rain=0.9, rain6=True, gust=None)}}
+        check("weather_tool.verdict: dry -> outdoors, rain in one source still outdoors, two wet sources -> indoors, median gust 38 -> borderline; "
+              "yr.no 6-h sums spread (0.9 mm/6 h = 0.15 mm/h, dry)", v == ["outdoors", "outdoors", "indoors", "borderline"]
+              and wt.verdict(yr6, "2026-12-20", hrs)[0].startswith("outdoors"), str(v))
+        spec = importlib.util.spec_from_file_location("week_summary", os.path.join(HERE, "plans", "week_summary.py"))
+        ws = importlib.util.module_from_spec(spec); spec.loader.exec_module(ws)
+        d = ws.summary([5]).iloc[0]
+        check("week_summary: plan week 5 (7-13 Dec) = 4 rides, 1 run of 7.8 km, 417-418 TSS; the plan's week total text is read from make_plan.py",
+              d.rides == 4 and d.runs == 1 and abs(d.run_km - 7.8) < 0.1 and 416 <= d.tss <= 419 and "418 TSS" in d.planned, "%d / %d / %.0f" % (d.rides, d.runs, d.tss))
+    guarded(verdict_week_26_12_18)
+
+    def fourdp_26_12_20():                                               # the 20 Dec 4DP, FTP 190 from 21 Dec, CP 205 / W' 16 kJ, segment privacy (20 Dec)
+        import segments_tool as st
+        f = os.path.join(HERE, "tests", "26_12_20_garmin.fit")
+        if os.path.exists(f):
+            r = cp.fourdp_report(f, show=False); b = r["blocks"]
+            check("fourdp_report 20 Dec: sprints 717 / 683 W, 5 min 256.0 W, 20 min 218.5 W, 1 min 359 W (Stages; 1 Nov 686 / 230.8 / 183.9 / 312)",
+                  abs(max(s["best5s_w"] for s in r["sprints"]) - 717) < 1.5 and abs(b["5min"]["avg_w"] - 256.0) < 0.6 and abs(b["20min"]["avg_w"] - 218.5) < 0.6
+                  and abs(b["1min"]["avg_w"] - 359) < 1.5, "%.0f / %.1f / %.1f / %.0f" % (max(s["best5s_w"] for s in r["sprints"]), b["5min"]["avg_w"], b["20min"]["avg_w"], b["1min"]["avg_w"]))
+            a, ex, tl = cp.load_activity(f); P = np.nan_to_num(np.asarray(tl["P"], float))
+            wn = cp.wprime_needed(P, 190)
+            check("wprime_needed at FTP 190: the 20 Dec 4DP needs about 18.5 kJ in the integral model (intervals.icu W' 18500 = CFG wprime_icu)",
+                  abs(wn["integral"] - 18500) < 400 and cp.CFG["wprime_icu"] == 18500, "%.0f J" % wn["integral"])
+        else:
+            skip("20 Dec 4DP checks", "tests/26_12_20_garmin.fit missing")
+        p5, p10, p20 = (float(cp.pd_predict(t)) for t in (300, 600, 1200))
+        check("CFG CP 205 / W' 16 kJ: 5 / 10 / 20 min within 1.5% of 256 (4DP), 232.3 (26 Nov), 218.5 W (4DP); FTP 190 from 21 Dec (ftp_for)",
+              abs(p5 / 256 - 1) < 0.015 and abs(p10 / 232.3 - 1) < 0.015 and abs(p20 / 218.5 - 1) < 0.015 and cp.ftp_for("2026-12-20") == 185
+              and cp.ftp_for("2026-12-21") == 190 and cp.ftp_for("2026-11-30") == 175 and cp.CFG["ftp"] == 190, "%.0f / %.0f / %.0f W" % (p5, p10, p20))
+        m, e, bad = st.parse_strava_lines("M|1|Ride|1|x|Brühl|1|0|0|0|0|0||100|50|10|50|0||0|0\nM|2|Ride|1|y|Brühl|1|0|0|0|0|0||3|1|||0||0|0")
+        check("parse_strava_lines: a line flagged private but with 50 athletes is public, one with 1 athlete stays private (strava_browser.js v5)",
+              m[1]["private"] is False and m[2]["private"] is True and not bad, str((m[1]["private"], m[2]["private"], bad)))
+    guarded(fourdp_26_12_20)
+
+    def block_26_12_21():                                                # the running block schedule, the benchmark, unique segment names (21 Dec)
+        import segments_tool as st, re, subprocess
+        mp = os.path.join(HERE, "plans", "make_plan.py")
+        if not os.path.exists(mp): return skip("running block 21 Dec", "plans/make_plan.py missing")
+        out = os.path.join(HERE, "plans", "running_block_schedule.md")
+        subprocess.run([sys.executable, mp], check=True, capture_output=True, cwd=os.path.join(HERE, "plans"))
+        t = open(out, encoding="utf-8").read()
+        rows = [l for l in t.split("\n") if re.match(r"\| \d{1,2} (Dec|Jan) \|", l)]
+        ok = (len(rows) == 29 and rows[0].startswith("| 21 Dec | Mon") and rows[-1].startswith("| 18 Jan | Mon") and "## Week 7 (21 Dec - 27 Dec)" in t
+              and "1500 m even at 3:55-3:58 /km" in t and "3000 m even at 4:28-4:32 /km" in t and t.count("Tempo run #") == 2 and "1500 m in about 5:42" in t)
+        check("running_block_schedule.md: 29 days 21 Dec-18 Jan, the 1500 + 3000 benchmark, two tempo runs, 1500 m forecast 5:42", ok, "%d day rows" % len(rows))
+        data = st.load_segments(os.path.join(HERE, "data", "segments.json")); names = [x["name"] for x in data["segments"]]
+        dup = sorted({x for x in names if names.count(x) > 1})
+        bad = [x for x in names if re.search(r"(Str\.|strasse|!$|\.\.\.$|[a-z]->|->[A-Za-z])", x) or x != x.strip()]
+        check("segment names: unique and in the 21 Dec style (no 'Str.', no trailing '!', spaced arrows)", not dup and not bad, "%d names; dup %s; off-style %s" % (len(names), dup[:3], bad[:3]))
+    guarded(block_26_12_21)
+
+    def run_26_12_21():                                                  # the transition run of 21 Dec (Strava-made FIT, separate GPS / HR records)
+        f = os.path.join(HERE, "tests", "26_12_21.fit")
+        if not os.path.exists(f): return skip("run 21 Dec", "tests/26_12_21.fit missing")
+        import numpy as np
+        r = cp.run_1hz(f); T, D, V, H = [np.array(r[k], float) for k in "TDVH"]
+        v = np.convolve(V, np.ones(3) / 3, "same"); fast = np.where(v > 3.5)[0]
+        seg = [x for x in np.split(fast, np.where(np.diff(fast) > 3)[0] + 1) if len(x) >= 4]
+        i = seg[0][0]; easy = (T[i] - T[0]) / (D[i] - D[0]) * 1000
+        ok = abs(D[-1] - 4002.5) < 1 and abs(T[-1] - T[0] - 1404) < 2 and len(seg) == 3 and abs(easy - 358) < 2 and abs(np.nanmean(H[:i]) - 142.4) < 0.5 and np.nanmax(H) == 177
+        check("run 21 Dec: 4.00 km in 23:24, 3 strides, easy part 5:58 /km at HR 142, max 177", ok, "%.1f m, %d strides, easy %.0f s/km, HR %.1f" % (D[-1], len(seg), easy, np.nanmean(H[:i])))
+        import segments_tool as st
+        k = [x for x in st.load_segments(os.path.join(HERE, "data", "segments.json"))["segments"] if x["id"] == 27604015]
+        check("segment 27604015 'Kierberger Straße 36-84': run, 2 efforts, PR 86 s, 105 / 169", len(k) == 1 and k[0]["name"] == "Kierberger Straße 36-84" and k[0].get("sport") == "run"
+              and k[0]["strava_pr"]["time_s"] == 86 and k[0]["strava_pr"]["efforts"] == 2 and k[0]["ranks"][-1]["rank"] == 105, str(k[0]["strava_pr"] if k else None)[:80])
+    guarded(run_26_12_21)
+
+    def handover_mapping():                                              # the MAPPING steps are numbered 1, 2, ... over the steps present (Pat 22 Dec)
+        import tempfile, importlib.util
+        spec = importlib.util.spec_from_file_location("handover", os.path.join(HERE, "helpers", "handover.py")); h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
+        with tempfile.TemporaryDirectory() as td:
+            gh, rp, out = [os.path.join(td, x) for x in ("gh", "repo", "out")]
+            for d in (gh, rp): os.makedirs(os.path.join(d, "docs"))
+            open(os.path.join(gh, "a.txt"), "w").write("old"); open(os.path.join(gh, "gone.txt"), "w").write("x")
+            open(os.path.join(rp, "a.txt"), "w").write("new"); open(os.path.join(rp, "docs", "b.md"), "w").write("b")
+            import contextlib, io
+            with contextlib.redirect_stdout(io.StringIO()): h.build(rp, gh, out, "t")
+            m = [l for l in open(os.path.join(out, "MAPPING_t.txt")).read().split("\n") if l[:1].isdigit()]
+        check("handover MAPPING without renames starts at '1. ADD' and numbers on (1. ADD, 2. DELETE)", m == ["1. ADD or REPLACE (flat zip; file -> repo folder):", "2. DELETE:"], str(m))
+    guarded(handover_mapping)
 
     n = {k: sum(1 for x in RES if x[0] == k) for k in ("PASS", "FAIL", "SKIP")}
     print("\nSUMMARY: %(PASS)d passed, %(FAIL)d failed, %(SKIP)d skipped" % n)

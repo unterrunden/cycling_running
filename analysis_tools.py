@@ -240,6 +240,13 @@ def run_report(tl, a, lap, target):
     hv = H[~np.isnan(H)]
     if len(hv):
         print("HR: avg %.0f, max %.0f" % (hv.mean(), hv.max()))
+        try:                                                     # 18 Dec: upward HR bumps (strap / static) as candidates for hr_bad
+            import cp_lib as _cp
+            bumps = _cp.hr_bump_scan(tl["H"], tl.get("S"))
+            if bumps: print("HR bumps the pace does not explain (cp.hr_bump_scan; candidates for session_context hr_bad): "
+                            + "; ".join("min %.1f-%.1f peak %.0f (level before %.0f)" % b for b in bumps))
+        except Exception as ex:
+            print("HR bump scan skipped: %s" % ex)
 
     def at(dist):
         return float(np.interp(dist, cum, mt))
@@ -607,6 +614,12 @@ def long_ride_report(path, ftp=None, z2cap=None, carbs_g=None, fluid_ml=None, st
         print("%s: start %s, finish %s (sunset %s, civil dusk %s: %+d min vs sunset)" % (os.path.basename(path), out["start"], fin, sset, dusk[1], mins_after))
         print("  %.1f km, moving %s, elapsed %s; stops >= %d s: %d, %s in total" % (L.get("km", np.nan), fmt_t(out["moving_s"]), fmt_t(n), stop_s, len(stops), fmt_t(n - out["moving_s"])))
         print("  stops (ride min, s, km): " + ", ".join("%.0f/%d/%.1f" % s_ for s_ in stops))
+        try:                                                     # 18 Dec: the Edge's own settings (the 17 Dec HR-zone flip)
+            es, es_bad = cp.edge_settings(path)
+            print("  Edge settings: FTP %s, max HR %s, LTHR %s, HR zones %s, weight %s kg, firmware %s%s" % (es.get("ftp"), es.get("max_hr"), es.get("lthr"),
+                  es.get("hr_mode"), es.get("weight"), es.get("firmware"), ("  ** differs: " + "; ".join(es_bad)) if es_bad else "  (as expected)"))
+        except Exception as ex:
+            print("  Edge settings not read: %s" % ex)
         print("  load at FTP %.0f: avg %.0f W, NP %.0f, IF %.2f, TSS %.0f, VI %.2f; easy %.0f%% / tempo %.0f%% / thr+ %.0f%%; cadence %.0f" % (
             ftp, L["avg_w"], L["np_w"], L["IF"], L["tss"], L["vi"], L["easy_pct"], L["z3_pct"], L["z4_pct"], L["cad"]))
         print("  moving time at <= %.0f W %.0f%%, %.0f-%.0f W %.0f%%, > %.0f W %.0f%%, >= 200 W %.0f%%, 0 W (coasting) %.0f%%" % (

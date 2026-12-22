@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cp_lib.py (v1.22, 2026-12-14; v1.22: pmc_project; v1.21: tempo_report; v1.20: ramp_report) - reusable helpers for the 'cycling | running' coaching project.
+"""cp_lib.py (v1.24, 2026-12-20; v1.24: FTP 190 from 21 Dec (FTP_FROM), CP 205 / W' 16 kJ; v1.23: hr_bump_scan, edge_settings; v1.22: pmc_project; v1.21: tempo_report; v1.20: ramp_report) - reusable helpers for the 'cycling | running' coaching project.
 
 Companion to analysis_tools.py (activity files -> reports / digest) and routes_tool.py (GPX route geometry).
 This module collects everything else that was written ad hoc during the chats:
@@ -28,21 +28,22 @@ from datetime import datetime, timezone, date as _date
 import numpy as np
 
 # ----------------------------------------------------------------------------- CONFIG
-CFG = dict(ftp=185.0,                                                 # planning FTP (W) since 1 Dec [Pat proposed, agreed]: the 20-min test (215.3 W) gives CP 198 -> 0.96 x CP = 190, capped
-                                                                      # at 185 until the TTE check; 175 W from the 60-min trainer test of 12 Nov (Stages 175.1, KICKR 175.4) to 30 Nov
+CFG = dict(ftp=190.0,                                                 # planning FTP (W) from 21 Dec [Pat proposed 190, Claude's analysis agrees; the 20 Dec 4DP]: 4DP rule 218 W,
+                                                                      # CP 205 x 0.92-0.95 = 189-195; 12 Nov hour 175 W + about 5-8% since. TTE check after the January assessment.
+                                                                      # 185 W 1-20 Dec (the 1 Dec 20-min test), 175 W 12-30 Nov (60-min trainer test, Stages 175.1)
            z2cap=135.0, tz="Europe/Berlin", home=(50.8438, 6.8942), sun_site=(50.94, 6.96),
            mass=68.0, cda=0.38, crr=0.005, rho=1.22, eta=0.98,           # rider 56 kg (Pat 12 Nov, measured; 60 kg before) + bike 10.1 + kit ~2 = 68 kg (72 until v1.7); hoods, cool autumn air
+           rider_kg=56.0, ride_max_hr=195.0, ride_lthr=172.0,                # v1.23: the values the Edge should carry (Pat 1 Dec; weight 56 kept [Pat 18 Dec: 56.2 measured, platforms take whole kg])
            ride_hr_zones=(128, 145, 162, 177), run_hr_zones=(150, 164, 173, 188), run_lthr=181.0,   # cycling Z1-Z4 upper edges, inclusive (Pat 1 Dec, from the 1 Dec data fit; 8 Nov-30 Nov 132/148/162/177; before 125/150/170/182); run zones as exclusive bounds (Z1 <150 ... Z5 >=188; Pat 17 Nov, was 130/160/175/190), run LTHR (17 Nov)
            zone_edges=(0, .55, .75, .90, 1.05, 1.20, 1.50, 99),          # Coggan, as fractions of FTP
-           cp=198.0, wprime=20400.0,                                      # v1.18 (1 Dec): 2P through the 10-min (232.3 W, 26 Nov) and 20-min (215.3 W, 1 Dec) all-outs; 26-30 Nov 185 / 28 kJ.
-                                                                          # v1.17 (26 Nov, Stages scale): working 2P model for predictions 3-20 min. CP is NOT the FTP:
-                                                                          # studies put CP 3-6% above FTP (Karsten 2021: +7 W; 2021 IJES: +16 W); the 10-min all-out of
-                                                                          # 26 Nov (232.3 W) needs W' 28.4 kJ at CP 185. Until 26 Nov predictions used CP = FTP 175 / W' 20 kJ
-                                                                          # and forecast 208 W for that 10 min (-10%).
-           wprime_icu=20400.0)                                            # W' for intervals.icu, whose W'bal uses the FTP (175) as CP and the integral model: the 26 Nov
-                                                                          # [1 Dec] Pat set 20400 J at FTP 185 (the integral model needs 18.5 kJ for the 1 Dec 20 min, 19.8 kJ for the 26 Nov 10 min)
-                                                                          # 10 min needs 24.3 kJ there (wprime_needed(P, 175)['integral'])
-                                                                          # [29 Nov] Pat set 25000 J (preliminary); recomputed on the whole tests/26_11_26_garmin.fit: 24.1 / 22.0 / 19.8 kJ at FTP 175 / 180 / 185
+           cp=205.0, wprime=16000.0,                                      # v1.24 (20 Dec, Stages scale, outdoors): reproduces the 20 Dec 4DP 5 min (256 W; model 258), the 26 Nov
+                                                                          # 10 min (232.3 W; 232) and the 20 Dec 20 min (218.5 W after the 5 min; 218); the differential W'bal of the
+                                                                          # 4DP ends the 5 and 20 min near 0 at CP 206-208 / W' 15.5-16 kJ. Indoors about 2-3% lower (1 Dec 20 min 215.3).
+                                                                          # v1.18 (1 Dec): CP 198 / W' 20.4 kJ, 2P through the 10 min (26 Nov) and the 20 min (1 Dec, indoors).
+                                                                          # CP is NOT the FTP: studies put CP 3-6% above FTP (Karsten 2021: +7 W; 2021 IJES: +16 W).
+           wprime_icu=18500.0)                                            # W' for intervals.icu, whose W'bal uses the FTP as CP and the integral model: at FTP 190 the 20 Dec 4DP
+                                                                          # needs 18.5 kJ, the 26 Nov 10 min 17.8, the 10 Dec ramp 17.7, the 1 Dec 20 min 15.8 (wprime_needed(P, 190)['integral'])
+                                                                          # [1 Dec] 20400 J at FTP 185; [29 Nov] 25000 J at 175 (preliminary)
 G = 9.81
 
 
@@ -930,6 +931,68 @@ def hr_gaps(tl, min_s=30):
     return out
 
 
+def hr_bump_scan(H, E=None, base_s=121, min_excess=8.0, min_s=5, max_s=150, min_rise=1.2, effort_tol=1.05, pre_s=60, edge_s=90):
+    """Short upward HR bumps the effort cannot explain (strap or static artefacts). v1.23 (18 Dec run: 154 -> 173 -> 154 within about
+    70 s while the pace eased; Pat noticed only the short drops). H: 1 Hz HR; E: 1 Hz effort proxy (speed for runs, e.g. run_1hz 'V';
+    power for rides) or None. A bump: HR more than min_excess bpm above the centred base_s-s median for min_s..max_s s, rising at least
+    min_rise bpm/s somewhere on the way up, and (with E) the effort during it not above effort_tol x the effort of the pre_s s before.
+    Genuine rises follow the effort with a lag and stay up; these come and go. The first and last edge_s s are skipped (warm-up, stop).
+    Returns [(from_min, to_min, peak, level before)]; the range runs until HR is back within 3 bpm of the level before."""
+    from scipy.ndimage import median_filter
+    H = np.asarray(H, float); n = len(H); idx = np.arange(n); ok = np.isfinite(H) & (H > 30)
+    if ok.sum() < base_s: return []
+    Hf = np.interp(idx, idx[ok], H[ok]); base = median_filter(Hf, size=base_s, mode="nearest")
+    hi = (Hf - base) > min_excess; hi[:edge_s] = False; hi[n - edge_s:] = False; out = []; i = 0
+    while i < n:
+        if not hi[i]: i += 1; continue
+        j = i
+        while j + 1 < n and hi[j + 1]: j += 1
+        b0 = float(np.median(Hf[max(0, i - 90):max(1, i - 10)]))          # the level before the bump
+        a, z = i, j                                                         # extend to where HR is back within 3 bpm of it
+        while a > 0 and Hf[a - 1] > b0 + 3 and i - a < max_s: a -= 1
+        while z + 1 < n and Hf[z + 1] > b0 + 3 and z - j < max_s: z += 1
+        L = z - a + 1
+        if min_s <= j - i + 1 and L <= max_s:
+            rise = np.max(np.diff(Hf[max(0, a - 5):j + 1])) if j + 1 - max(0, a - 5) > 1 else 0.0
+            calm = True
+            if E is not None:
+                Ev = np.nan_to_num(np.asarray(E, float)); pre = Ev[max(0, a - pre_s):a]
+                calm = len(pre) > 0 and Ev[a:z + 1].mean() <= effort_tol * max(pre.mean(), 1e-6)
+            if rise >= min_rise and calm:
+                out.append((round(a / 60, 1), round((z + 1) / 60, 1), float(Hf[a:z + 1].max()), round(b0, 1)))
+        i = max(j, z) + 1
+    return out
+
+
+def edge_settings(path, expect=None):
+    """v1.23: the user settings an Edge FIT carries (zones_target, user_profile, device firmware) and where they differ from what the
+    Edge should hold: FTP = CFG ftp, max HR = CFG ride_max_hr, LTHR = CFG ride_lthr, HR zones in 'custom' mode, weight = CFG rider_kg.
+    17 Dec: hr_calc_type percent_max_hr with max 193 (16 Dec: custom, 195): the flip Pat saw. v1.24: the expected FTP is the one valid on
+    the ride's day (ftp_for). Returns (settings, [mismatch texts])."""
+    import fitparse
+    f = fitparse.FitFile(path); s = {}
+    for m in f.get_messages("zones_target"):
+        v = m.get_values(); s.update(ftp=v.get("functional_threshold_power"), max_hr=v.get("max_heart_rate"), lthr=v.get("threshold_heart_rate"),
+                                    hr_mode=v.get("hr_calc_type"), pwr_mode=v.get("pwr_calc_type"))
+    for m in f.get_messages("user_profile"):
+        v = m.get_values(); s.update(weight=v.get("weight"), resting_hr=v.get("resting_heart_rate"), age=v.get("age"))
+    for m in f.get_messages("device_info"):
+        if m.get_value("software_version") is not None: s.setdefault("firmware", m.get_value("software_version"))
+    day = None
+    for m in f.get_messages("file_id"):
+        tc = m.get_value("time_created")
+        if tc is not None: day = _local(tc).strftime("%Y-%m-%d"); break
+    ftp_want = ftp_for(day) if day and day >= "2026-12-01" else CFG["ftp"]      # v1.24: the FTP valid on the ride's day (185 W until 20 Dec, 190 W from 21 Dec)
+    e = dict(ftp=ftp_want, max_hr=CFG["ride_max_hr"], lthr=CFG["ride_lthr"], hr_mode="custom", weight=CFG["rider_kg"]); e.update(expect or {})
+    bad = []
+    for k, want in e.items():
+        got = s.get(k)
+        if got is None: continue
+        if (isinstance(want, str) and got != want) or (not isinstance(want, str) and abs(float(got) - float(want)) > 0.51):
+            bad.append("%s %s (expected %s)" % (k, got, want))
+    return s, bad
+
+
 def hr_power_windows(tl, win_s=300, hr_last_s=120, skip_s=900, max_cv=0.45, min_speed=1.5, bad=None):
     """Quasi-steady windows of one ride for HR-zone work: every 60 s a `win_s` window (after the first `skip_s`), moving throughout,
     10-s power CV <= max_cv; HR = mean of its last `hr_last_s` s (HR lag). bad = [(from_min, to_min)] to blank (strap artefacts).
@@ -1336,9 +1399,14 @@ RIDE_Z3, RIDE_Z5, RUN_Z3, RUN_Z5 = 146, 178, 164, 188                           
 HR_PAR = dict(t_on=20.0, t_off=60.0, t_slow=900.0, clip=1.3)                           # HR model kinetics (grid search 20 Nov, rides and runs)
 
 
+FTP_FROM = (("2026-12-21", 190.0),)                                                    # v1.24: an FTP change within a month (date it takes effect, W); wins over FTP_MONTH
+
+
 def ftp_for(day):
-    """FTP used for load metrics on a date 'YYYY-MM-DD' (FTP_MONTH, else CFG['ftp'])."""
-    return FTP_MONTH.get(str(day)[:7], CFG["ftp"])
+    """FTP used for load metrics on a date 'YYYY-MM-DD': the latest FTP_FROM entry on or before the day, else FTP_MONTH, else CFG['ftp']."""
+    d = str(day)[:10]; hit = [w for k, w in FTP_FROM if d >= k]
+    if hit: return hit[-1]
+    return FTP_MONTH.get(d[:7], CFG["ftp"])
 
 
 def roll(x, w):
