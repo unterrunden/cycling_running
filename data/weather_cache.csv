@@ -39,5 +39,13 @@ date,id,loc,temp,apparent,rh,wind_kmh,gust_kmh,precip_mm,cloud,rad,hours,wx_src
 2026-11-10,20934398125,bruehl,8.1,5.2,67.0,7.9,15.5,0.0,99.0,112.0,1.0,open-meteo historical-forecast
 2026-11-21,21072998634,bruehl,8.6,8.9,,8.6,14.0,,,,,strava export 22 Nov (weather columns; Edge mean 8.3 C; wind from 260 deg)
 2026-11-22,21086224355,bruehl,4.3,4.2,,4.3,10.8,,,,,strava export 22 Nov (weather columns; Edge mean 2.8 C; wind from 90 deg)
+2026-11-25,21121025086,bruehl,2.4,-0.9,61.5,3.4,6.3,0.0,26.0,45.5,2.0,open-meteo historical-forecast (weather_backfill 2026-12-18)
+2026-12-04,21227078994,bruehl,8.5,6.7,83.0,5.4,7.9,0.0,100.0,32.0,1.0,open-meteo historical-forecast (weather_backfill 2026-12-18)
 2026-12-05,21239831286,bruehl,6.9,7.5,,7.6,15.1,,,,,strava export 8 Dec (weather columns; Edge mean 5.8 C; wind from 108 deg)
 2026-12-06,21252509193,bruehl,2.5,3.0,,4.3,10.4,,,,,strava export 8 Dec (weather columns; wind from 326 deg)
+2026-12-11,21305535064,bruehl,3.6,0.0,86.0,11.5,25.2,0.0,100.0,2.0,2.0,open-meteo historical-forecast (weather_backfill 2026-12-18)
+2026-12-16,21367825949,bruehl,10.3,8.9,73.0,11.9,,,,,,strava connector 17 Dec (activity weather; Clear; wind from S)
+2026-12-17,21379212316,bruehl,9.2,8.3,85.0,7.9,,,,,,strava connector 17 Dec (activity weather; Cloudy; wind from S)
+2026-12-18,21389309181,bruehl,9.5,5.5,80.0,14.4,,,,,,strava connector 18 Dec (activity weather; Cloudy; wind from SE)
+2026-12-20,21412084022,bruehl,9.9,8.6,77.0,11.2,,,,,,strava connector 20 Dec (activity weather; PartlyCloudy; wind from SSE)
+2026-12-21,21422940924,bruehl,7.2,6.3,86.0,7.9,,,,,,strava connector 21 Dec (activity weather; Cloudy; wind from S)

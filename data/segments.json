@@ -149,7 +149,7 @@
   },
   {
    "id": 38595955,
-   "name": "VochemBerg III",
+   "name": "Vochem Berg III",
    "place": "Brühl",
    "status": "attempted",
    "km": 0.56,
@@ -238,7 +238,8 @@
      "tied": false,
      "athletes": 202
     }
-   ]
+   ],
+   "strava_name": "VochemBerg III"
   },
   {
    "id": 41002017,
@@ -847,7 +848,7 @@
     "hr": 155,
     "hrmax": 176,
     "cad": 83,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "not nearly all out (Pat)",
    "ref": {
@@ -920,7 +921,7 @@
    "strava_name": "Mühlenbach Climb",
    "sport": "ride",
    "local_legend": {
-    "asof": "2026-12-14",
+    "asof": "2026-12-21",
     "efforts_90d": 2
    }
   },
@@ -1026,7 +1027,7 @@
   },
   {
    "id": 10822662,
-   "name": "Ab auf den Müll!",
+   "name": "Ab auf den Müll",
    "place": "Erftstadt",
    "status": "attempted",
    "km": 1.79,
@@ -1122,11 +1123,12 @@
      "athletes": 4931,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Ab auf den Müll!"
   },
   {
    "id": 17867626,
-   "name": "Long and windy road - Formtest",
+   "name": "Long and windy road (Formtest)",
    "place": "Erftstadt",
    "status": "attempted",
    "km": 7.87,
@@ -1142,11 +1144,10 @@
     "cad": 86,
     "hr": 172,
     "hrmax": 178,
-    "efforts": 2,
-    "asof": "2026-11-06",
+    "efforts": 3,
+    "asof": "2026-12-21 (Strava)",
     "date": "2026-11-01",
-    "activity": "20818987898",
-    "activity_src": "ride file (PR time matched)"
+    "activity": "20818987898"
    },
    "note": "",
    "ref": {
@@ -1222,7 +1223,8 @@
      "athletes": 1239,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Long and windy road - Formtest"
   },
   {
    "id": 13164514,
@@ -1326,7 +1328,7 @@
   },
   {
    "id": 8327378,
-   "name": "Liblarer->Bleibtreu See",
+   "name": "Liblarer -> Bleibtreu See",
    "place": "Erftstadt",
    "status": "attempted",
    "km": 1.9,
@@ -1422,7 +1424,8 @@
      "athletes": 7350,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Liblarer->Bleibtreu See"
   },
   {
    "id": 21410880,
@@ -1681,7 +1684,7 @@
   },
   {
    "id": 26322407,
-   "name": "Buschgasse Brühl Road",
+   "name": "Buschgasse Brühl",
    "place": "Brühl",
    "status": "todo",
    "km": 0.56,
@@ -1701,7 +1704,8 @@
      "tied": false,
      "athletes": 153
     }
-   ]
+   ],
+   "strava_name": "Buschgasse Brühl Road"
   },
   {
    "id": 8704202,
@@ -2001,7 +2005,7 @@
   },
   {
    "id": 15304012,
-   "name": "Pech nach Gimmersdorf, Grüner Weg",
+   "name": "Pech -> Gimmersdorf (Grüner Weg)",
    "place": "Wachtberg",
    "status": "todo",
    "km": 1.86,
@@ -2033,7 +2037,8 @@
      "athletes": 1353,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Pech nach Gimmersdorf, Grüner Weg"
   },
   {
    "id": 2212734,
@@ -2261,7 +2266,7 @@
   },
   {
    "id": 2145413,
-   "name": "Venusberg \"Die Mauer\"",
+   "name": "Venusberg (Die Mauer)",
    "place": "Bonn",
    "status": "todo",
    "km": 0.61,
@@ -2286,7 +2291,8 @@
      "tied": false,
      "athletes": 389
     }
-   ]
+   ],
+   "strava_name": "Venusberg \"Die Mauer\""
   },
   {
    "id": 2341690,
@@ -2319,7 +2325,7 @@
   },
   {
    "id": 14357385,
-   "name": "UP to the clouds",
+   "name": "Up to the clouds",
    "place": "Ahrbrück",
    "status": "todo",
    "km": 9.65,
@@ -2345,11 +2351,12 @@
      "athletes": 31
     }
    ],
-   "far": true
+   "far": true,
+   "strava_name": "UP to the clouds"
   },
   {
    "id": 13395002,
-   "name": "Such dir ein schnelles Hinterrad!",
+   "name": "Such dir ein schnelles Hinterrad",
    "place": "Kerpen",
    "status": "attempted",
    "km": 0.9,
@@ -2450,11 +2457,12 @@
      "athletes": 12633,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Such dir ein schnelles Hinterrad!"
   },
   {
    "id": 7228295,
-   "name": "Erp-Friesheim",
+   "name": "Erp -> Friesheim",
    "place": "Erftstadt",
    "status": "attempted",
    "km": 2.52,
@@ -2464,11 +2472,10 @@
     "cad": 89,
     "hr": 149,
     "hrmax": 155,
-    "efforts": 3,
+    "efforts": 4,
     "date": "2026-11-21",
-    "asof": "2026-11-22",
-    "activity": "21072998634",
-    "activity_src": "ride file (PR time matched)"
+    "asof": "2026-12-21 (Strava)",
+    "activity": "21072998634"
    },
    "ref": {
     "lat": [
@@ -2555,11 +2562,12 @@
      "athletes": 3670,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Erp-Friesheim"
   },
   {
    "id": 27440949,
-   "name": "L33 ost",
+   "name": "L33 Ost",
    "place": "Erftstadt",
    "status": "attempted",
    "km": 2.47,
@@ -2569,11 +2577,10 @@
     "cad": 84,
     "hr": 146,
     "hrmax": 154,
-    "efforts": 3,
+    "efforts": 5,
     "date": "2026-09-20",
-    "asof": "2026-11-22",
-    "activity": "20256580462",
-    "activity_src": "ride file (PR time matched)"
+    "asof": "2026-12-21 (Strava)",
+    "activity": "20256580462"
    },
    "ref": {
     "lat": [
@@ -2660,7 +2667,8 @@
      "athletes": 2193,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "L33 ost"
   },
   {
    "id": 17985090,
@@ -2669,16 +2677,15 @@
    "status": "attempted",
    "km": 0.81,
    "strava_pr": {
-    "time_s": 62,
-    "w": 177,
-    "cad": 79,
-    "hr": 132,
-    "hrmax": 149,
-    "efforts": 2,
-    "date": "2026-11-21",
-    "asof": "2026-11-22",
-    "activity": "21072998634",
-    "activity_src": "ride file (PR time matched)"
+    "time_s": 55,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 4,
+    "w": 264,
+    "hr": 149,
+    "hrmax": 167,
+    "cad": 95,
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -2764,8 +2771,24 @@
      "tied": false,
      "athletes": 7581,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 2474,
+     "tied": false,
+     "athletes": 7581,
+     "source": "Strava page"
+    },
+    {
+     "asof": "2026-12-20",
+     "rank": 1730,
+     "tied": false,
+     "athletes": 7583,
+     "source": "Strava page"
     }
-   ]
+   ],
+   "strava_name": "Knallgas runter",
+   "sport": "ride"
   },
   {
    "id": 18357516,
@@ -2911,7 +2934,7 @@
   },
   {
    "id": 18864527,
-   "name": "last 13%",
+   "name": "Last 13%",
    "place": "Bornheim",
    "status": "todo",
    "km": 0.32,
@@ -2944,7 +2967,8 @@
      "athletes": 5176,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "last 13%"
   },
   {
    "id": 34919991,
@@ -2983,16 +3007,15 @@
    "status": "attempted",
    "km": 0.35,
    "strava_pr": {
-    "time_s": 94,
-    "w": 236,
-    "cad": 99,
-    "hr": 166,
-    "hrmax": 177,
-    "efforts": 1,
-    "date": "2026-11-22",
-    "asof": "2026-11-22",
-    "activity": "21086224355",
-    "activity_src": "ride file (PR time matched)"
+    "time_s": 67,
+    "date": "2026-12-16",
+    "activity": "21367825949",
+    "efforts": 2,
+    "w": 308,
+    "hr": 172,
+    "hrmax": 182,
+    "cad": 102,
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3078,8 +3101,17 @@
      "tied": false,
      "athletes": 1887,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 303,
+     "tied": false,
+     "athletes": 1887,
+     "source": "Strava page"
     }
-   ]
+   ],
+   "strava_name": "Metternich Climb",
+   "sport": "ride"
   },
   {
    "id": 3171185,
@@ -3088,16 +3120,15 @@
    "status": "attempted",
    "km": 0.6,
    "strava_pr": {
-    "time_s": 142,
-    "w": 191,
-    "cad": 93,
-    "hr": 164,
-    "hrmax": 177,
-    "efforts": 1,
-    "date": "2026-11-22",
-    "asof": "2026-11-22",
-    "activity": "21086224355",
-    "activity_src": "ride file (PR time matched)"
+    "time_s": 111,
+    "date": "2026-12-16",
+    "activity": "21367825949",
+    "efforts": 2,
+    "w": 226,
+    "hr": 170,
+    "hrmax": 182,
+    "cad": 95,
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3164,7 +3195,7 @@
    "elev_hi": 133,
    "elev_diff": 27,
    "cat": null,
-   "note": "not all out (Pat 22 Nov); contains Metternich Climb (Pat: the 'pre' and 'post' parts)",
+   "note": "not all out (Pat 22 Nov); contains Metternich Climb (Pat: the 'pre' and 'post' parts); not 'De Mur van Metternich' (5985504, not tracked) [Pat 20 Dec]",
    "check": {
     "grade_x_length_m": 27,
     "elev_diff_m": 27,
@@ -3183,12 +3214,21 @@
      "tied": false,
      "athletes": 1799,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 328,
+     "tied": false,
+     "athletes": 1799,
+     "source": "Strava page"
     }
-   ]
+   ],
+   "strava_name": "Mur von Metternich",
+   "sport": "ride"
   },
   {
    "id": 32958179,
-   "name": "Nörvenich 6k TT",
+   "name": "Nörvenich 6 km TT",
    "place": "Nörvenich",
    "status": "attempted",
    "km": 6.13,
@@ -3289,11 +3329,12 @@
      "athletes": 1047,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Nörvenich 6k TT"
   },
   {
    "id": 4462552,
-   "name": "Nörvenich 5km TT",
+   "name": "Nörvenich 5 km TT",
    "place": "Nörvenich",
    "status": "attempted",
    "km": 4.92,
@@ -3394,7 +3435,8 @@
      "athletes": 1679,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Nörvenich 5km TT"
   },
   {
    "id": 10165958,
@@ -3513,11 +3555,10 @@
     "cad": 79,
     "hr": 150,
     "hrmax": 155,
-    "efforts": 3,
+    "efforts": 4,
     "date": "2026-09-20",
-    "asof": "2026-11-22",
-    "activity": "20256580462",
-    "activity_src": "ride file (PR time matched)"
+    "asof": "2026-12-21 (Strava)",
+    "activity": "20256580462"
    },
    "ref": {
     "lat": [
@@ -3613,16 +3654,15 @@
    "status": "attempted",
    "km": 0.47,
    "strava_pr": {
-    "time_s": 87,
-    "w": 229,
-    "cad": 76,
-    "hr": 177,
-    "hrmax": 187,
-    "efforts": 5,
-    "date": "2026-09-08",
-    "asof": "2026-11-22",
-    "activity": "20090462824",
-    "activity_src": "ride file (PR time matched)"
+    "time_s": 74,
+    "date": "2026-12-17",
+    "activity": "21379212316",
+    "efforts": 6,
+    "w": 295,
+    "hr": 182,
+    "hrmax": 186,
+    "cad": 97,
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3708,8 +3748,17 @@
      "tied": false,
      "athletes": 5977,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 347,
+     "tied": false,
+     "athletes": 5980,
+     "source": "Strava page"
     }
-   ]
+   ],
+   "strava_name": "Zum Swister Turm",
+   "sport": "ride"
   },
   {
    "id": 41393364,
@@ -3718,16 +3767,15 @@
    "status": "attempted",
    "km": 0.5,
    "strava_pr": {
-    "time_s": 61,
-    "w": 117,
-    "cad": 72,
-    "hr": 155,
-    "hrmax": 158,
-    "efforts": 2,
-    "date": "2026-09-27",
-    "asof": "2026-11-22",
-    "activity": "20354977282",
-    "activity_src": "ride file (PR time matched)"
+    "time_s": 49,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 4,
+    "w": 286,
+    "hr": 165,
+    "hrmax": 171,
+    "cad": 99,
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3813,8 +3861,17 @@
      "tied": false,
      "athletes": 3309,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-20",
+     "rank": 80,
+     "tied": false,
+     "athletes": 3310,
+     "source": "Strava page"
     }
-   ]
+   ],
+   "strava_name": "Ortsschildsprint Brühl City",
+   "sport": "ride"
   },
   {
    "id": 17478206,
@@ -4404,7 +4461,7 @@
   },
   {
    "id": 12240330,
-   "name": "Steingasse > Kirche Climb",
+   "name": "Steingasse -> Kirche Climb",
    "place": "Brühl",
    "status": "todo",
    "km": 0.76,
@@ -4430,7 +4487,8 @@
      "tied": false,
      "athletes": 168
     }
-   ]
+   ],
+   "strava_name": "Steingasse > Kirche Climb"
   },
   {
    "id": 26852206,
@@ -4538,7 +4596,7 @@
   },
   {
    "id": 30717355,
-   "name": "Brückensprint \"SE neu\"",
+   "name": "Brückensprint (SE neu)",
    "place": "Brühl",
    "status": "todo",
    "km": 0.31,
@@ -4571,7 +4629,8 @@
      "athletes": 433,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Brückensprint \"SE neu\""
   },
   {
    "id": 39665688,
@@ -4882,7 +4941,7 @@
   },
   {
    "id": 5318413,
-   "name": "schmidt ganz und gar",
+   "name": "Schmidt ganz und gar",
    "place": "Nideggen",
    "status": "todo",
    "km": 6.58,
@@ -4904,11 +4963,12 @@
      "athletes": 4167
     }
    ],
-   "far": true
+   "far": true,
+   "strava_name": "schmidt ganz und gar"
   },
   {
    "id": 9951865,
-   "name": "Weidenauerberg climb",
+   "name": "Weidenauerberg Climb",
    "place": "Heimbach",
    "status": "todo",
    "km": 0.63,
@@ -4937,7 +4997,8 @@
      "source": "Pat"
     }
    ],
-   "far": true
+   "far": true,
+   "strava_name": "Weidenauerberg climb"
   },
   {
    "id": 24901094,
@@ -5030,7 +5091,7 @@
   },
   {
    "id": 10059923,
-   "name": "Rodderweg -> Liblarer Str.",
+   "name": "Rodderweg -> Liblarer Straße",
    "place": "Brühl",
    "status": "todo",
    "km": 0.24,
@@ -5058,11 +5119,12 @@
      "athletes": 903,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Rodderweg -> Liblarer Str."
   },
   {
    "id": 35010329,
-   "name": "DER ALTE WEG",
+   "name": "Der alte Weg",
    "place": "Hürth",
    "status": "todo",
    "km": 0.72,
@@ -5090,7 +5152,8 @@
      "athletes": 114,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "DER ALTE WEG"
   },
   {
    "id": 31351728,
@@ -5119,7 +5182,7 @@
   },
   {
    "id": 32092192,
-   "name": "Fischenich Bf to Zur Krone",
+   "name": "Fischenich Bf -> Zur Krone",
    "place": "Hürth",
    "status": "todo",
    "km": 0.85,
@@ -5140,7 +5203,8 @@
      "tied": false,
      "athletes": 54
     }
-   ]
+   ],
+   "strava_name": "Fischenich Bf to Zur Krone"
   },
   {
    "id": 2977711,
@@ -5333,7 +5397,7 @@
   },
   {
    "id": 9852066,
-   "name": "Schizo Hill - Anstieg Otto Maigler See",
+   "name": "Schizo Hill (Anstieg Otto-Maigler-See)",
    "place": "Hürth",
    "status": "todo",
    "km": 0.48,
@@ -5361,7 +5425,8 @@
      "athletes": 4607,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Schizo Hill - Anstieg Otto Maigler See"
   },
   {
    "id": 12109528,
@@ -5422,7 +5487,7 @@
   },
   {
    "id": 35779189,
-   "name": "den Burgpark hoch...",
+   "name": "Den Burgpark hoch",
    "place": "Hürth",
    "status": "todo",
    "km": 0.81,
@@ -5443,7 +5508,8 @@
      "tied": false,
      "athletes": 120
     }
-   ]
+   ],
+   "strava_name": "den Burgpark hoch..."
   },
   {
    "id": 39345403,
@@ -5485,7 +5551,7 @@
     "hr": 168,
     "hrmax": 173,
     "cad": 83,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -5575,6 +5641,13 @@
      "tied": false,
      "athletes": 11604,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 5805,
+     "tied": false,
+     "athletes": 11602,
+     "source": "Strava page"
     }
    ],
    "strava_name": "Col de Berrenrath",
@@ -5684,7 +5757,7 @@
   },
   {
    "id": 8749238,
-   "name": "Liblarer Strasse",
+   "name": "Liblarer Straße",
    "place": "Brühl",
    "status": "ridden",
    "km": 1.05,
@@ -5775,7 +5848,8 @@
      "tied": false,
      "athletes": 367
     }
-   ]
+   ],
+   "strava_name": "Liblarer Strasse"
   },
   {
    "id": 30664183,
@@ -5975,7 +6049,7 @@
   },
   {
    "id": 39623311,
-   "name": "neben der 18 bis nach Istanbul",
+   "name": "Neben der 18 bis nach Istanbul",
    "place": "Hürth",
    "status": "attempted",
    "km": 1.61,
@@ -6068,11 +6142,12 @@
      "athletes": 666,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "neben der 18 bis nach Istanbul"
   },
   {
    "id": 14456885,
-   "name": "Sprint Fischenisch-Brühl",
+   "name": "Sprint Fischenich -> Brühl",
    "place": "Hürth",
    "status": "ridden",
    "km": 0.55,
@@ -6166,7 +6241,8 @@
      "athletes": 5971,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Sprint Fischenisch-Brühl"
   },
   {
    "id": 9740506,
@@ -6268,19 +6344,20 @@
   },
   {
    "id": 4646637,
-   "name": "Brühl Heide - Bergstraße, Villestraße",
+   "name": "Brühl Heide -> Bergstraße / Villestraße",
    "place": "Brühl",
    "status": "ridden",
    "km": 0.55,
    "strava_pr": {
-    "time_s": 81,
-    "w": 269,
-    "cad": 83,
-    "efforts": 6,
-    "date": "2026-08-30",
-    "asof": "2026-11-28",
-    "activity": "19966666532",
-    "activity_src": "ride file (PR time matched)"
+    "time_s": 76,
+    "date": "2026-12-17",
+    "activity": "21379212316",
+    "efforts": 8,
+    "w": 305,
+    "hr": 171,
+    "hrmax": 180,
+    "cad": 99,
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -6363,8 +6440,17 @@
      "tied": false,
      "athletes": 712,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 28,
+     "tied": false,
+     "athletes": 712,
+     "source": "Strava page"
     }
-   ]
+   ],
+   "strava_name": "Brühl Heide - Bergstraße, Villestraße",
+   "sport": "ride"
   },
   {
    "id": 24665894,
@@ -6468,7 +6554,7 @@
   },
   {
    "id": 15143862,
-   "name": "Vochem Anstieg Renault-Nissan-Str",
+   "name": "Vochem Anstieg Renault-Nissan-Straße",
    "place": "Brühl",
    "status": "ridden",
    "km": 0.43,
@@ -6564,11 +6650,12 @@
      "athletes": 1443,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Vochem Anstieg Renault-Nissan-Str"
   },
   {
    "id": 33751405,
-   "name": "L264 Full run to Kreisel",
+   "name": "L264 full run to Kreisel",
    "place": "Frechen",
    "status": "ridden",
    "km": 4.78,
@@ -6581,7 +6668,7 @@
     "hr": null,
     "hrmax": null,
     "cad": 73,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "ref": {
     "lat": [
@@ -6664,7 +6751,7 @@
   },
   {
    "id": 5737299,
-   "name": "Seestrasse",
+   "name": "Seestraße",
    "place": "Erftstadt",
    "status": "ridden",
    "km": 1.23,
@@ -6762,7 +6849,8 @@
      "athletes": 9479,
      "source": "Pat"
     }
-   ]
+   ],
+   "strava_name": "Seestrasse"
   },
   {
    "id": 19133857,
@@ -6978,7 +7066,7 @@
     "hr": 185,
     "hrmax": 189,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "private: Pat's own Schlosspark loop, no public leaderboard",
    "ref": null,
@@ -7026,6 +7114,13 @@
      "tied": false,
      "athletes": 99,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 98,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -7034,7 +7129,7 @@
   },
   {
    "id": 14299193,
-   "name": "400m Brühler Schlossparkstadion",
+   "name": "400 m Brühler Schlossparkstadion",
    "place": "Brühl",
    "status": "todo",
    "km": 0.42,
@@ -7089,6 +7184,13 @@
      "tied": false,
      "athletes": 1274,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 1273,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -7116,7 +7218,7 @@
     "hr": 165,
     "hrmax": 169,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -7170,7 +7272,7 @@
   },
   {
    "id": 11355395,
-   "name": "Heider Bergsee",
+   "name": "Heider Bergsee (run loop)",
    "place": "Brühl",
    "status": "todo",
    "km": 5.18,
@@ -7198,7 +7300,7 @@
   },
   {
    "id": 12791309,
-   "name": "Talstraße to Am Kreuz",
+   "name": "Talstraße -> Am Kreuz",
    "place": "Brühl",
    "status": "todo",
    "km": 1.15,
@@ -7254,7 +7356,7 @@
   },
   {
    "id": 16438808,
-   "name": "Brühl-Fischenich L183",
+   "name": "Brühl -> Fischenich (L183)",
    "place": "Brühl",
    "status": "todo",
    "km": 1.61,
@@ -7329,7 +7431,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -7376,7 +7478,7 @@
   },
   {
    "id": 33383267,
-   "name": "FH climb speciale",
+   "name": "FH Climb speciale",
    "place": "Brühl",
    "status": "todo",
    "km": 0.3,
@@ -7403,6 +7505,13 @@
      "tied": false,
      "athletes": 423,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 422,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -7458,7 +7567,7 @@
     "hr": null,
     "hrmax": null,
     "cad": 60,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "private segment, no public leaderboard",
    "ref": {
@@ -7537,7 +7646,7 @@
   },
   {
    "id": 16273030,
-   "name": "Heider Bergsee",
+   "name": "Heider Bergsee (MTB loop)",
    "place": "Brühl",
    "status": "attempted",
    "km": 4.53,
@@ -7556,7 +7665,7 @@
     "hr": 175,
     "hrmax": 184,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "MTB lap on 26 Sep at about 9/10 effort, no power meter (Pat); no physics estimate (the road-bike model does not fit), tracked by time",
    "ref": {
@@ -7653,7 +7762,7 @@
     "hr": 174,
     "hrmax": 177,
     "cad": 73,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -7757,6 +7866,13 @@
      "tied": false,
      "athletes": 3534,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 3533,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -7784,7 +7900,7 @@
     "hr": 175,
     "hrmax": 176,
     "cad": 86,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "part of Das Knapsack Kriterium",
    "ref": {
@@ -7860,6 +7976,13 @@
      "tied": false,
      "athletes": 4868,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 884,
+     "tied": false,
+     "athletes": 4867,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -7895,6 +8018,13 @@
      "tied": false,
      "athletes": 3633,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 3580,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -7903,7 +8033,7 @@
   },
   {
    "id": 11899173,
-   "name": "Gruhlsee - Fischenich",
+   "name": "Gruhlsee -> Fischenich",
    "place": "Brühl",
    "status": "ridden",
    "km": 1.26,
@@ -7922,7 +8052,7 @@
     "hr": 162,
     "hrmax": 168,
     "cad": 81,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -7998,6 +8128,13 @@
      "tied": false,
      "athletes": 7231,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 3151,
+     "tied": false,
+     "athletes": 7229,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8006,7 +8143,7 @@
   },
   {
    "id": 24788577,
-   "name": "Sprint Schwadorf - Freizeitwiese",
+   "name": "Sprint Schwadorf -> Freizeitwiese",
    "place": "Brühl",
    "status": "ridden",
    "km": 0.47,
@@ -8020,12 +8157,12 @@
     "time_s": 55,
     "date": "2026-09-27",
     "activity": "20354977282",
-    "efforts": 2,
+    "efforts": 4,
     "w": 108,
     "hr": 156,
     "hrmax": 158,
     "cad": 73,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8101,6 +8238,13 @@
      "tied": false,
      "athletes": 4281,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 1514,
+     "tied": false,
+     "athletes": 4280,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8123,12 +8267,12 @@
     "time_s": 108,
     "date": "2026-09-27",
     "activity": "20354977282",
-    "efforts": 2,
+    "efforts": 3,
     "w": 94,
     "hr": 157,
     "hrmax": 162,
     "cad": 72,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8204,6 +8348,13 @@
      "tied": false,
      "athletes": 2942,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 1545,
+     "tied": false,
+     "athletes": 2941,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8212,7 +8363,7 @@
   },
   {
    "id": 7165221,
-   "name": "K2 Efferener Str",
+   "name": "K2 Efferener Straße",
    "place": "Hürth",
    "status": "ridden",
    "km": 1.04,
@@ -8231,7 +8382,7 @@
     "hr": 153,
     "hrmax": 160,
     "cad": 72,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8307,6 +8458,13 @@
      "tied": false,
      "athletes": 4513,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 2094,
+     "tied": false,
+     "athletes": 4512,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8362,7 +8520,7 @@
     "hr": 147,
     "hrmax": 157,
     "cad": 77,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8438,6 +8596,13 @@
      "tied": false,
      "athletes": 13093,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 7916,
+     "tied": false,
+     "athletes": 13092,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8521,7 +8686,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8597,6 +8762,13 @@
      "tied": false,
      "athletes": 4004,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 851,
+     "tied": false,
+     "athletes": 4003,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8624,7 +8796,7 @@
     "hr": 148,
     "hrmax": 169,
     "cad": 80,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "part of Mühlenbach Climb",
    "ref": {
@@ -8699,7 +8871,7 @@
    "strava_name": "Mühlenbach Climb Short",
    "sport": "ride",
    "local_legend": {
-    "asof": "2026-12-14",
+    "asof": "2026-12-21",
     "efforts_90d": 3
    }
   },
@@ -8724,7 +8896,7 @@
     "hr": 154,
     "hrmax": 158,
     "cad": 81,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8800,6 +8972,13 @@
      "tied": false,
      "athletes": 6000,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 2652,
+     "tied": false,
+     "athletes": 5999,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8827,7 +9006,7 @@
     "hr": 143,
     "hrmax": 175,
     "cad": 86,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8903,6 +9082,13 @@
      "tied": false,
      "athletes": 1216,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 181,
+     "tied": false,
+     "athletes": 1215,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -8925,12 +9111,12 @@
     "time_s": 68,
     "date": "2026-09-08",
     "activity": "20090462824",
-    "efforts": 5,
+    "efforts": 6,
     "w": 136,
     "hr": 166,
     "hrmax": 168,
     "cad": 76,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9006,6 +9192,13 @@
      "tied": false,
      "athletes": 5749,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 1249,
+     "tied": false,
+     "athletes": 5748,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9033,7 +9226,7 @@
     "hr": 150,
     "hrmax": 160,
     "cad": 75,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9137,6 +9330,13 @@
      "tied": false,
      "athletes": 6581,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 6580,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9145,7 +9345,7 @@
   },
   {
    "id": 13108759,
-   "name": "Katzenbuckel - Birkhof",
+   "name": "Katzenbuckel -> Birkhof",
    "place": "Weilerswist",
    "status": "ridden",
    "km": 4.23,
@@ -9159,12 +9359,12 @@
     "time_s": 531,
     "date": "2026-09-08",
     "activity": "20090462824",
-    "efforts": 5,
+    "efforts": 6,
     "w": 165,
     "hr": 172,
     "hrmax": 187,
     "cad": 80,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9240,6 +9440,13 @@
      "tied": false,
      "athletes": 5532,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 1195,
+     "tied": false,
+     "athletes": 5531,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9303,6 +9510,13 @@
      "tied": false,
      "athletes": 2366,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 2365,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9311,7 +9525,7 @@
   },
   {
    "id": 20627053,
-   "name": "Otto-Wels-Str. südwärts",
+   "name": "Otto-Wels-Straße südwärts",
    "place": "Brühl",
    "status": "ridden",
    "km": 2.05,
@@ -9330,7 +9544,7 @@
     "hr": 154,
     "hrmax": 167,
     "cad": 80,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9406,6 +9620,13 @@
      "tied": false,
      "athletes": 2348,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 980,
+     "tied": false,
+     "athletes": 2346,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9433,7 +9654,7 @@
     "hr": null,
     "hrmax": null,
     "cad": 83,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9509,6 +9730,13 @@
      "tied": false,
      "athletes": 1692,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 654,
+     "tied": false,
+     "athletes": 1691,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9544,6 +9772,13 @@
      "tied": false,
      "athletes": 4440,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 4439,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9571,7 +9806,7 @@
     "hr": 157,
     "hrmax": 173,
     "cad": 81,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "ridden since 10 Dec: its 24 Sep effort (250 s) fell under 70% of his ability when the ramp raised the 3 / 5 min points",
    "ref": {
@@ -9647,6 +9882,13 @@
      "tied": false,
      "athletes": 11423,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 7044,
+     "tied": false,
+     "athletes": 11421,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -9683,7 +9925,7 @@
   },
   {
    "id": 14864153,
-   "name": "Kierberg Talstraße - Brücke",
+   "name": "Kierberg Talstraße -> Brücke",
    "place": "Brühl",
    "status": "ridden",
    "km": 0.51,
@@ -9702,7 +9944,7 @@
     "hr": 162,
     "hrmax": 173,
     "cad": 64,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9779,7 +10021,7 @@
   },
   {
    "id": 11847009,
-   "name": "Willy-Brandt-Str. -> HS Bund",
+   "name": "Willy-Brandt-Straße -> HS Bund",
    "place": "Brühl",
    "status": "todo",
    "km": 0.34,
@@ -9854,7 +10096,7 @@
     "hr": 165,
     "hrmax": 174,
     "cad": 75,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9950,7 +10192,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10027,7 +10269,7 @@
   },
   {
    "id": 40637471,
-   "name": "Zur Gabjei Richtung Liblarer Str.",
+   "name": "Zur Gabjei Richtung Liblarer Straße",
    "place": "Brühl",
    "status": "todo",
    "km": 0.51,
@@ -10055,7 +10297,7 @@
   },
   {
    "id": 19097448,
-   "name": "Liblarer-Am Krausen Baum",
+   "name": "Liblarer -> Am Krausen Baum",
    "place": "Brühl",
    "status": "todo",
    "km": 0.6,
@@ -10110,6 +10352,13 @@
      "tied": false,
      "athletes": 308,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 307,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -10137,7 +10386,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10213,6 +10462,13 @@
      "tied": false,
      "athletes": 4073,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 754,
+     "tied": false,
+     "athletes": 4072,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-09",
@@ -10352,7 +10608,7 @@
     "hr": 139,
     "hrmax": 154,
     "cad": 76,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10448,7 +10704,7 @@
     "hr": 141,
     "hrmax": 147,
     "cad": 72,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "'driveby' added to tell it from Mount Phantasialand [Pat 9 Dec]",
    "ref": {
@@ -10524,6 +10780,13 @@
      "tied": false,
      "athletes": 2311,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 1552,
+     "tied": false,
+     "athletes": 2309,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-10",
@@ -10560,7 +10823,7 @@
   },
   {
    "id": 38130645,
-   "name": "Der dicke Gang bleibt drin!",
+   "name": "Der dicke Gang bleibt drin",
    "place": "Brühl",
    "status": "todo",
    "km": 0.9,
@@ -10644,7 +10907,7 @@
   },
   {
    "id": 40466269,
-   "name": "Liblarer - Am Krausen Baum - Rodderweg",
+   "name": "Liblarer -> Am Krausen Baum -> Rodderweg",
    "place": "Brühl",
    "status": "todo",
    "km": 1.64,
@@ -10672,7 +10935,7 @@
   },
   {
    "id": 30236885,
-   "name": "Flamm-& Buschgasse Climb",
+   "name": "Flamm- & Buschgasse Climb",
    "place": "Bornheim",
    "status": "attempted",
    "km": 0.69,
@@ -10691,7 +10954,7 @@
     "hr": 184,
     "hrmax": 189,
     "cad": 77,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10787,7 +11050,7 @@
     "hr": 142,
     "hrmax": 148,
     "cad": 80,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10883,7 +11146,7 @@
     "hr": 163,
     "hrmax": 172,
     "cad": 78,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "part of Kierberger Berg",
    "ref": {
@@ -10979,7 +11242,7 @@
     "hr": 164,
     "hrmax": 172,
     "cad": 78,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11075,7 +11338,7 @@
     "hr": 164,
     "hrmax": 180,
     "cad": 87,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11163,15 +11426,15 @@
    "elev_diff": 37,
    "cat": null,
    "strava_pr": {
-    "time_s": 158,
-    "date": "2026-09-08",
-    "activity": "20090462824",
-    "efforts": 5,
-    "w": 206,
-    "hr": 174,
+    "time_s": 133,
+    "date": "2026-12-17",
+    "activity": "21379212316",
+    "efforts": 6,
+    "w": 272,
+    "hr": 176,
     "hrmax": 187,
-    "cad": 71,
-    "asof": "2026-12-14 (Strava)"
+    "cad": 91,
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11247,6 +11510,13 @@
      "tied": false,
      "athletes": 4957,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 478,
+     "tied": false,
+     "athletes": 4958,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-10",
@@ -11282,6 +11552,13 @@
      "tied": false,
      "athletes": 20391,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": 20388,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-10",
@@ -11290,7 +11567,7 @@
   },
   {
    "id": 7213206,
-   "name": "Euskirchener Str. Down Thomas",
+   "name": "Euskirchener Straße Down",
    "place": "Brühl",
    "status": "ridden",
    "km": 1.74,
@@ -11304,12 +11581,12 @@
     "time_s": 151,
     "date": "2026-08-09",
     "activity": "19672107387",
-    "efforts": 9,
+    "efforts": 10,
     "w": null,
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11385,6 +11662,13 @@
      "tied": false,
      "athletes": 4983,
      "source": "Pat"
+    },
+    {
+     "asof": "2026-12-17",
+     "rank": 1444,
+     "tied": false,
+     "athletes": 4982,
+     "source": "Strava page"
     }
    ],
    "added": "2026-12-10",
@@ -11412,7 +11696,7 @@
     "hr": 143,
     "hrmax": 169,
     "cad": 75,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "a 256-s stop inside his only effort (elapsed 493 s, moving 237 s) [Strava]",
    "ref": {
@@ -11489,7 +11773,7 @@
   },
   {
    "id": 20303802,
-   "name": "schmitten",
+   "name": "Schmitten",
    "place": "Hürth",
    "status": "attempted",
    "km": 0.95,
@@ -11508,7 +11792,7 @@
     "hr": 161,
     "hrmax": 176,
     "cad": 72,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11604,7 +11888,7 @@
     "hr": 152,
     "hrmax": 171,
     "cad": 79,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11700,7 +11984,7 @@
     "hr": 166,
     "hrmax": 176,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -11738,7 +12022,7 @@
     "hr": 166,
     "hrmax": 176,
     "cad": null,
-    "asof": "2026-12-14 (Strava)"
+    "asof": "2026-12-21 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -11754,15 +12038,3653 @@
    "added": "2026-12-14",
    "strava_name": "Heider lange Runde",
    "sport": "run"
+  },
+  {
+   "id": 42646901,
+   "name": "Heimsprint",
+   "place": "Brühl",
+   "status": "attempted",
+   "km": 0.5,
+   "gain_m": 19,
+   "grade_pct": 3.8,
+   "elev_lo": 72,
+   "elev_hi": 91,
+   "elev_diff": 19,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 68,
+    "date": "2026-12-17",
+    "activity": "21379212316",
+    "efforts": 8,
+    "w": 336,
+    "hr": 169,
+    "hrmax": 181,
+    "cad": 100,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.841828,
+     50.841953,
+     50.84207,
+     50.842193,
+     50.842327,
+     50.84245,
+     50.842564,
+     50.842679,
+     50.842791,
+     50.842894,
+     50.843026,
+     50.843088,
+     50.843086,
+     50.843079,
+     50.84307,
+     50.843073,
+     50.843083,
+     50.843081,
+     50.843072,
+     50.84306,
+     50.843047,
+     50.843151,
+     50.843345,
+     50.843555,
+     50.843713
+    ],
+    "lon": [
+     6.899677,
+     6.89945,
+     6.899215,
+     6.898974,
+     6.898735,
+     6.898488,
+     6.898251,
+     6.898016,
+     6.897802,
+     6.897595,
+     6.897346,
+     6.897117,
+     6.896777,
+     6.896521,
+     6.896176,
+     6.895945,
+     6.895621,
+     6.895275,
+     6.89502,
+     6.894763,
+     6.894451,
+     6.894287,
+     6.894268,
+     6.894244,
+     6.894232
+    ],
+    "km": 0.499,
+    "src_start_utc": 1791477792.0,
+    "method": "cut from the ride at Strava's effort window (activity 20504829655, 2026-10-08T18:43:12, 86 s; fit 0.020), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": null,
+     "source": "Strava page",
+     "private": true
+    }
+   ],
+   "added": "2026-12-17",
+   "strava_name": "Heimsprint",
+   "sport": "ride",
+   "private": true
+  },
+  {
+   "id": 42647069,
+   "name": "Rösberg down (full)",
+   "place": "Bornheim",
+   "status": "ridden",
+   "km": 1.24,
+   "gain_m": 0,
+   "grade_pct": -5.8,
+   "elev_lo": 85,
+   "elev_hi": 157,
+   "elev_diff": 72,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 88,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 4,
+    "w": 223,
+    "hr": 154,
+    "hrmax": 169,
+    "cad": 93,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.766502,
+     50.766857,
+     50.767168,
+     50.76745,
+     50.767709,
+     50.767958,
+     50.767954,
+     50.767789,
+     50.767657,
+     50.767737,
+     50.767983,
+     50.7683,
+     50.768564,
+     50.768858,
+     50.769264,
+     50.769567,
+     50.769877,
+     50.770287,
+     50.770579,
+     50.770951,
+     50.771371,
+     50.771689,
+     50.772056,
+     50.772347,
+     50.772687
+    ],
+    "lon": [
+     6.918083,
+     6.918663,
+     6.919162,
+     6.919773,
+     6.920397,
+     6.920983,
+     6.921777,
+     6.922368,
+     6.92314,
+     6.923916,
+     6.924508,
+     6.925151,
+     6.925653,
+     6.92614,
+     6.926789,
+     6.927275,
+     6.927719,
+     6.928225,
+     6.928573,
+     6.929017,
+     6.929584,
+     6.930026,
+     6.930573,
+     6.930984,
+     6.931468
+    ],
+    "km": 1.247,
+    "src_start_utc": 1795275424.0,
+    "method": "cut from the ride at Strava's effort window (activity 21072998634, 2026-11-21T16:37:04, 99 s; fit 0.009), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": null,
+     "source": "Strava page",
+     "private": true
+    }
+   ],
+   "added": "2026-12-17",
+   "strava_name": "Rösberg down full",
+   "sport": "ride",
+   "private": true
+  },
+  {
+   "id": 42647129,
+   "name": "Rapid",
+   "place": "Bornheim",
+   "status": "attempted",
+   "km": 0.6,
+   "gain_m": 0,
+   "grade_pct": -6.6,
+   "elev_lo": 102,
+   "elev_hi": 142,
+   "elev_diff": 40,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 40,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 4,
+    "w": 317,
+    "hr": 152,
+    "hrmax": 166,
+    "cad": 100,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.767709,
+     50.76785,
+     50.767958,
+     50.768011,
+     50.767954,
+     50.767875,
+     50.767789,
+     50.767721,
+     50.767657,
+     50.767657,
+     50.7677,
+     50.767786,
+     50.767912,
+     50.768057,
+     50.768218,
+     50.7683,
+     50.768472,
+     50.76866,
+     50.768758,
+     50.768959,
+     50.769062,
+     50.769264,
+     50.769365,
+     50.769567,
+     50.769668
+    ],
+    "lon": [
+     6.920397,
+     6.920681,
+     6.920983,
+     6.921464,
+     6.921777,
+     6.922077,
+     6.922368,
+     6.922675,
+     6.92314,
+     6.923448,
+     6.923761,
+     6.924062,
+     6.924359,
+     6.924667,
+     6.924988,
+     6.925151,
+     6.925488,
+     6.925816,
+     6.925977,
+     6.926302,
+     6.926464,
+     6.926789,
+     6.926951,
+     6.927275,
+     6.92743
+    ],
+    "km": 0.594,
+    "src_start_utc": 1795275442.0,
+    "method": "cut from the ride at Strava's effort window (activity 21072998634, 2026-11-21T16:37:22, 45 s; fit 0.040), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": null,
+     "source": "Strava page",
+     "private": true
+    }
+   ],
+   "added": "2026-12-17",
+   "strava_name": "rapid",
+   "sport": "ride",
+   "private": true
+  },
+  {
+   "id": 42650338,
+   "name": "Mit Wumms in die Innenstadt",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 1.0,
+   "gain_m": 0,
+   "grade_pct": -1.8,
+   "elev_lo": 67,
+   "elev_hi": 85,
+   "elev_diff": 18,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 109,
+    "date": "2026-12-05",
+    "activity": "21239831286",
+    "efforts": 7,
+    "w": 166,
+    "hr": 150,
+    "hrmax": 167,
+    "cad": 85,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.816087,
+     50.81643,
+     50.81671,
+     50.816998,
+     50.817293,
+     50.817594,
+     50.817902,
+     50.818147,
+     50.818415,
+     50.818765,
+     50.819012,
+     50.819343,
+     50.81966,
+     50.819967,
+     50.820244,
+     50.820555,
+     50.820853,
+     50.821144,
+     50.821498,
+     50.821823,
+     50.822103,
+     50.82244,
+     50.82271,
+     50.823022,
+     50.823338
+    ],
+    "lon": [
+     6.890173,
+     6.89054,
+     6.890886,
+     6.891277,
+     6.891683,
+     6.892099,
+     6.892538,
+     6.892883,
+     6.893207,
+     6.893657,
+     6.893982,
+     6.894375,
+     6.894746,
+     6.895075,
+     6.895376,
+     6.895729,
+     6.896047,
+     6.89635,
+     6.896712,
+     6.897056,
+     6.897353,
+     6.897702,
+     6.898019,
+     6.898332,
+     6.898653
+    ],
+    "km": 1.006,
+    "src_start_utc": 1796485937.0,
+    "method": "cut from the ride at Strava's effort window (activity 21239831286, 2026-12-05T16:52:17, 109 s; fit 0.009), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-17",
+     "rank": null,
+     "tied": false,
+     "athletes": null,
+     "source": "Strava page",
+     "private": true
+    }
+   ],
+   "added": "2026-12-17",
+   "strava_name": "Mit Wumms in die Innenstadt",
+   "sport": "ride",
+   "private": true
+  },
+  {
+   "id": 42652802,
+   "name": "Schlosspark extended loop",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 1.6,
+   "gain_m": 2,
+   "grade_pct": 0.0,
+   "elev_lo": 64,
+   "elev_hi": 66,
+   "elev_diff": 2,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 562,
+    "date": "2026-12-18",
+    "activity": "21389309181",
+    "efforts": 4,
+    "w": null,
+    "hr": 156,
+    "hrmax": 173,
+    "cad": null,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "private: Pat's 1.6 km Schlosspark loop with the castle part (komoot 3429059252, 1.675 km there; GPS lap 1.61 km), no public leaderboard",
+   "ref": null,
+   "ranks": [
+    {
+     "asof": "2026-12-18",
+     "rank": null,
+     "tied": false,
+     "athletes": null,
+     "source": "Strava page",
+     "private": true
+    }
+   ],
+   "added": "2026-12-18",
+   "strava_name": "Schlosspark extended loop",
+   "sport": "run",
+   "private": true
+  },
+  {
+   "id": 26506033,
+   "name": "Bleibtreu -> Liblar",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 4.8,
+   "gain_m": 21,
+   "grade_pct": -0.4,
+   "elev_lo": 99,
+   "elev_hi": 124,
+   "elev_diff": 25,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 650,
+    "date": "2026-09-20",
+    "activity": "20256580462",
+    "efforts": 7,
+    "w": 148,
+    "hr": 149,
+    "hrmax": 167,
+    "cad": 79,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.838835,
+     50.837372,
+     50.836208,
+     50.83508,
+     50.83401,
+     50.833051,
+     50.832179,
+     50.83129,
+     50.830414,
+     50.829517,
+     50.828625,
+     50.827738,
+     50.826874,
+     50.826018,
+     50.825187,
+     50.824339,
+     50.823456,
+     50.822599,
+     50.821681,
+     50.820687,
+     50.819519,
+     50.818113,
+     50.816732,
+     50.81536,
+     50.814023
+    ],
+    "lon": [
+     6.868783,
+     6.867058,
+     6.864954,
+     6.86263,
+     6.8604,
+     6.857937,
+     6.855515,
+     6.853032,
+     6.850604,
+     6.848067,
+     6.845565,
+     6.843087,
+     6.840634,
+     6.838158,
+     6.835643,
+     6.833204,
+     6.83068,
+     6.828198,
+     6.8258,
+     6.823402,
+     6.821298,
+     6.819537,
+     6.81775,
+     6.815773,
+     6.814052
+    ],
+    "km": 4.804,
+    "src_start_utc": 1789906449.0,
+    "method": "cut from the ride at Strava's effort window (activity 20256580462, 2026-09-20T14:14:09, 650 s; fit 0.001), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1485,
+     "tied": false,
+     "athletes": 2280,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Bleibtreu-Liblar",
+   "sport": "ride"
+  },
+  {
+   "id": 9364480,
+   "name": "Bleibtreu -> Liblarer (B265)",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 2.22,
+   "gain_m": 8,
+   "grade_pct": -0.5,
+   "elev_lo": 105,
+   "elev_hi": 124,
+   "elev_diff": 19,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 246,
+    "date": "2026-09-05",
+    "activity": "20051436964",
+    "efforts": 12,
+    "w": 171,
+    "hr": 169,
+    "hrmax": 173,
+    "cad": 79,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "Strava title 'Bleibtreu-->Liblarer 256'; 265 for the Bundesstraße [Pat 20 Dec]",
+   "ref": {
+    "lat": [
+     50.836871,
+     50.836339,
+     50.835847,
+     50.835327,
+     50.834806,
+     50.834295,
+     50.833814,
+     50.833383,
+     50.833003,
+     50.832558,
+     50.832153,
+     50.83174,
+     50.831334,
+     50.830926,
+     50.830515,
+     50.830111,
+     50.829705,
+     50.829287,
+     50.828908,
+     50.828504,
+     50.82809,
+     50.827679,
+     50.827295,
+     50.826885,
+     50.82651
+    ],
+    "lon": [
+     6.866271,
+     6.86523,
+     6.864205,
+     6.863145,
+     6.862042,
+     6.860989,
+     6.859953,
+     6.858831,
+     6.857767,
+     6.856608,
+     6.855445,
+     6.85428,
+     6.853131,
+     6.851994,
+     6.850858,
+     6.849708,
+     6.848559,
+     6.847404,
+     6.84635,
+     6.845198,
+     6.844019,
+     6.842836,
+     6.841776,
+     6.84058,
+     6.839486
+    ],
+    "km": 2.216,
+    "src_start_utc": 1788630522.0,
+    "method": "cut from the ride at Strava's effort window (activity 20051436964, 2026-09-05T19:48:42, 246 s; fit 0.002), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1365,
+     "tied": false,
+     "athletes": 3975,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Bleibtreu-->Liblarer 256",
+   "sport": "ride"
+  },
+  {
+   "id": 14573628,
+   "name": "Sprint zur Seestraße",
+   "place": "Erftstadt",
+   "status": "attempted",
+   "km": 1.23,
+   "gain_m": 15,
+   "grade_pct": 1.1,
+   "elev_lo": 27,
+   "elev_hi": 42,
+   "elev_diff": 15,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 151,
+    "date": "2026-09-12",
+    "activity": "20147601893",
+    "efforts": 10,
+    "w": 221,
+    "hr": 168,
+    "hrmax": 179,
+    "cad": 85,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.825714,
+     50.825463,
+     50.825243,
+     50.82502,
+     50.824787,
+     50.824556,
+     50.824359,
+     50.824126,
+     50.823894,
+     50.823699,
+     50.823466,
+     50.823242,
+     50.82302,
+     50.822807,
+     50.822583,
+     50.822336,
+     50.82212,
+     50.821892,
+     50.821631,
+     50.821368,
+     50.821102,
+     50.820882,
+     50.820613,
+     50.82037,
+     50.820087
+    ],
+    "lon": [
+     6.83712,
+     6.836435,
+     6.835801,
+     6.835151,
+     6.834486,
+     6.833819,
+     6.833269,
+     6.832599,
+     6.83192,
+     6.831351,
+     6.830692,
+     6.830054,
+     6.829416,
+     6.828794,
+     6.828157,
+     6.827442,
+     6.826851,
+     6.826279,
+     6.825638,
+     6.825012,
+     6.824379,
+     6.82384,
+     6.823152,
+     6.822594,
+     6.822062
+    ],
+    "km": 1.234,
+    "src_start_utc": 1789226714.0,
+    "method": "cut from the ride at Strava's effort window (activity 20147601893, 2026-09-12T17:25:14, 151 s; fit 0.006), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1657,
+     "tied": false,
+     "athletes": 7929,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Sprint zur Seestraße",
+   "sport": "ride"
+  },
+  {
+   "id": 14702214,
+   "name": "Sprint Seestraße kurz",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 0.56,
+   "gain_m": 0,
+   "grade_pct": 2.2,
+   "elev_lo": 94,
+   "elev_hi": 107,
+   "elev_diff": 13,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 74,
+    "date": "2026-09-12",
+    "activity": "20147601893",
+    "efforts": 10,
+    "w": 227,
+    "hr": 176,
+    "hrmax": 179,
+    "cad": 86,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.822336,
+     50.822229,
+     50.82212,
+     50.822003,
+     50.821892,
+     50.821777,
+     50.821667,
+     50.821558,
+     50.821444,
+     50.821294,
+     50.821179,
+     50.821066,
+     50.820954,
+     50.820846,
+     50.820738,
+     50.820643,
+     50.820513,
+     50.820406,
+     50.820257,
+     50.820132,
+     50.819992,
+     50.819835,
+     50.819667,
+     50.81949,
+     50.819362
+    ],
+    "lon": [
+     6.827442,
+     6.827145,
+     6.826851,
+     6.826566,
+     6.826279,
+     6.826001,
+     6.825727,
+     6.825454,
+     6.825189,
+     6.824831,
+     6.824559,
+     6.824288,
+     6.824014,
+     6.823757,
+     6.823513,
+     6.823242,
+     6.822919,
+     6.822673,
+     6.822361,
+     6.82213,
+     6.821921,
+     6.821714,
+     6.8215,
+     6.821265,
+     6.821103
+    ],
+    "km": 0.56,
+    "src_start_utc": 1789226804.0,
+    "method": "cut from the ride at Strava's effort window (activity 20147601893, 2026-09-12T17:26:44, 74 s; fit 0.002), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1249,
+     "tied": false,
+     "athletes": 7962,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Sprint Seestraße kurz",
+   "sport": "ride"
+  },
+  {
+   "id": 16173674,
+   "name": "Autobahnbrücke ballern",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 0.67,
+   "gain_m": 8,
+   "grade_pct": 0.4,
+   "elev_lo": 97,
+   "elev_hi": 105,
+   "elev_diff": 8,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 104,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 2,
+    "w": 130,
+    "hr": 138,
+    "hrmax": 149,
+    "cad": 83,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.812397,
+     50.812206,
+     50.812078,
+     50.811937,
+     50.811765,
+     50.81163,
+     50.811505,
+     50.811353,
+     50.811218,
+     50.811066,
+     50.810909,
+     50.810764,
+     50.810605,
+     50.810433,
+     50.810243,
+     50.810104,
+     50.809922,
+     50.809785,
+     50.809673,
+     50.80951,
+     50.809423,
+     50.809289,
+     50.809157,
+     50.809037,
+     50.808934
+    ],
+    "lon": [
+     6.794496,
+     6.794151,
+     6.793829,
+     6.793528,
+     6.793169,
+     6.792885,
+     6.792588,
+     6.792194,
+     6.791892,
+     6.79157,
+     6.79126,
+     6.790971,
+     6.790681,
+     6.79038,
+     6.790046,
+     6.789799,
+     6.78944,
+     6.789097,
+     6.788809,
+     6.788373,
+     6.78814,
+     6.78778,
+     6.787425,
+     6.787083,
+     6.786766
+    ],
+    "km": 0.67,
+    "src_start_utc": 1797775253.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:00:53, 104 s; fit 0.011), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 2546,
+     "tied": false,
+     "athletes": 3623,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Autobahnbrücke ballern",
+   "sport": "ride"
+  },
+  {
+   "id": 10330945,
+   "name": "Lange Linkskurve",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 1.32,
+   "gain_m": 6,
+   "grade_pct": -0.1,
+   "elev_lo": 103,
+   "elev_hi": 106,
+   "elev_diff": 3,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 181,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 3,
+    "w": 119,
+    "hr": 133,
+    "hrmax": 139,
+    "cad": 78,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.809262,
+     50.809746,
+     50.810147,
+     50.810566,
+     50.811039,
+     50.811457,
+     50.811878,
+     50.812294,
+     50.812688,
+     50.81301,
+     50.813226,
+     50.81337,
+     50.813531,
+     50.813705,
+     50.813872,
+     50.814045,
+     50.814218,
+     50.814329,
+     50.814401,
+     50.814479,
+     50.814545,
+     50.814631,
+     50.8148,
+     50.814901,
+     50.815003
+    ],
+    "lon": [
+     6.785817,
+     6.785379,
+     6.785021,
+     6.784649,
+     6.784214,
+     6.783839,
+     6.783464,
+     6.783064,
+     6.782595,
+     6.782007,
+     6.781312,
+     6.780562,
+     6.779821,
+     6.779097,
+     6.778366,
+     6.777643,
+     6.776903,
+     6.776154,
+     6.775399,
+     6.774558,
+     6.773814,
+     6.773088,
+     6.772342,
+     6.771514,
+     6.770844
+    ],
+    "km": 1.321,
+    "src_start_utc": 1797775379.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:02:59, 181 s; fit 0.002), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1850,
+     "tied": false,
+     "athletes": 2603,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Laaaaaaaaaaange Linkskurve",
+   "sport": "ride"
+  },
+  {
+   "id": 12495136,
+   "name": "Burgsprint",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 0.58,
+   "gain_m": 0,
+   "grade_pct": -0.4,
+   "elev_lo": 91,
+   "elev_hi": 94,
+   "elev_diff": 3,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 77,
+    "date": "2026-10-31",
+    "activity": "20806574367",
+    "efforts": 3,
+    "w": 124,
+    "hr": 138,
+    "hrmax": 142,
+    "cad": 82,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.815499,
+     50.815744,
+     50.815933,
+     50.816189,
+     50.816392,
+     50.816587,
+     50.816862,
+     50.817077,
+     50.81728,
+     50.817488,
+     50.817689,
+     50.817958,
+     50.818168,
+     50.818372,
+     50.818581,
+     50.818787,
+     50.818987,
+     50.81926,
+     50.819471,
+     50.81968,
+     50.819888,
+     50.820095,
+     50.820304,
+     50.820517,
+     50.820727
+    ],
+    "lon": [
+     6.765943,
+     6.765855,
+     6.765804,
+     6.765732,
+     6.765681,
+     6.765639,
+     6.765596,
+     6.765573,
+     6.765554,
+     6.765561,
+     6.765555,
+     6.765529,
+     6.765507,
+     6.765473,
+     6.765443,
+     6.765408,
+     6.765384,
+     6.765352,
+     6.765321,
+     6.765289,
+     6.765258,
+     6.765231,
+     6.765199,
+     6.765192,
+     6.765131
+    ],
+    "km": 0.586,
+    "src_start_utc": 1793455498.0,
+    "method": "cut from the ride at Strava's effort window (activity 20806574367, 2026-10-31T15:04:58, 77 s; fit 0.017), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 4446,
+     "tied": false,
+     "athletes": 5542,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Burgsprint",
+   "sport": "ride"
+  },
+  {
+   "id": 39947834,
+   "name": "Keine Ausreden",
+   "place": "Erftstadt",
+   "status": "attempted",
+   "km": 1.23,
+   "gain_m": 0,
+   "grade_pct": 0.1,
+   "elev_lo": 88,
+   "elev_hi": 89,
+   "elev_diff": 1,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 120,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 3,
+    "w": 260,
+    "hr": 171,
+    "hrmax": 179,
+    "cad": 97,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.839492,
+     50.839919,
+     50.840306,
+     50.840639,
+     50.840904,
+     50.841176,
+     50.841457,
+     50.841758,
+     50.842069,
+     50.84236,
+     50.842646,
+     50.842937,
+     50.843218,
+     50.843508,
+     50.843798,
+     50.84409,
+     50.844328,
+     50.844624,
+     50.84492,
+     50.845217,
+     50.845458,
+     50.845752,
+     50.846054,
+     50.846366,
+     50.846619
+    ],
+    "lon": [
+     6.737342,
+     6.737046,
+     6.736609,
+     6.735995,
+     6.735453,
+     6.734914,
+     6.734357,
+     6.733821,
+     6.73327,
+     6.732681,
+     6.732095,
+     6.731516,
+     6.730933,
+     6.730363,
+     6.729782,
+     6.729197,
+     6.728723,
+     6.728128,
+     6.727528,
+     6.726932,
+     6.726449,
+     6.725845,
+     6.725253,
+     6.724689,
+     6.724216
+    ],
+    "km": 1.226,
+    "src_start_utc": 1797776540.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:22:20, 120 s; fit 0.006), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 503,
+     "tied": false,
+     "athletes": 4929,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Keine Ausreden",
+   "sport": "ride"
+  },
+  {
+   "id": 9759563,
+   "name": "Ausnahmsweise Radweg",
+   "place": "Erftstadt",
+   "status": "attempted",
+   "km": 1.72,
+   "gain_m": 3,
+   "grade_pct": -0.1,
+   "elev_lo": 85,
+   "elev_hi": 89,
+   "elev_diff": 3,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 166,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 3,
+    "w": 257,
+    "hr": 178,
+    "hrmax": 183,
+    "cad": 99,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.842006,
+     50.842418,
+     50.84282,
+     50.843218,
+     50.843624,
+     50.844032,
+     50.844443,
+     50.844804,
+     50.845217,
+     50.845633,
+     50.846054,
+     50.846428,
+     50.846852,
+     50.847245,
+     50.847652,
+     50.848004,
+     50.848415,
+     50.848816,
+     50.849215,
+     50.849605,
+     50.850048,
+     50.850426,
+     50.850816,
+     50.851204,
+     50.851604
+    ],
+    "lon": [
+     6.73338,
+     6.732562,
+     6.731746,
+     6.730933,
+     6.730132,
+     6.729314,
+     6.728484,
+     6.727771,
+     6.726932,
+     6.726087,
+     6.725253,
+     6.72457,
+     6.723742,
+     6.722917,
+     6.72207,
+     6.721359,
+     6.720544,
+     6.719732,
+     6.718935,
+     6.718157,
+     6.717279,
+     6.716503,
+     6.715732,
+     6.714951,
+     6.714176
+    ],
+    "km": 1.724,
+    "src_start_utc": 1797776582.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:23:02, 166 s; fit 0.003), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 727,
+     "tied": false,
+     "athletes": 4712,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Ausnahmsweise Radweg",
+   "sport": "ride"
+  },
+  {
+   "id": 15999316,
+   "name": "Von Kerpen querfeldein",
+   "place": "Kerpen",
+   "status": "ridden",
+   "km": 1.09,
+   "gain_m": 2,
+   "grade_pct": -0.3,
+   "elev_lo": 194,
+   "elev_hi": 199,
+   "elev_diff": 5,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 163,
+    "date": "2026-11-01",
+    "activity": "20818987898",
+    "efforts": 2,
+    "w": 128,
+    "hr": 113,
+    "hrmax": 151,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.860989,
+     50.860829,
+     50.860653,
+     50.860495,
+     50.860345,
+     50.860182,
+     50.860053,
+     50.860011,
+     50.859988,
+     50.859966,
+     50.859939,
+     50.859913,
+     50.859881,
+     50.859863,
+     50.859831,
+     50.859802,
+     50.859764,
+     50.85972,
+     50.859674,
+     50.859632,
+     50.859577,
+     50.859542,
+     50.859498,
+     50.859452,
+     50.859407
+    ],
+    "lon": [
+     6.699061,
+     6.69845,
+     6.697834,
+     6.697259,
+     6.696669,
+     6.696081,
+     6.695387,
+     6.694732,
+     6.69412,
+     6.693503,
+     6.692811,
+     6.692195,
+     6.691568,
+     6.690937,
+     6.690225,
+     6.689599,
+     6.688995,
+     6.688321,
+     6.687648,
+     6.687055,
+     6.686325,
+     6.685769,
+     6.685074,
+     6.684425,
+     6.683851
+    ],
+    "km": 1.095,
+    "src_start_utc": 1793540448.0,
+    "method": "cut from the ride at Strava's effort window (activity 20818987898, 2026-11-01T14:40:48, 163 s; fit 0.006), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 195,
+     "tied": false,
+     "athletes": 256,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "von Kerpen querfeldein",
+   "sport": "ride"
+  },
+  {
+   "id": 41683085,
+   "name": "Bastis Amateure",
+   "place": "Kerpen",
+   "status": "attempted",
+   "km": 1.76,
+   "gain_m": 6,
+   "grade_pct": 0.4,
+   "elev_lo": 99,
+   "elev_hi": 105,
+   "elev_diff": 6,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 217,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 3,
+    "w": 213,
+    "hr": 176,
+    "hrmax": 178,
+    "cad": 91,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.851548,
+     50.850836,
+     50.850153,
+     50.849495,
+     50.848843,
+     50.848183,
+     50.847522,
+     50.846865,
+     50.846216,
+     50.845575,
+     50.844884,
+     50.844189,
+     50.843526,
+     50.842921,
+     50.842222,
+     50.841535,
+     50.840885,
+     50.840246,
+     50.839591,
+     50.83909,
+     50.838667,
+     50.838041,
+     50.837343,
+     50.83672,
+     50.836095
+    ],
+    "lon": [
+     6.684266,
+     6.684283,
+     6.68429,
+     6.6843,
+     6.684324,
+     6.684335,
+     6.684344,
+     6.684364,
+     6.684367,
+     6.684372,
+     6.684381,
+     6.684388,
+     6.68441,
+     6.684419,
+     6.684432,
+     6.684437,
+     6.684457,
+     6.684471,
+     6.68448,
+     6.685183,
+     6.685941,
+     6.686187,
+     6.686409,
+     6.686604,
+     6.686788
+    ],
+    "km": 1.771,
+    "src_start_utc": 1797777254.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:34:14, 217 s; fit 0.007), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 343,
+     "tied": false,
+     "athletes": 986,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Bastis Amateure",
+   "sport": "ride"
+  },
+  {
+   "id": 33366290,
+   "name": "Nordwind Gerade",
+   "place": "Kerpen",
+   "status": "ridden",
+   "km": 11.06,
+   "gain_m": 55,
+   "grade_pct": 0.5,
+   "elev_lo": 84,
+   "elev_hi": 136,
+   "elev_diff": 53,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 1711,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 1,
+    "w": 164,
+    "hr": 161,
+    "hrmax": 188,
+    "cad": 72,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.850303,
+     50.846146,
+     50.841991,
+     50.838251,
+     50.834376,
+     50.830332,
+     50.826304,
+     50.822228,
+     50.818173,
+     50.81414,
+     50.81004,
+     50.805909,
+     50.801767,
+     50.797822,
+     50.793931,
+     50.789975,
+     50.785971,
+     50.781983,
+     50.778014,
+     50.774058,
+     50.770094,
+     50.766072,
+     50.763387,
+     50.760963,
+     50.758374
+    ],
+    "lon": [
+     6.684285,
+     6.684369,
+     6.684435,
+     6.686117,
+     6.687773,
+     6.689454,
+     6.691043,
+     6.691391,
+     6.690034,
+     6.68864,
+     6.688167,
+     6.688196,
+     6.688427,
+     6.690539,
+     6.692658,
+     6.694598,
+     6.696238,
+     6.698048,
+     6.699857,
+     6.701663,
+     6.703465,
+     6.70488,
+     6.708322,
+     6.71361,
+     6.718953
+    ],
+    "km": 11.047,
+    "src_start_utc": 1797777270.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:34:30, 1711 s; fit 0.002), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 151,
+     "tied": false,
+     "athletes": 161,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Nordwind Gerade",
+   "sport": "ride"
+  },
+  {
+   "id": 22940897,
+   "name": "Airport Nörvenich Nord -> Süd",
+   "place": "Kerpen",
+   "status": "attempted",
+   "km": 2.87,
+   "gain_m": 14,
+   "grade_pct": 0.5,
+   "elev_lo": 90,
+   "elev_hi": 103,
+   "elev_diff": 14,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 358,
+    "date": "2026-11-01",
+    "activity": "20818987898",
+    "efforts": 3,
+    "w": 172,
+    "hr": 169,
+    "hrmax": 175,
+    "cad": 88,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.849568,
+     50.848471,
+     50.847352,
+     50.846322,
+     50.845244,
+     50.844182,
+     50.843048,
+     50.842006,
+     50.840901,
+     50.839847,
+     50.839018,
+     50.838116,
+     50.837029,
+     50.83596,
+     50.834983,
+     50.833974,
+     50.832947,
+     50.831936,
+     50.830919,
+     50.829822,
+     50.828781,
+     50.827746,
+     50.826702,
+     50.825645,
+     50.824625
+    ],
+    "lon": [
+     6.684299,
+     6.684332,
+     6.684352,
+     6.684358,
+     6.684366,
+     6.684387,
+     6.684425,
+     6.684434,
+     6.684458,
+     6.684474,
+     6.685322,
+     6.686165,
+     6.686495,
+     6.686842,
+     6.687393,
+     6.687934,
+     6.688358,
+     6.688783,
+     6.689218,
+     6.689656,
+     6.690095,
+     6.690519,
+     6.690912,
+     6.691227,
+     6.691432
+    ],
+    "km": 2.876,
+    "src_start_utc": 1793540945.0,
+    "method": "cut from the ride at Strava's effort window (activity 20818987898, 2026-11-01T14:49:05, 358 s; fit 0.002), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1095,
+     "tied": false,
+     "athletes": 1919,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Airport Nörvenich Nord - Süd",
+   "sport": "ride"
+  },
+  {
+   "id": 6220490,
+   "name": "K54 -> Pingsheim",
+   "place": "Nörvenich",
+   "status": "attempted",
+   "km": 2.27,
+   "gain_m": 15,
+   "grade_pct": 0.6,
+   "elev_lo": 104,
+   "elev_hi": 118,
+   "elev_diff": 15,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 286,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 3,
+    "w": 216,
+    "hr": 178,
+    "hrmax": 180,
+    "cad": 88,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.823274,
+     50.82238,
+     50.821546,
+     50.82066,
+     50.819803,
+     50.819013,
+     50.818173,
+     50.81733,
+     50.816479,
+     50.815627,
+     50.814777,
+     50.813918,
+     50.813052,
+     50.812254,
+     50.811395,
+     50.810465,
+     50.809615,
+     50.808772,
+     50.807929,
+     50.807022,
+     50.80619,
+     50.805329,
+     50.804452,
+     50.803555,
+     50.80276
+    ],
+    "lon": [
+     6.691451,
+     6.691413,
+     6.691235,
+     6.690978,
+     6.690668,
+     6.690367,
+     6.690034,
+     6.689696,
+     6.689379,
+     6.68909,
+     6.68883,
+     6.688606,
+     6.688458,
+     6.688336,
+     6.688237,
+     6.688178,
+     6.688158,
+     6.688151,
+     6.688165,
+     6.68818,
+     6.688188,
+     6.688207,
+     6.688221,
+     6.688228,
+     6.688188
+    ],
+    "km": 2.307,
+    "src_start_utc": 1797777659.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:40:59, 286 s; fit 0.016), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 2322,
+     "tied": false,
+     "athletes": 3986,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "K54 (to Pingsheim) ∞ T",
+   "sport": "ride"
+  },
+  {
+   "id": 4271770,
+   "name": "Wissersheim -> Erp (L51)",
+   "place": "Nörvenich",
+   "status": "attempted",
+   "km": 6.52,
+   "gain_m": 37,
+   "grade_pct": 0.5,
+   "elev_lo": 104,
+   "elev_hi": 136,
+   "elev_diff": 32,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 790,
+    "date": "2026-11-01",
+    "activity": "20818987898",
+    "efforts": 3,
+    "w": 181,
+    "hr": 172,
+    "hrmax": 177,
+    "cad": 85,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.822978,
+     50.820499,
+     50.818126,
+     50.815777,
+     50.81341,
+     50.810945,
+     50.808504,
+     50.806076,
+     50.803627,
+     50.801219,
+     50.7989,
+     50.796561,
+     50.79427,
+     50.791929,
+     50.789627,
+     50.787262,
+     50.784868,
+     50.78256,
+     50.78017,
+     50.777841,
+     50.775509,
+     50.773122,
+     50.770827,
+     50.768406,
+     50.766085
+    ],
+    "lon": [
+     6.691484,
+     6.69094,
+     6.690013,
+     6.689144,
+     6.688506,
+     6.688206,
+     6.68815,
+     6.688196,
+     6.688238,
+     6.688735,
+     6.689966,
+     6.691252,
+     6.692484,
+     6.693744,
+     6.69474,
+     6.695698,
+     6.696739,
+     6.69779,
+     6.698886,
+     6.699944,
+     6.701005,
+     6.702093,
+     6.703139,
+     6.704244,
+     6.704916
+    ],
+    "km": 6.527,
+    "src_start_utc": 1793541327.0,
+    "method": "cut from the ride at Strava's effort window (activity 20818987898, 2026-11-01T14:55:27, 790 s; fit 0.001), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 823,
+     "tied": false,
+     "athletes": 1394,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Wissersheim-Erp L51",
+   "sport": "ride"
+  },
+  {
+   "id": 39157417,
+   "name": "Wissersheim Sprint",
+   "place": "Nörvenich",
+   "status": "attempted",
+   "km": 0.88,
+   "gain_m": 0,
+   "grade_pct": -1.0,
+   "elev_lo": 96,
+   "elev_hi": 106,
+   "elev_diff": 10,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 108,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 3,
+    "w": 216,
+    "hr": 178,
+    "hrmax": 179,
+    "cad": 89,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.822975,
+     50.822605,
+     50.822305,
+     50.821924,
+     50.821622,
+     50.821319,
+     50.82095,
+     50.82066,
+     50.820299,
+     50.820014,
+     50.81966,
+     50.819373,
+     50.819013,
+     50.818734,
+     50.818385,
+     50.818103,
+     50.817747,
+     50.8174,
+     50.817119,
+     50.816762,
+     50.816479,
+     50.816121,
+     50.815838,
+     50.815485,
+     50.815205
+    ],
+    "lon": [
+     6.691469,
+     6.691441,
+     6.6914,
+     6.691331,
+     6.691256,
+     6.691173,
+     6.691062,
+     6.690978,
+     6.690852,
+     6.690753,
+     6.690617,
+     6.690509,
+     6.690367,
+     6.690254,
+     6.690121,
+     6.690005,
+     6.68987,
+     6.689724,
+     6.689633,
+     6.689496,
+     6.689379,
+     6.689257,
+     6.689162,
+     6.689051,
+     6.688951
+    ],
+    "km": 0.884,
+    "src_start_utc": 1797777663.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T15:41:03, 108 s; fit 0.006), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 2983,
+     "tied": false,
+     "athletes": 5734,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Wissersheim Sprint",
+   "sport": "ride"
+  },
+  {
+   "id": 15058598,
+   "name": "Jetzt geht's ab",
+   "place": "Nörvenich",
+   "status": "attempted",
+   "km": 4.2,
+   "gain_m": 17,
+   "grade_pct": 0.4,
+   "elev_lo": 119,
+   "elev_hi": 136,
+   "elev_diff": 17,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 497,
+    "date": "2026-11-01",
+    "activity": "20818987898",
+    "efforts": 3,
+    "w": 182,
+    "hr": 171,
+    "hrmax": 174,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.802558,
+     50.80102,
+     50.79953,
+     50.797996,
+     50.796561,
+     50.795054,
+     50.79356,
+     50.792072,
+     50.790539,
+     50.789015,
+     50.787488,
+     50.78602,
+     50.784507,
+     50.782938,
+     50.78144,
+     50.779941,
+     50.77845,
+     50.776912,
+     50.775354,
+     50.773881,
+     50.772372,
+     50.770827,
+     50.769364,
+     50.767822,
+     50.766319
+    ],
+    "lon": [
+     6.688212,
+     6.688841,
+     6.689648,
+     6.690466,
+     6.691252,
+     6.692058,
+     6.692863,
+     6.693669,
+     6.694373,
+     6.694984,
+     6.695601,
+     6.696225,
+     6.696907,
+     6.697622,
+     6.698302,
+     6.698988,
+     6.699665,
+     6.700363,
+     6.701072,
+     6.70175,
+     6.702429,
+     6.703139,
+     6.703804,
+     6.704512,
+     6.704897
+    ],
+    "km": 4.205,
+    "src_start_utc": 1793541617.0,
+    "method": "cut from the ride at Strava's effort window (activity 20818987898, 2026-11-01T15:00:17, 497 s; fit 0.002), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1069,
+     "tied": false,
+     "athletes": 1916,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Jetzt gehts ab",
+   "sport": "ride"
+  },
+  {
+   "id": 12105565,
+   "name": "L51 leaving Pingsheim",
+   "place": "Nörvenich",
+   "status": "attempted",
+   "km": 2.4,
+   "gain_m": 10,
+   "grade_pct": 0.4,
+   "elev_lo": 111,
+   "elev_hi": 121,
+   "elev_diff": 10,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 284,
+    "date": "2026-11-01",
+    "activity": "20818987898",
+    "efforts": 3,
+    "w": 181,
+    "hr": 171,
+    "hrmax": 173,
+    "cad": 85,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.799251,
+     50.798335,
+     50.797514,
+     50.796698,
+     50.795805,
+     50.794984,
+     50.794131,
+     50.793278,
+     50.792429,
+     50.791569,
+     50.790689,
+     50.789855,
+     50.788938,
+     50.788092,
+     50.78719,
+     50.786305,
+     50.78545,
+     50.784579,
+     50.78377,
+     50.782864,
+     50.782041,
+     50.781143,
+     50.780322,
+     50.779417,
+     50.778597
+    ],
+    "lon": [
+     6.689797,
+     6.690266,
+     6.690731,
+     6.691174,
+     6.691657,
+     6.692099,
+     6.692557,
+     6.693027,
+     6.693483,
+     6.693925,
+     6.694311,
+     6.694646,
+     6.695013,
+     6.695355,
+     6.695732,
+     6.696103,
+     6.696473,
+     6.696873,
+     6.697245,
+     6.697656,
+     6.698034,
+     6.698438,
+     6.698816,
+     6.699236,
+     6.699595
+    ],
+    "km": 2.401,
+    "src_start_utc": 1793541667.0,
+    "method": "cut from the ride at Strava's effort window (activity 20818987898, 2026-11-01T15:01:07, 284 s; fit 0.001), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1309,
+     "tied": false,
+     "athletes": 2270,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "L51 Leaving Pingsheim",
+   "sport": "ride"
+  },
+  {
+   "id": 28873816,
+   "name": "Cole Esses",
+   "place": "Weilerswist",
+   "status": "ridden",
+   "km": 0.36,
+   "gain_m": 3,
+   "grade_pct": 0.4,
+   "elev_lo": 121,
+   "elev_hi": 123,
+   "elev_diff": 3,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 40,
+    "date": "2026-09-20",
+    "activity": "20256580462",
+    "efforts": 5,
+    "w": 162,
+    "hr": 148,
+    "hrmax": 153,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.753034,
+     50.752954,
+     50.752921,
+     50.752934,
+     50.752895,
+     50.752834,
+     50.752696,
+     50.752605,
+     50.752566,
+     50.752484,
+     50.752445,
+     50.752403,
+     50.752327,
+     50.752284,
+     50.752232,
+     50.75218,
+     50.752156,
+     50.752105,
+     50.752089,
+     50.752109,
+     50.75208,
+     50.751988,
+     50.751879,
+     50.751791,
+     50.751757
+    ],
+    "lon": [
+     6.809507,
+     6.809752,
+     6.810019,
+     6.810148,
+     6.810397,
+     6.810484,
+     6.810629,
+     6.810865,
+     6.810994,
+     6.811256,
+     6.811391,
+     6.811527,
+     6.811798,
+     6.811931,
+     6.81216,
+     6.812398,
+     6.812514,
+     6.812734,
+     6.812956,
+     6.813169,
+     6.813374,
+     6.813542,
+     6.813688,
+     6.813864,
+     6.813965
+    ],
+    "km": 0.356,
+    "src_start_utc": 1789908891.0,
+    "method": "cut from the ride at Strava's effort window (activity 20256580462, 2026-09-20T14:54:51, 40 s; fit 0.016), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 712,
+     "tied": false,
+     "athletes": 2293,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Cole Esses",
+   "sport": "ride"
+  },
+  {
+   "id": 25532275,
+   "name": "Sprint nach Metternich",
+   "place": "Weilerswist",
+   "status": "attempted",
+   "km": 2.15,
+   "gain_m": 9,
+   "grade_pct": 0.1,
+   "elev_lo": 112,
+   "elev_hi": 121,
+   "elev_diff": 9,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 247,
+    "date": "2026-09-20",
+    "activity": "20256580462",
+    "efforts": 5,
+    "w": 151,
+    "hr": 146,
+    "hrmax": 157,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.748993,
+     50.748754,
+     50.748414,
+     50.748046,
+     50.747721,
+     50.747331,
+     50.746958,
+     50.746579,
+     50.746173,
+     50.745732,
+     50.745268,
+     50.744774,
+     50.744225,
+     50.743611,
+     50.742987,
+     50.742303,
+     50.741624,
+     50.740977,
+     50.740358,
+     50.739712,
+     50.739109,
+     50.738554,
+     50.737988,
+     50.737517,
+     50.737208
+    ],
+    "lon": [
+     6.858818,
+     6.860043,
+     6.86118,
+     6.862404,
+     6.863449,
+     6.864574,
+     6.865645,
+     6.866818,
+     6.867895,
+     6.868984,
+     6.870032,
+     6.870957,
+     6.871907,
+     6.872819,
+     6.873661,
+     6.874319,
+     6.874912,
+     6.875612,
+     6.876416,
+     6.87725,
+     6.878059,
+     6.878942,
+     6.879914,
+     6.880932,
+     6.882009
+    ],
+    "km": 2.15,
+    "src_start_utc": 1789909335.0,
+    "method": "cut from the ride at Strava's effort window (activity 20256580462, 2026-09-20T15:02:15, 247 s; fit 0.001), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1190,
+     "tied": false,
+     "athletes": 3234,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Sprint nach Metternich",
+   "sport": "ride"
+  },
+  {
+   "id": 3430704,
+   "name": "Rampe Metternich",
+   "place": "Weilerswist",
+   "status": "ridden",
+   "km": 1.2,
+   "gain_m": 29,
+   "grade_pct": 2.1,
+   "elev_lo": 123,
+   "elev_hi": 152,
+   "elev_diff": 29,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 225,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 1,
+    "w": 142,
+    "hr": 138,
+    "hrmax": 148,
+    "cad": 82,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.732062,
+     50.732385,
+     50.732646,
+     50.732971,
+     50.733272,
+     50.733574,
+     50.733963,
+     50.734325,
+     50.734733,
+     50.735178,
+     50.7356,
+     50.736037,
+     50.736481,
+     50.736946,
+     50.737391,
+     50.737842,
+     50.738268,
+     50.73872,
+     50.739149,
+     50.739593,
+     50.740062,
+     50.740492,
+     50.740946,
+     50.741407,
+     50.741823
+    ],
+    "lon": [
+     6.894334,
+     6.894938,
+     6.895444,
+     6.896041,
+     6.89655,
+     6.896981,
+     6.897446,
+     6.897784,
+     6.898079,
+     6.898324,
+     6.898489,
+     6.898583,
+     6.898611,
+     6.898579,
+     6.898495,
+     6.898367,
+     6.898234,
+     6.898089,
+     6.897966,
+     6.89783,
+     6.897701,
+     6.897619,
+     6.897571,
+     6.897584,
+     6.897638
+    ],
+    "km": 1.203,
+    "src_start_utc": 1797781379.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T16:42:59, 225 s; fit 0.003), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 4070,
+     "tied": false,
+     "athletes": 4733,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Rampe Metternich",
+   "sport": "ride"
+  },
+  {
+   "id": 11751377,
+   "name": "Metternich -> Rösberg (full)",
+   "place": "Weilerswist",
+   "status": "ridden",
+   "km": 3.99,
+   "gain_m": 53,
+   "grade_pct": 0.8,
+   "elev_lo": 123,
+   "elev_hi": 163,
+   "elev_diff": 40,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 634,
+    "date": "2026-12-20",
+    "activity": "21412084022",
+    "efforts": 1,
+    "w": 119,
+    "hr": 134,
+    "hrmax": 148,
+    "cad": 77,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.732316,
+     50.733272,
+     50.734454,
+     50.735822,
+     50.73727,
+     50.738674,
+     50.740116,
+     50.741528,
+     50.74296,
+     50.7443,
+     50.7455,
+     50.746738,
+     50.747851,
+     50.74923,
+     50.750667,
+     50.752112,
+     50.753533,
+     50.754947,
+     50.756375,
+     50.757542,
+     50.758723,
+     50.75999,
+     50.761247,
+     50.762589,
+     50.763541
+    ],
+    "lon": [
+     6.894799,
+     6.89655,
+     6.897885,
+     6.898544,
+     6.89853,
+     6.898105,
+     6.897691,
+     6.897597,
+     6.898031,
+     6.89899,
+     6.900209,
+     6.901503,
+     6.902828,
+     6.9037,
+     6.903831,
+     6.903833,
+     6.904058,
+     6.90455,
+     6.905116,
+     6.906329,
+     6.907639,
+     6.908778,
+     6.909852,
+     6.910772,
+     6.912477
+    ],
+    "km": 3.864,
+    "src_start_utc": 1797781386.0,
+    "method": "cut from the ride at Strava's effort window (activity 21412084022, 2026-12-20T16:43:06, 634 s; fit 0.033), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 3474,
+     "tied": false,
+     "athletes": 4451,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Metternich - Rösberg (full)",
+   "sport": "ride"
+  },
+  {
+   "id": 7936222,
+   "name": "Metternich -> Rösberg",
+   "place": "Weilerswist",
+   "status": "ridden",
+   "km": 2.78,
+   "gain_m": 7,
+   "grade_pct": 0.2,
+   "elev_lo": 119,
+   "elev_hi": 126,
+   "elev_diff": 7,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 371,
+    "date": "2026-11-21",
+    "activity": "21072998634",
+    "efforts": 4,
+    "w": 150,
+    "hr": 150,
+    "hrmax": 155,
+    "cad": 82,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.742438,
+     50.743438,
+     50.744405,
+     50.745263,
+     50.7461,
+     50.746953,
+     50.747804,
+     50.748709,
+     50.749705,
+     50.750774,
+     50.751846,
+     50.752821,
+     50.753847,
+     50.754891,
+     50.755915,
+     50.756834,
+     50.757671,
+     50.758478,
+     50.759401,
+     50.760311,
+     50.761235,
+     50.762156,
+     50.763013,
+     50.763618,
+     50.764306
+    ],
+    "lon": [
+     6.897812,
+     6.898308,
+     6.89908,
+     6.899958,
+     6.900827,
+     6.901748,
+     6.902779,
+     6.903481,
+     6.903795,
+     6.903829,
+     6.903837,
+     6.903872,
+     6.904164,
+     6.904532,
+     6.9049,
+     6.905459,
+     6.90652,
+     6.907417,
+     6.908262,
+     6.909078,
+     6.909858,
+     6.910412,
+     6.911336,
+     6.912675,
+     6.914003
+    ],
+    "km": 2.768,
+    "src_start_utc": 1795274999.0,
+    "method": "cut from the ride at Strava's effort window (activity 21072998634, 2026-11-21T16:29:59, 371 s; fit 0.006), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 4241,
+     "tied": false,
+     "athletes": 5095,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Metternich -> Rösberg",
+   "sport": "ride"
+  },
+  {
+   "id": 20803002,
+   "name": "Am Gestüt vorbei nach B.",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 1.01,
+   "gain_m": 0,
+   "grade_pct": 0.0,
+   "elev_lo": 98,
+   "elev_hi": 99,
+   "elev_diff": 1,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 114,
+    "date": "2026-09-08",
+    "activity": "20090462824",
+    "efforts": 3,
+    "w": 153,
+    "hr": 168,
+    "hrmax": 170,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.793003,
+     50.792821,
+     50.792652,
+     50.79248,
+     50.792301,
+     50.792119,
+     50.791976,
+     50.791803,
+     50.791622,
+     50.791475,
+     50.791297,
+     50.791118,
+     50.790941,
+     50.790763,
+     50.790634,
+     50.790514,
+     50.790389,
+     50.790298,
+     50.790211,
+     50.790125,
+     50.790058,
+     50.789971,
+     50.789908,
+     50.789826,
+     50.78976
+    ],
+    "lon": [
+     6.787033,
+     6.787605,
+     6.788128,
+     6.788676,
+     6.789236,
+     6.789793,
+     6.790238,
+     6.790815,
+     6.79139,
+     6.791839,
+     6.792404,
+     6.792964,
+     6.793522,
+     6.794055,
+     6.794502,
+     6.795105,
+     6.795719,
+     6.796205,
+     6.796837,
+     6.797476,
+     6.797995,
+     6.798627,
+     6.799134,
+     6.799763,
+     6.80027
+    ],
+    "km": 1.008,
+    "src_start_utc": 1788881135.0,
+    "method": "cut from the ride at Strava's effort window (activity 20090462824, 2026-09-08T17:25:35, 114 s; fit 0.010), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 679,
+     "tied": false,
+     "athletes": 2000,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Am Gestüt vorbei nach B.",
+   "sport": "ride"
+  },
+  {
+   "id": 4661905,
+   "name": "Bliesheim-A61",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 1.94,
+   "gain_m": 6,
+   "grade_pct": 0.3,
+   "elev_lo": 107,
+   "elev_hi": 112,
+   "elev_diff": 5,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 311,
+    "date": "2026-10-31",
+    "activity": "20806574367",
+    "efforts": 3,
+    "w": 121,
+    "hr": 143,
+    "hrmax": 147,
+    "cad": 81,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "Strava title 'Bliesheim-A61 follow the bus ;-)' [Pat 20 Dec: Bliesheim-A61 is sufficient]",
+   "ref": {
+    "lat": [
+     50.780047,
+     50.779537,
+     50.779105,
+     50.778632,
+     50.778217,
+     50.777752,
+     50.777264,
+     50.776833,
+     50.77638,
+     50.775901,
+     50.775423,
+     50.774902,
+     50.774352,
+     50.773824,
+     50.773329,
+     50.772778,
+     50.772233,
+     50.771687,
+     50.771059,
+     50.770415,
+     50.769702,
+     50.768966,
+     50.768243,
+     50.767531,
+     50.766824
+    ],
+    "lon": [
+     6.817748,
+     6.818676,
+     6.819559,
+     6.820458,
+     6.821328,
+     6.822242,
+     6.82315,
+     6.824033,
+     6.824909,
+     6.825868,
+     6.826693,
+     6.827474,
+     6.828311,
+     6.829091,
+     6.829835,
+     6.830662,
+     6.831467,
+     6.832141,
+     6.832749,
+     6.83319,
+     6.833505,
+     6.833667,
+     6.833671,
+     6.833524,
+     6.833329
+    ],
+    "km": 1.947,
+    "src_start_utc": 1793460873.0,
+    "method": "cut from the ride at Strava's effort window (activity 20806574367, 2026-10-31T16:34:33, 311 s; fit 0.005), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 3554,
+     "tied": false,
+     "athletes": 3764,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Bliesheim-A61 follow the bus ;-)",
+   "sport": "ride"
+  },
+  {
+   "id": 13872442,
+   "name": "Final S",
+   "place": "Weilerswist",
+   "status": "attempted",
+   "km": 0.39,
+   "gain_m": 23,
+   "grade_pct": 5.8,
+   "elev_lo": 2,
+   "elev_hi": 25,
+   "elev_diff": 23,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 63,
+    "date": "2026-12-17",
+    "activity": "21379212316",
+    "efforts": 6,
+    "w": 310,
+    "hr": 182,
+    "hrmax": 185,
+    "cad": 98,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "the short Swisterberg segment [Pat 20 Dec]",
+   "ref": {
+    "lat": [
+     50.767508,
+     50.767674,
+     50.767791,
+     50.767972,
+     50.768093,
+     50.768278,
+     50.768396,
+     50.76857,
+     50.768684,
+     50.768846,
+     50.769007,
+     50.769111,
+     50.769249,
+     50.769381,
+     50.769515,
+     50.769653,
+     50.769746,
+     50.769894,
+     50.770057,
+     50.770167,
+     50.770329,
+     50.770501,
+     50.770611,
+     50.770757,
+     50.770858
+    ],
+    "lon": [
+     6.85058,
+     6.850682,
+     6.850737,
+     6.850818,
+     6.850867,
+     6.850919,
+     6.850962,
+     6.851021,
+     6.851055,
+     6.851102,
+     6.851117,
+     6.851095,
+     6.851007,
+     6.850874,
+     6.850737,
+     6.850596,
+     6.8505,
+     6.850373,
+     6.850283,
+     6.850245,
+     6.850216,
+     6.850235,
+     6.850291,
+     6.850411,
+     6.850509
+    ],
+    "km": 0.397,
+    "src_start_utc": 1797524349.0,
+    "method": "cut from the ride at Strava's effort window (activity 21379212316, 2026-12-17T17:19:09, 63 s; fit 0.020), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 374,
+     "tied": false,
+     "athletes": 5982,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Final S",
+   "sport": "ride"
+  },
+  {
+   "id": 41676334,
+   "name": "Swisterberg -> Autobahn",
+   "place": "Weilerswist",
+   "status": "attempted",
+   "km": 3.4,
+   "gain_m": 34,
+   "grade_pct": 0.8,
+   "elev_lo": 124,
+   "elev_hi": 155,
+   "elev_diff": 31,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 424,
+    "date": "2026-09-08",
+    "activity": "20090462824",
+    "efforts": 6,
+    "w": 172,
+    "hr": 174,
+    "hrmax": 187,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.768306,
+     50.769517,
+     50.770714,
+     50.771926,
+     50.773184,
+     50.774396,
+     50.775631,
+     50.776926,
+     50.778142,
+     50.77941,
+     50.780602,
+     50.781836,
+     50.783094,
+     50.784377,
+     50.785399,
+     50.786401,
+     50.787384,
+     50.788382,
+     50.789227,
+     50.789994,
+     50.790723,
+     50.791551,
+     50.792537,
+     50.793665,
+     50.794843
+    ],
+    "lon": [
+     6.850943,
+     6.850716,
+     6.850388,
+     6.850864,
+     6.851142,
+     6.851608,
+     6.852069,
+     6.852567,
+     6.853012,
+     6.853502,
+     6.853957,
+     6.854423,
+     6.854894,
+     6.855403,
+     6.856553,
+     6.857799,
+     6.85903,
+     6.860286,
+     6.861742,
+     6.863372,
+     6.864961,
+     6.866576,
+     6.86784,
+     6.868732,
+     6.869302
+    ],
+    "km": 3.403,
+    "src_start_utc": 1788882252.0,
+    "method": "cut from the ride at Strava's effort window (activity 20090462824, 2026-09-08T17:44:12, 424 s; fit 0.004), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 910,
+     "tied": false,
+     "athletes": 5283,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Swisterberg-Autobahn",
+   "sport": "ride"
+  },
+  {
+   "id": 7048403,
+   "name": "Minigolf -> Birkhof",
+   "place": "Weilerswist",
+   "status": "ridden",
+   "km": 2.39,
+   "gain_m": 11,
+   "grade_pct": 0.5,
+   "elev_lo": 144,
+   "elev_hi": 155,
+   "elev_diff": 11,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 286,
+    "date": "2026-09-08",
+    "activity": "20090462824",
+    "efforts": 6,
+    "w": 166,
+    "hr": 175,
+    "hrmax": 186,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.771495,
+     50.772424,
+     50.773346,
+     50.774239,
+     50.775079,
+     50.775955,
+     50.776848,
+     50.777739,
+     50.778637,
+     50.779487,
+     50.780374,
+     50.781222,
+     50.782136,
+     50.783014,
+     50.783911,
+     50.784724,
+     50.785462,
+     50.786121,
+     50.786837,
+     50.787549,
+     50.788277,
+     50.7889,
+     50.789472,
+     50.789994,
+     50.79051
+    ],
+    "lon": [
+     6.850825,
+     6.850893,
+     6.851207,
+     6.851545,
+     6.851839,
+     6.852191,
+     6.852536,
+     6.85287,
+     6.853201,
+     6.85353,
+     6.853871,
+     6.854188,
+     6.854528,
+     6.85486,
+     6.855182,
+     6.855724,
+     6.856628,
+     6.857443,
+     6.858349,
+     6.85923,
+     6.860155,
+     6.861109,
+     6.862245,
+     6.863372,
+     6.864521
+    ],
+    "km": 2.416,
+    "src_start_utc": 1788882322.0,
+    "method": "cut from the ride at Strava's effort window (activity 20090462824, 2026-09-08T17:45:22, 286 s; fit 0.011), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1262,
+     "tied": false,
+     "athletes": 5539,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Minigolf-Birkhof",
+   "sport": "ride"
+  },
+  {
+   "id": 7260217,
+   "name": "Ahrem -> Friesheim",
+   "place": "Erftstadt",
+   "status": "attempted",
+   "km": 1.99,
+   "gain_m": 8,
+   "grade_pct": 0.4,
+   "elev_lo": 101,
+   "elev_hi": 109,
+   "elev_diff": 8,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 299,
+    "date": "2026-12-16",
+    "activity": "21367825949",
+    "efforts": 1,
+    "w": 194,
+    "hr": 161,
+    "hrmax": 171,
+    "cad": 89,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.778691,
+     50.777892,
+     50.777148,
+     50.776422,
+     50.775643,
+     50.774933,
+     50.774181,
+     50.773402,
+     50.772632,
+     50.771929,
+     50.771183,
+     50.77051,
+     50.769781,
+     50.769095,
+     50.768365,
+     50.767637,
+     50.767013,
+     50.766389,
+     50.765741,
+     50.764982,
+     50.764261,
+     50.763532,
+     50.762747,
+     50.762036,
+     50.761409
+    ],
+    "lon": [
+     6.764977,
+     6.765022,
+     6.765049,
+     6.765097,
+     6.765121,
+     6.765136,
+     6.765178,
+     6.765202,
+     6.765298,
+     6.765484,
+     6.76579,
+     6.766142,
+     6.766561,
+     6.766962,
+     6.767389,
+     6.767808,
+     6.768285,
+     6.768963,
+     6.769412,
+     6.769764,
+     6.769974,
+     6.770108,
+     6.770245,
+     6.770611,
+     6.771046
+    ],
+    "km": 2.005,
+    "src_start_utc": 1797433230.0,
+    "method": "cut from the ride at Strava's effort window (activity 21367825949, 2026-12-16T16:00:30, 299 s; fit 0.009), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 1906,
+     "tied": false,
+     "athletes": 2242,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Ahrem -> Friesheim",
+   "sport": "ride"
+  },
+  {
+   "id": 10571398,
+   "name": "BW Besenwagenflüchtlinge",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 0.43,
+   "gain_m": 0,
+   "grade_pct": 1.9,
+   "elev_lo": 124,
+   "elev_hi": 133,
+   "elev_diff": 9,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 80,
+    "date": "2026-12-16",
+    "activity": "21367825949",
+    "efforts": 1,
+    "w": 149,
+    "hr": 140,
+    "hrmax": 150,
+    "cad": 84,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.755041,
+     50.754975,
+     50.754899,
+     50.75481,
+     50.75472,
+     50.754663,
+     50.754578,
+     50.75449,
+     50.754434,
+     50.754297,
+     50.754201,
+     50.754106,
+     50.753996,
+     50.753897,
+     50.753835,
+     50.753763,
+     50.753725,
+     50.753697,
+     50.753642,
+     50.753669,
+     50.753714,
+     50.753765,
+     50.753857,
+     50.753935,
+     50.75403
+    ],
+    "lon": [
+     6.772271,
+     6.772524,
+     6.772783,
+     6.773031,
+     6.773294,
+     6.77347,
+     6.773724,
+     6.773973,
+     6.774124,
+     6.774397,
+     6.774571,
+     6.774739,
+     6.774957,
+     6.775192,
+     6.775383,
+     6.775656,
+     6.775861,
+     6.776146,
+     6.776413,
+     6.776667,
+     6.776934,
+     6.777145,
+     6.777411,
+     6.777603,
+     6.777772
+    ],
+    "km": 0.442,
+    "src_start_utc": 1797433691.0,
+    "method": "cut from the ride at Strava's effort window (activity 21367825949, 2026-12-16T16:08:11, 80 s; fit 0.028), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 3264,
+     "tied": false,
+     "athletes": 3603,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "BW Besenwagenflüchtlinge",
+   "sport": "ride"
+  },
+  {
+   "id": 13865472,
+   "name": "Friesheim -> Metternich TT",
+   "place": "Erftstadt",
+   "status": "ridden",
+   "km": 8.57,
+   "gain_m": 33,
+   "grade_pct": 0.0,
+   "elev_lo": 113,
+   "elev_hi": 125,
+   "elev_diff": 13,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 1332,
+    "date": "2026-12-16",
+    "activity": "21367825949",
+    "efforts": 1,
+    "w": 150,
+    "hr": 146,
+    "hrmax": 171,
+    "cad": 79,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.754332,
+     50.754533,
+     50.75636,
+     50.758186,
+     50.75862,
+     50.758069,
+     50.756446,
+     50.754754,
+     50.752983,
+     50.751636,
+     50.750447,
+     50.749481,
+     50.748743,
+     50.748226,
+     50.74821,
+     50.747934,
+     50.748292,
+     50.748924,
+     50.749023,
+     50.747736,
+     50.746176,
+     50.744241,
+     50.741636,
+     50.739101,
+     50.737219
+    ],
+    "lon": [
+     6.774331,
+     6.778706,
+     6.783079,
+     6.787301,
+     6.79226,
+     6.796961,
+     6.801347,
+     6.805516,
+     6.80969,
+     6.814392,
+     6.819118,
+     6.82401,
+     6.828765,
+     6.833886,
+     6.838556,
+     6.843645,
+     6.848791,
+     6.85388,
+     6.858673,
+     6.863393,
+     6.867871,
+     6.871855,
+     6.874863,
+     6.87807,
+     6.882035
+    ],
+    "km": 8.63,
+    "src_start_utc": 1797433716.0,
+    "method": "cut from the ride at Strava's effort window (activity 21367825949, 2026-12-16T16:08:36, 1332 s; fit 0.008), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 378,
+     "tied": false,
+     "athletes": 460,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Friesheim - Metternich TT",
+   "sport": "ride"
+  },
+  {
+   "id": 29703453,
+   "name": "Metternich -> K33",
+   "place": "Weilerswist",
+   "status": "ridden",
+   "km": 0.91,
+   "gain_m": 31,
+   "grade_pct": 3.4,
+   "elev_lo": 124,
+   "elev_hi": 154,
+   "elev_diff": 31,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 160,
+    "date": "2026-12-16",
+    "activity": "21367825949",
+    "efforts": 2,
+    "w": 196,
+    "hr": 160,
+    "hrmax": 182,
+    "cad": 87,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "Strava title 'Metternich (Ville) - Südwestauffahrt über die Bergstraße ()': the full climb from Metternich to the K 33 (Landstraße) [Pat 20 Dec]",
+   "ref": {
+    "lat": [
+     50.735982,
+     50.73633,
+     50.736606,
+     50.736856,
+     50.737229,
+     50.737516,
+     50.737868,
+     50.73813,
+     50.738347,
+     50.738623,
+     50.7389,
+     50.739148,
+     50.739424,
+     50.739708,
+     50.739986,
+     50.74014,
+     50.740318,
+     50.740488,
+     50.740683,
+     50.740902,
+     50.741154,
+     50.741328,
+     50.741404,
+     50.741473,
+     50.741549
+    ],
+    "lon": [
+     6.889042,
+     6.889319,
+     6.889579,
+     6.889854,
+     6.890088,
+     6.890218,
+     6.890437,
+     6.890778,
+     6.891098,
+     6.891412,
+     6.891771,
+     6.892086,
+     6.892406,
+     6.892627,
+     6.892932,
+     6.893405,
+     6.893874,
+     6.894347,
+     6.894803,
+     6.895214,
+     6.895607,
+     6.896018,
+     6.896522,
+     6.897029,
+     6.897534
+    ],
+    "km": 0.905,
+    "src_start_utc": 1797435526.0,
+    "method": "cut from the ride at Strava's effort window (activity 21367825949, 2026-12-16T16:38:46, 160 s; fit 0.011), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-20",
+     "rank": 367,
+     "tied": false,
+     "athletes": 1733,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-20",
+   "strava_name": "Metternich (Ville) - Südwestauffahrt über die Bergstraße ()",
+   "sport": "ride"
+  },
+  {
+   "id": 31241648,
+   "name": "Fliesssprint N -> S",
+   "place": "Nörvenich",
+   "status": "attempted",
+   "km": 1.01,
+   "gain_m": 5,
+   "grade_pct": 0.5,
+   "elev_lo": 103,
+   "elev_hi": 107,
+   "elev_diff": 5,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 121,
+    "date": "2026-11-01",
+    "activity": "20818987898",
+    "efforts": 3,
+    "w": 182,
+    "hr": 172,
+    "hrmax": 175,
+    "cad": 91,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": {
+    "lat": [
+     50.834934,
+     50.834507,
+     50.834203,
+     50.833827,
+     50.833456,
+     50.83309,
+     50.832662,
+     50.8323,
+     50.831936,
+     50.831572,
+     50.831209,
+     50.830846,
+     50.830483,
+     50.830115,
+     50.829748,
+     50.829375,
+     50.829004,
+     50.828632,
+     50.828266,
+     50.827893,
+     50.827525,
+     50.827156,
+     50.826776,
+     50.826419,
+     50.826067
+    ],
+    "lon": [
+     6.687478,
+     6.687724,
+     6.687839,
+     6.688004,
+     6.688153,
+     6.6883,
+     6.688473,
+     6.688627,
+     6.688783,
+     6.688946,
+     6.689093,
+     6.689251,
+     6.689399,
+     6.689553,
+     6.689681,
+     6.689843,
+     6.690006,
+     6.690161,
+     6.69031,
+     6.690458,
+     6.690602,
+     6.690749,
+     6.690889,
+     6.691007,
+     6.691113
+    ],
+    "km": 1.02,
+    "src_start_utc": 1793541161.0,
+    "method": "cut from the ride at Strava's effort window (activity 20818987898, 2026-11-01T14:52:41, 121 s; fit 0.012), 10 Dec"
+   },
+   "ranks": [
+    {
+     "asof": "2026-12-21",
+     "rank": 4326,
+     "tied": false,
+     "athletes": 7543,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-21",
+   "strava_name": "FliessSprint N->S",
+   "sport": "ride"
+  },
+  {
+   "id": 27604015,
+   "name": "Kierberger Straße 36-84",
+   "place": "Brühl",
+   "status": "ridden",
+   "km": 0.24,
+   "gain_m": 0,
+   "grade_pct": -1.7,
+   "elev_lo": 86,
+   "elev_hi": 90,
+   "elev_diff": 4,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 86,
+    "date": "2026-12-21",
+    "activity": "21422940924",
+    "efforts": 2,
+    "w": null,
+    "hr": 141,
+    "hrmax": 144,
+    "cad": null,
+    "asof": "2026-12-21 (Strava)"
+   },
+   "note": "",
+   "ref": null,
+   "ranks": [
+    {
+     "asof": "2026-12-21",
+     "rank": 105,
+     "tied": false,
+     "athletes": 169,
+     "source": "Strava page"
+    }
+   ],
+   "added": "2026-12-21",
+   "strava_name": "Kierberger 36-84",
+   "sport": "run"
   }
  ],
  "capability": {
-  "asof": "2026-12-10",
-  "source": "best power by duration, max of outdoor and indoor Stages bests (history_digest.md section 2; 8 / 10 / 15 min from the 26 Nov 10-min all-out: 236.7 / 232.3 / 194.5 W); 15 / 20 / 30 min from the 1 Dec 20-min test: 217 / 215 / 192 W; update with new bests; 1 / 2 min 361 / 293 W from the 5 Dec outdoor ride; 3 / 5 min 278 / 258 W from the 10 Dec ramp (indoor Stages)",
+  "asof": "2026-12-20",
+  "source": "best power by duration, max of outdoor and indoor Stages bests (history_digest.md section 2; 8 / 10 / 15 min from the 26 Nov 10-min all-out: 236.7 / 232.3 / 194.5 W); 15 / 20 / 30 min from the 1 Dec 20-min test: 217 / 215 / 192 W; update with new bests; 1 / 2 min 361 / 293 W from the 5 Dec outdoor ride; 3 / 5 min 278 / 258 W from the 10 Dec ramp (indoor Stages); 20 Dec (the 4DP, outdoor Stages): 5 s 717, 15 / 20 / 30 min 221 / 218.5 / 199 W; 2 min 302 W from the 17 Dec ride (outdoor); 5 min stays 258 (10 Dec ramp; the 4DP 256)",
   "points": [
    [
     5,
-    686
+    717
    ],
    [
     15,
@@ -11778,7 +15700,7 @@
    ],
    [
     120,
-    293
+    302
    ],
    [
     180,
@@ -11798,15 +15720,15 @@
    ],
    [
     900,
-    217
+    221
    ],
    [
     1200,
-    215
+    218.5
    ],
    [
     1800,
-    192
+    199
    ],
    [
     2700,

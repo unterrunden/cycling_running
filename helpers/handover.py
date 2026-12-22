@@ -49,13 +49,16 @@ def build(repo, gh, out, tag, own=()):
     rec = dict(files=add, moves=moves, dele=dele, own=sorted(own))
     json.dump(rec, open(os.path.join(out, "handover_%s.json" % tag), "w"), indent=1)
     L = ["handover %s: every file changed since the GitHub clone (%s)." % (tag, gh), ""]
+    steps = []                                                           # numbered 1, 2, 3 ... over the steps present (21 Dec: no gap when a step is empty)
     if moves:
-        L += ["1. RENAME these files in place (same bytes) - github.dev: F2 or drag; a new folder is created by typing the path:"]
-        L += ["   %s -> %s" % (a, b) for a, b in sorted(moves.items())] + [""]
-    L += ["2. ADD or REPLACE (flat zip; file -> repo folder):"]
-    L += ["   %s -> %s" % (os.path.basename(f), (os.path.dirname(f) + "/") if os.path.dirname(f) else "(repo root)") for f in add] + [""]
-    if dele: L += ["3. DELETE:"] + ["   " + f for f in dele] + [""]
-    if own: L += ["4. YOUR OWN FILES (not in this zip):"] + ["   " + f for f in sorted(own)] + [""]
+        steps.append(["RENAME these files in place (same bytes) - github.dev: F2 or drag; a new folder is created by typing the path:"]
+                     + ["   %s -> %s" % (a, b) for a, b in sorted(moves.items())])
+    steps.append(["ADD or REPLACE (flat zip; file -> repo folder):"]
+                 + ["   %s -> %s" % (os.path.basename(f), (os.path.dirname(f) + "/") if os.path.dirname(f) else "(repo root)") for f in add])
+    if dele: steps.append(["DELETE:"] + ["   " + f for f in dele])
+    if own: steps.append(["YOUR OWN FILES (not in this zip):"] + ["   " + f for f in sorted(own)])
+    for k, st in enumerate(steps, 1):
+        L += ["%d. %s" % (k, st[0])] + st[1:] + [""]
     open(os.path.join(out, "MAPPING_%s.txt" % tag), "w").write("\n".join(L))
     print("add %d, renames %d, deletions %d, own %d -> %s" % (len(add), len(moves), len(dele), len(own), zp))
     return rec

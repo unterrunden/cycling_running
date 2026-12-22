@@ -35,8 +35,10 @@ def upsert(sid, **kv):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a: raise SystemExit(__doc__)
+    if not a or a[0] in ("-h", "--help"): raise SystemExit(__doc__)
     if a[0] == "--show":
         d = pd.read_csv(P, dtype=str, keep_default_na=False); print(d[d.id == a[1]].T.to_string())
+    elif not re.fullmatch(r"\d+", a[0]):                       # 17 Dec: '--help' had been written as an ID row
+        raise SystemExit("the ID must be a Strava activity id (digits), got %r" % a[0])
     else:
         upsert(a[0], **dict(x.split("=", 1) for x in a[1:]))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""digest_tool.py (v1, 2026-11-20) - builds docs/history_digest.md (digest v2) and the data/ tables from the Strava export, the FIT files
+"""digest_tool.py (v2, 2026-12-22) - builds docs/history_digest.md (digest v2) and the data/ tables from the Strava export, the FIT files
 from the chat (tests/) and the hand-kept session list data/session_context.csv. Uses cp_lib v1.15+ (METRICS section).
 
 Pipeline: sessions (1 Hz, cached in .cache/) -> HR cleaning (manual ranges, artefact scan, jumps) -> HR model per sport (second cleaning
@@ -7,9 +7,10 @@ pass, session HR offsets) -> loads (TSS / rTSS, intensity shares) -> CTL/ATL/TSB
 [--calibrate: context model + HCI reference] -> HCI -> decoupling, EF, HRR -> power bests -> markdown.
 
 Inputs (data/): session_context.csv (one row per session from the data basis, 1 Sep 2026: id, date, start_local, kind ride/vride/run,
-src E/F/C, file 'export:activities/<f>' | 'tests/<f>' | 'stream:data/<json>', rpe, feel (default 5), fan, room_start/room_end, hr_bad
+src E/F/C, file 'export:activities/<f>' | 'tests/<f>', rpe, feel (default 5), fan, room_start/room_end, hr_bad
 'from-to;from-to' minutes, km_override (MyWhoosh km for Edge files without distance), alt_m, ill 0/1, notes), weather_cache.csv (outdoor
-weather per session), strava_bests.json (connector best efforts, Ride and VirtualRide, with the date read), run_26_11_10_stream.json (unused since 21 Nov: tests/26_11_10.fit).
+weather per session), strava_bests.json (connector best efforts, Ride and VirtualRide, with the date read). Every session reads a file in the
+export or in tests/ (22 Dec: the hand-copied stream file of the 10 Nov run and its 'stream:' reader are gone; tests/26_11_10.fit holds that run).
 Calibration files (written by --calibrate, read otherwise): hci_ctx_coef.csv, hci_rpe_coef.csv, hci_reference.json.
 Outputs (data/): metrics.csv, pmc.csv, factors.csv, hci.csv, bests.csv; the digest markdown (--out).
 
@@ -47,7 +48,6 @@ class Root:
 
     def path(self, f):
         if f.startswith("export:"): return os.path.join(self.export, f[7:])
-        if f.startswith("stream:"): return os.path.join(self.root, f[7:])
         return os.path.join(self.root, f)
 
 
@@ -83,10 +83,7 @@ def load_session(R, row):
     if os.path.exists(fn):
         z = np.load(fn); return {k: z[k] for k in z.files}
     f = row["file"]
-    if f.startswith("stream:"):
-        j = json.load(open(R.path(f))); x = cp.stream_run_1hz(j["t"], j["d"], j["hr"], min_d=j.get("hr_valid_from_m", 1300))
-    else:
-        x = cp.session_1hz(R.path(f), row["kind"])
+    x = cp.session_1hz(R.path(f), row["kind"])
     np.savez_compressed(fn, **x); return x
 
 

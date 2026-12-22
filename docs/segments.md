@@ -1,5 +1,5 @@
 <!-- auto:status -->
-# Segments: conventions, ability and observations (status 14 Dec 2026, efforts to 11 Dec)
+# Segments: conventions, ability and observations (status 21 Dec 2026, efforts to 21 Dec)
 <!-- /auto:status -->
 
 Strava segments Pat tracks, with every effort found in his ride files. Since 9 Dec [Pat: the doc had grown too large] this file holds the conventions,
@@ -11,17 +11,17 @@ Sources: Pat's Strava values (6, 8, 22 and 28 Nov), the connector's efforts (5 D
 <!-- auto:files -->
 | File (Project and docs/) | Towns | Attempted | Ridden | To do | Efforts / tracked |
 |---|---|---|---|---|---|
-| segments_bruehl.md | Brühl | 18 | 23 | 32 (0 far) | 203 / 28 |
+| segments_bruehl.md | Brühl | 19 | 26 | 32 (0 far) | 246 / 30 |
 | segments_huerth.md | Hürth | 6 | 13 | 16 (0 far) | 48 / 12 |
-| segments_bornheim.md | Bornheim | 4 | 2 | 10 (0 far) | 15 / 4 |
-| segments_other.md | Ahrbrück, Alfter, Bad Godesberg, Bonn, Erftstadt, Frechen, Hardtberg (Bonn), Heimbach, Kerpen, Königswinter, Nideggen, Nörvenich, Wachtberg, Weilerswist, Wesseling | 16 | 3 | 28 (6 far) | 83 / 15 |
-| segments_run.md | Brühl | 2 | 3 | 12 (0 far) | 24 / 3 |
+| segments_bornheim.md | Bornheim | 5 | 3 | 10 (0 far) | 25 / 8 |
+| segments_other.md | Ahrbrück, Alfter, Bad Godesberg, Bonn, Erftstadt, Frechen, Hardtberg (Bonn), Heimbach, Kerpen, Königswinter, Nideggen, Nörvenich, Wachtberg, Weilerswist, Wesseling | 31 | 19 | 28 (6 far) | 199 / 34 |
+| segments_run.md | Brühl | 2 | 5 | 12 (0 far) | 30 / 3 |
 | segments_indoor.md | - | 0 | 0 | 0 (0 far) | 0 / 0 |
-| all | 18 towns | 46 | 44 | 98 | 373 / 62 |
+| all | 18 towns | 63 | 66 | 98 | 548 / 87 |
 <!-- /auto:files -->
 
 <!-- auto:ll -->
-Local Legend (Strava page, 14 Dec; his efforts in the last 90 days): Mühlenbach Climb (Brühl, 2); Mühlenbach Climb Short (Brühl, 3).
+Local Legend (Strava page, 21 Dec; his efforts in the last 90 days): Mühlenbach Climb (Brühl, 2); Mühlenbach Climb Short (Brühl, 3).
 <!-- /auto:ll -->
 
 ## How to read this
@@ -45,7 +45,7 @@ Local Legend (Strava page, 14 Dec; his efforts in the last 90 days): Mühlenbach
   letters or flags; Strava's title stays in 'strava_name']. 'part of X' / 'contains X' notes come from overlapping efforts on the same ride.
   Private segments (his Schlosspark loop, 42621843) have no leaderboard: '- (private)'.
 <!-- auto:ability -->
-Ability (capability curve, 2026-12-10; max of his outdoor and indoor Stages bests): 5 s 686 W, 15 s 527 W, 30 s 449 W, 1 min 361 W, 2 min 293 W, 3 min 278 W, 5 min 258 W, 8 min 237 W, 10 min 232 W, 15 min 217 W, 20 min 215 W, 30 min 192 W, 45 min 175 W, 60 min 175 W.
+Ability (capability curve, 2026-12-20; max of his outdoor and indoor Stages bests): 5 s 717 W, 15 s 527 W, 30 s 449 W, 1 min 361 W, 2 min 302 W, 3 min 278 W, 5 min 258 W, 8 min 237 W, 10 min 232 W, 15 min 221 W, 20 min 218 W, 30 min 199 W, 45 min 175 W, 60 min 175 W.
 <!-- /auto:ability -->
 - Time is elapsed (as Strava). W and cadence are averaged over the recorded samples, which equals Strava's segment values when the effort
   has no auto-paused stop; with a stop Strava counts it as 0 W (the Notes column shows the elapsed-based value). '% of PR W' uses the
@@ -82,6 +82,20 @@ Ability (capability curve, 2026-12-10; max of his outdoor and indoor Stages best
   rides of about 80-100 km or more. The Bonn region (Bad Godesberg, Wachtberg, Bonn about 15-26 km, Königswinter about 28 km) stays in the
   main to-do list; attempted and ridden segments stay in their lists wherever they are.
 
+## Naming [Pat 21 Dec: a consistent, readable style; names unique; no insider extras; mine 21 Dec]
+- The creator's title stays the core of the name (it is how the segment is found on Strava); Strava's own title is kept in `strava_name` in
+  data/segments.json. Tidy-up rules: a route from place to place is written 'A -> B' (spaced arrow; also for Strava's '-', '-->', '>' and 'to');
+  road numbers without a space (L33, K54, B265, A61) and in brackets when they only qualify a route ('Wissersheim -> Erp (L51)'); 'Straße'
+  written out (not 'Str.', 'Str', 'strasse'); the first letter capitalised, no all-caps, no trailing '!', '...' or smileys; units with a space
+  ('400 m', '6 km'); creators' prefixes and tags dropped ([StaBo], 'MO:', emojis, empty brackets, 'follow the bus', a name tag); same-named
+  segments get a distinguishing bracket ('Heider Bergsee (run loop)' / '(MTB loop)'). Hyphenated street and person names stay as they are
+  (Otto-Wels-Straße, Theodor-Heuss, Nord-Süd-Weg). New segments get the style when they are added (the name in data/segments.json is set by hand).
+- 21 Dec: 67 names tidied, for example 'Bleibtreu-->Liblarer 256' -> 'Bleibtreu -> Liblarer (B265)', 'Laaaaaaaaaaange Linkskurve' -> 'Lange
+  Linkskurve', 'K54 (to Pingsheim) ∞ T' -> 'K54 -> Pingsheim', 'Metternich (Ville) - Südwestauffahrt über die Bergstraße ()' -> 'Metternich -> K33',
+  'FliessSprint N->S' -> 'Fliesssprint N -> S', 'Sprint Fischenisch-Brühl' -> 'Sprint Fischenich -> Brühl', 'Euskirchener Str. Down Thomas' ->
+  'Euskirchener Straße Down', 'DER ALTE WEG' -> 'Der alte Weg'. The full old -> new list: SCRIPT_CATALOGUE.md (21 Dec). Older entries in
+  coach_notes.md keep the names of their day.
+
 ## Observations [mine]
 - 9-10 Dec batch [Pat 9 Dec: 15 run and 61 ride links]: 78 segments read from Strava (61 on 9 Dec until Strava refused further
   requests with HTTP 429, the other 17 on 10 Dec at one request every 13-17 s, no refusal), 75 of them new (15 run, 60 ride; Mühlenbach
@@ -92,17 +106,26 @@ Ability (capability curve, 2026-12-10; max of his outdoor and indoor Stages best
   Katzenbuckel Weilerswist, Kierberger Berg, Kaiser Col der Große and schmitten; most other new ride segments were ridden only easily
   (August-September). Phantasialand got 'driveby' in its name [Pat]. Berrenrath lift off moved to ridden on 10 Dec: the ramp raised his 3 / 5 min ability (278 / 258 W), and its only real effort fell under
   70% of it (as did six older efforts, none of them a segment's only tracked one). Ranks of every segment: Pat's list by hand on 14 Dec (all 186 with a leaderboard; the 10 Dec list was never answered).
+- 20 Dec batch [Pat 20 Dec: 24 segments from the 4DP ride, 5 from 17 Dec, 5 from 16 Dec; ignore those already listed]: 32 new (Vom Schützen
+  zum Stern and Mur von Metternich were in the list already), all public; ranks read from the pages. In the 4DP's 5 min: Keine Ausreden
+  2:00 at 260 W (503 / 4929), Ausnahmsweise Radweg 2:46 at 257 W (727 / 4712); in its 20 min: K54 (to Pingsheim) 4:46 at 216 W (2322 / 3986),
+  L51 Leaving Pingsheim 292 s at 218 W (PR 284 s, 1 Nov), Bastis Amateure 3:37 at 213 W, Airport Nörvenich Nord - Süd 359 s
+  at 213 W (1 s off its 1 Nov PR, against the wind). New PRs on known segments: Ortsschildsprint Brühl City 49 s at 286 W (80 / 3310,
+  was 61 s), Knallgas runter 55 s (1730 / 7583), Rösberg down full 88 s, rapid 40 s at 317 W. Every ride-file pass count equals
+  Strava's (84 reference lines). 21 Dec: Fliesssprint N -> S added [Pat] (PR 121 s on 1 Nov; 127 s at 214 W inside the 4DP's 20 min;
+  4326 / 7543); 85 reference lines, all counts equal. Run segment Kierberger Straße 36-84 (27604015; Strava: Kierberger 36-84) added [Pat 21 Dec]
+  from the transition run: 2 easy passes (89 s, 86 s), status ridden (not tracked), 105 / 169; 19 run segments, 227 in all.
 - Reference lines (10 Dec fix): strava_browser.js up to v3 kept Strava's effort start to the minute, so the 35 lines cut on 9 Dec from
   Strava's effort windows started up to a minute early and missed passes (Wendelin mit Wums 11 / 10, Mühlenbach Climb Short 4 / 1,
   Rheinstraße -> Kölnstraße 5 / 1, Hessenweg Teilstück 8 / 1, Katzenbuckel Weilerswist 5 / 2; its 8 Sep pass read 163 W against
   Strava's 206 W). Recut with the start second searched by distance and Strava's W (v1.9): every ride-file pass count now equals
   Strava's (38 of 38); v4 keeps the seconds.
 <!-- auto:obs -->
-- Closest to his ability (best tracked effort / capability curve): Flammgasse Climb 94% (2026-09-27, 270 W); Fischenich Berg 92% (2026-10-17, 257 W); Mount Phantasialand 92% (2026-09-27, 248 W); Fischenich Berg Gleise -> Ampel 91% (2026-10-17, 261 W); neben der 18 bis nach Istanbul 91% (2026-12-05, 253 W); Kurfürsten Sprint lang 91% (2026-08-12, ~298 W). These PRs need a fresh, full effort to beat.
-- Most room: Zum Swister Turm 70% (2026-09-08, 228 W); Kaiser Col der Große 72% (2026-09-09, 205 W); Kierberger Berg 73% (2026-09-09, 204 W); schmitten 73% (2026-09-13, 204 W); Fischenich Ahoi 74% (2026-08-11, ~193 W); Metternich Climb 75% (2026-11-22, 236 W); Katzenbuckel Weilerswist 75% (2026-09-20, 210 W); Hessenweg Teilstück 75% (2026-09-16, 209 W). A fresh full effort should beat these.
-- Attempted, no tracked effort yet (15; PRs from easy riding or counted only): Mühlenbach Climb, Such dir ein schnelles Hinterrad!, Erp-Friesheim, L33 ost, Knallgas runter, Römersprint, Mur von Metternich, Nörvenich 6k TT, Nörvenich 5km TT, Swister Turm runter, Sprint von A553 zur A61, Ortsschildsprint Brühl City, Mit Schwung in die Stadt, Eisenwerk Brühl, Erdbeer-Radweg.
-- PR dates (attempted ride segments, Strava's PR): 27 Sep 9, 22 Nov 5, 17 Oct 4, 21 Nov 2, 20 Sep 2, 8 Sep 2, 5 Dec 2, 9 Sep 2.
-- Most ridden (Strava's effort count): Theodor-Heuss Downforce (19), Schlosspark main loop (17), Liblarer->Bleibtreu See (17), Gruhlsee - Fischenich (14), Kierberger Sprint (13).
+- Closest to his ability (best tracked effort / capability curve): Heimsprint 96% (2026-12-17, 337 W); Katzenbuckel Weilerswist 92% (2026-12-17, 271 W); Mount Phantasialand 92% (2026-09-27, 248 W); Fischenich Berg 92% (2026-10-17, 257 W); Flammgasse Climb 92% (2026-09-27, 270 W); Neben der 18 bis nach Istanbul 91% (2026-12-05, 253 W). These PRs need a fresh, full effort to beat.
+- Most room: Kaiser Col der Große 70% (2026-09-09, 205 W); Swisterberg -> Autobahn 71% (2026-09-08, 172 W); Fliesssprint N -> S 71% (2026-12-20, 214 W); Kierberger Berg 73% (2026-09-09, 204 W); Mur von Metternich 73% (2026-12-16, 233 W); Schmitten 73% (2026-09-13, 204 W); Ortsschildsprint Brühl City 74% (2026-12-20, 141 W); Fischenich Ahoi 74% (2026-08-11, ~193 W). A fresh full effort should beat these.
+- Attempted, no tracked effort yet (13; PRs from easy riding or counted only): Mühlenbach Climb, Such dir ein schnelles Hinterrad, Erp -> Friesheim, L33 Ost, Römersprint, Nörvenich 6 km TT, Nörvenich 5 km TT, Swister Turm runter, Sprint von A553 zur A61, Mit Schwung in die Stadt, Eisenwerk Brühl, Erdbeer-Radweg, Wissersheim Sprint.
+- PR dates (attempted ride segments, Strava's PR): 27 Sep 8, 20 Dec 8, 1 Nov 6, 17 Oct 4, 17 Dec 4, 20 Sep 3, 16 Dec 3, 22 Nov 3.
+- Most ridden (Strava's effort count): Theodor-Heuss Downforce (19), Schlosspark main loop (17), Liblarer -> Bleibtreu See (17), Gruhlsee -> Fischenich (14), Kierberger Sprint (13).
 <!-- /auto:obs -->
 - 5 Dec segment ride [Pat: high-intensity, not all-out efforts in easy riding]: No10 revers 1:09 at 302 W (the KOM [Pat]; was 1:15 / 264 W), neben der 18 bis nach Istanbul 3:02 at 253 W (98% of his curve; moved from ridden to attempted), the 1 / 2-min outdoor bests 361 / 293 W raised the curve, so Mühlenbach Climb (192 W) and Mur von Metternich (191 W) fell under the 70%-of-ability bar and are counted, no longer tracked. Hard efforts on segments not in the list [connector]: Kendenicher Straße (38130079) 1:51 at 293 W, Uphill Sprint (28072346) 1:18 at 332 W, Challenge 2024 (36369841) 1:47 at 304 W, Rampe Alt-Hürth (2977725) 2:07 at 272 W, Wahlberg Feldweg Sprint (39193776) 0:48 at 273 W: Pat decides whether to add them (his Strava values, or the connector's).
 - Leaderboards (14 Dec) [Pat's ranks, all 186; `helpers/rank_list.py`]: 96 changed since the last entry, almost all by 1-3 places as others ride (the athlete counts grew by 0-0.4%, which also confirms the order of his reply); his own gains: No10 revers 3 -> 1 / 97 (the KOM of 5 Dec), neben der 18 bis nach Istanbul 59 -> 56 / 666, Heider Bootsweg 845 -> 760 / 1551 (11 Dec run). Best placements by top %: Kierberger Sprint 1 (tied) / 474, Raus aus der Stadt 26 / 3296, No10 revers 1 / 97, Kurfürsten Sprint 26 / 1580, Heider Bergsee 2 / 65, RM Phanta go 142 / 4331, Mount Phantasialand 173 / 4216.
@@ -129,10 +152,16 @@ Ability (capability curve, 2026-12-10; max of his outdoor and indoor Stages best
 ## Updating
 0. After each ride (v1.9) [Pat 10 Dec: right after each ride, indoor rides too, only the segments ridden]: the connector's
    get_activity_performance gives the ride's segment efforts; `ride_refresh_plan` -> the listed segments ridden (history only, one
-   request each, `strava_browser.js` v4 `historyOnly`) and the few pages to read (a new PR or no rank yet); 13-17 s per request, at most
+   request each, `strava_browser.js` v5 `historyOnly`; v5 keeps a copy of the lines in localStorage, `patSyncRestore()` after a closed tab) and the few pages to read (a new PR or no rank yet); 13-17 s per request, at most
    50 per run, stop at the first HTTP 429. Then `parse_strava_lines` (no problems allowed) -> `merge_strava` -> `save_strava` ->
    `sync_segments` -> `set_status` -> `segments_tool.py` (README 'Segment refresh after each ride'). Ranks of the segments not ridden:
    Pat's list by hand about monthly (or a slow page-only run). New segments: page + history.
+   20 Dec: 32 new segments from the 16, 17 and 20 Dec rides [Pat] (page + history, 64 requests in two runs at 15-20 s, every
+   checksum matched; a first run was lost when the Chrome tab closed after 37 requests), the 10 known segments of the 20 Dec ride
+   (history only) and 2 pages (new PRs): about 115 requests in 75 min, no 429. Privacy comes from the page: 'Private Segment' plus
+   the segment's own 'attempts by 1 person' (`parse_strava_lines` treats any line with more than one athlete as public). Renamed
+   [Pat 20 Dec]: Bleibtreu -> Liblarer 265 (Strava '256'), Metternich to K33 (Strava 'Metternich (Ville) - Südwestauffahrt über die
+   Bergstraße'), Bliesheim-A61, K54 (to Pingsheim); Mur von Metternich is the tracked one, not 'De Mur van Metternich'.
 1. New export in the repo -> update `data/segments.json` 'capability' if a best changed -> `python3 segments_tool.py` -> new `data/segments_archive.csv` (tracked efforts) and these tables; check the
    found counts against Strava. Pat's weekly ranks (in table order) -> append to each segment's 'ranks' list with the date.
 2. New segment: Pat sends the link and Strava values (distance, gain, grade, low/high elevation, PR time, W, cadence, HR avg/max,

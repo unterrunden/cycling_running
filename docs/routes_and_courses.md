@@ -1,4 +1,4 @@
-# Routes and courses: Pat (cycling + running), status 14 Dec 2026
+# Routes and courses: Pat (cycling + running), status 22 Dec 2026 (segment names in the 21 Dec style, segments.md "Naming")
 
 Purpose: one place where Claude finds every route Pat uses, sorted by purpose, so a route can be picked for a session. New routes are analysed with `routes_tool.py` (GitHub repo) and added with the template at the end.
 
@@ -21,8 +21,8 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 ### Files
 - GPX formats [Pat, 7 Nov]: komoot's own export works only for routes inside his unlocked area (Rhein-Erft-Kreis); routes starting outside it are exported with a third-party tool, which writes route points (`<rtept>`, creator "komootGPXport") instead of track points. `routes_tool.py` reads both.
 - [21 Nov] Recorded rides on roads not in the zip get an entry from the Strava GPX of the ride (the planned route file, if there is one, replaces it later).
-- [9 Dec] The routes zip is now exports/all_routes_26_11_28.zip (year-first file dates; the same content as all_routes_28_11.zip, the name used in the older entries below).
-- [28 Nov] Current routes zip: all_routes_28_11.zip = everything in all_routes_22_11.zip (older entries still name that zip) plus C31-C33 and U5-U7 (40 entries); the 22 Nov zip can go from the repo.
+- [20 Dec] Current routes zip: exports/all_routes_26_12_20.zip (41 routes) = the 26_12_18 zip with "4dp v3.gpx" replaced by "4dp v4.gpx" (C1; Pat's corrected komoot export of 20 Dec evening, GPX name "4dp v4"; his first export of 19 Dec had a spur at km 43.1, now gone) [Pat 20 Dec: v4 everywhere]; the 26_12_18 zip was never committed and is gone. `course_sim.load_route` and `route_file` take a bare file name from the newest zip (e.g. "4dp v4.gpx").
+- Routes zip history: all_routes_22_11.zip (22 Nov) -> all_routes_28_11.zip (28 Nov: + C31-C33 and U5-U7, 40 entries; renamed all_routes_26_11_28.zip on 9 Dec) -> all_routes_26_12_18.zip (18 Dec: 4dp v3, U9, U10; 41; never committed) -> all_routes_26_12_20.zip (20 Dec: 4dp v4). Older entries below may name an older zip; the files in it are the same. Road names along routes: `course_sim.route_roads` (OpenStreetMap / Nominatim, cached in data/route_roads.csv). Before a ride: `python3 routes_tool.py --card '<route name>' [W]` (22 Dec: totals, climbs, the tracked segments on the route with direction, status, PR and rank, the moving time at W); `--climbs` for the climb list. Every route below can be named by its file name in the zip.
 - [22 Nov] The komoot connector (route details plus a GPX link) works for Pat's tours by ID, but its GPX is simplified and trimmed (C30: 82.9 km with the start 1.1 km from home, vs 85.2 km in Pat's export; C29: 56.7 vs komoot's 58.7 km): good for distance, elevation and a first look, not for the geometry of an entry. Use Pat's own export.
 
 ## How to pick a route (selection guide)
@@ -43,16 +43,22 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 
 ### Tests and steady state
 
-#### C1: 4DP loop ("4dp v2", komoot tour 3373226373; version ridden on 1 Nov)
-- Type: loop from home, 55.1 km, +166/-168 m, steepest 500 m +5.2%, highest point 153 m; closes within 32 m. (The 31 Oct draft was 56.9 km; the 1 Nov version shortens the Kerpen section.)
+#### C1: 4DP loop ("4dp v4", komoot tour 3373226373, re-saved 19-20 Dec; km 0-31.5 as ridden on 1 Nov, km 0-43.1 as v3)
+- Type: loop from home, 62.0 km (61.98; ridden 20 Dec: 62.3 km by GPS), +157/-168 m, highest point 159 m (Rösberg); closes within 32 m. (The 31 Oct draft was 56.9 km; the 1 Nov version (v2, 55.1 km) shortened the Kerpen section; v3 of 17 Dec changed km 31.5-34.3 (+0.47 km, 55.48 km, +156/-162 m); v4 of 19-20 Dec replaces the ending from km 43.1: east to Metternich and the Rösberg descent home, +6.8 km.)
+- [Pat 20 Dec] v4: adjusted after the tests to take the Rösberg descent as a small reward after the efforts; a bit more distance; lights if it is dusky by then. All efforts lie before km 35, so v3 and v4 are the same for the test.
+- [Pat 18 Dec] The v3 change is intended: enough room and a good uninterrupted road for the 1 min on the L 33 or the B 265, depending on where he is after the 5-min recovery after the 20 min.
+- Roads (OpenStreetMap, 18 Dec): L 162 through Mödrath to km 19.6; Vinger Weg (farm road) km 20.8-23.6; K 54 (Wissersheim, Rath) km 23.6-27.2; L 51 (Pingsheim, Erp) km 27.2-31.67; L 33 SE km 31.67-32.94; B 265 NE km 32.94-34.22; L 33 ESE to Friesheim km 34.22-37.6.
 - Geometry (km: what; 28 sharp turns, 0.51/km):
   - 0-9.2: 4 corners at km 2.0-2.7, then 6.5 km WSW (240°): warm-up
   - 9.2-13.2: corner cluster (km 9.2, 9.9, 11.7 and six turns within km 12.4-13.2)
   - 13.2-15.7: 2.5 km NW (309°), the sprints; 15.9-19.6: 3.7 km NW (313°), the 5 min, roundabout at about km 18.7 [Pat]
   - 19.6 (-84°) and 20.8 (-88°) into the south stretch
   - 20.8-31.5: 10.7 km S (172°, +0.5%) with moderate bends at km 23.0/23.2 (48°/36°), a state-road intersection at about km 24.8 [Pat] and roundabouts later on [Pat]; this stretch runs on C2's south section (C2 km 0.8-11.6)
-  - 31.5 (-93°, leaving the state road), 1.3 km E (84°); 32.9 (-95°), 33.3 (+112°); 33.3-37.2: 3.9 km ESE; six turns within km 37.2-38.2; 38.2-42.6: 4.5 km ESE
-  - 42.6 (-68°), then 12.0 km NNE (23°, -0.4%) home; last corner at km 54.6
+  - v3 (17 Dec): the L 51 on south to km 31.67 (left, 78°), 1.27 km SE on the L 33 (123-127°), sharp left at km 32.94 (101°) onto the B 265, 1.28 km NE (34-48°, slightly downhill), right at km 34.22 (129°) back onto the L 33; 34.2-37.6: 3.4 km ESE; turns within km 37.6-38.7 (Friesheim); 38.6-43.1: 4.5 km ESE
+  - v4 (from km 43.08; Pat's corrected export of 20 Dec, 32 raw / 19 merged turns, no U-turn; his 19 Dec export had a 125-m spur north on the Kölner Straße with a 180° turn at km 43.28, 62.3 km): straight on east: 38.6-47.3 one 8.7-km ESE stretch (106°, flat; the L 163, Meckenheimer Straße) to Metternich; about 47.3 (-75°) Bergstraße, 0.9 km NE climbing +3.5% to 152 m; about 48.2 (-63°) onto the K 33: 4.7 km NE (35°) down through Rösberg, -1.5% (152 -> 83 m), the reward descent (48.2-52.9); about 52.9 (-75°) Merten: 6.4 km NNW (340°, -0.2%) on the L 183 (Bonn-Brühler-Straße, Walberberg) and the K 1 (Bonnstraße, Schwadorf, Geildorf) to 59.3; then the Nord-Süd-Weg north into Brühl and home at 62.0 (km values of the corrected file; the 19 Dec file read about 0.3 km more from 43.4). Roads: OpenStreetMap / Nominatim, data/route_roads.csv
+  - v3 (17 Dec, replaced after km 43.1): 43.1 (-68°), then 12.0 km NNE (23°, -0.4%) home; last corner at km 55.0
+  - v2 (1 Nov, replaced): 31.5 (-93°, leaving the state road), 1.3 km E (84°); 32.9 (-95°), 33.3 (+112°); 33.3-37.2: 3.9 km ESE; then as v3 minus 0.47 km
+  - The 1-min options (v3 = v4 here; course_sim, 330 W): the L 33 SE from about km 31.8 (0.53-0.56 km in a S wind) or the B 265 from about km 33.05 (0.62-0.69 km, tail-cross wind, 37-42 km/h); the L 33 ESE from km 34.4 (3.2 km straight)
 - Effort positions on 1 Nov (ride GPS matched to the route): sprints km 13.5-13.7 (from a standstill) and 14.0-14.1 (rolling); 5 min km 16.1-18.65 (ended at the roundabout); strap stop at km 20.8 (3:14); compensation bout km 20.9-22.6; 20 min km 22.7-32.7 (10.0 km); 1 min on km 31.6-32.2 eastbound after a short out-and-back in the recovery, which made the ride 2.6 km longer (57.7 km).
 - Issues and fixes [Pat, after the 1 Nov test]:
   1. The 5 min ended right at the roundabout (about km 18.7) with cars approaching, so no finishing kick: start the 5 min slightly earlier (fine unless wind or power change a lot).
@@ -60,6 +66,8 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
   3. He was faster than expected and the wind was lighter, so the end of the 20 min ran into sections meant for recovery and not suited to the test (after leaving the state road at km 31.5). Possible fix: start the 20 min at the beginning of "Vinger Weg" as in the 31 Oct routing.
   - [Pat, 6 Nov] Decision: the route stays as ridden on 1 Nov (komoot 3373226373, unchanged); the issues came mostly from the strap stop, not the route. Keep issues 1-2 in mind (start the 5 min a little earlier; care at the km 24.8 intersection).
   - [mine] On 1 Nov the strap stop and compensation bout used the first 1.9 km of the straight. Started at about km 20.9, a 10 km block would have ended about km 30.9, before the exit.
+  - 1 Nov 20 min on today's km: 22.67 -> 31.53, then 1.1 km on the old v2 section (182.8 W, 30.1 km/h, DWD wind 3-5 km/h). The 20 Dec plan with course positions: plans/4dp_26_12_20.md (final version of 20 Dec, 13:00: 5 min from km 15.35, 20 min from the Vinger Weg turn at km 20.85, 1 min on the L 33 from about 31.8-32.2 or the B 265).
+  - 20 Dec 4DP as ridden (route km of the file; Edge distance about 0.2 km lower by km 15): sprints at 13.6 / 14.0; 5 min 15.79-18.82 (256 W, 36.0 km/h, the roundabout at 18.62 about 20 s before the end; start earlier next time, by about route km 15.35 = Edge 15.15, depending on the wind [Pat]); rest 1 stopped 33 s at the Mödrath junction (km 20.33); 20 min 20.83-30.62 from the Vinger Weg turn (218.5 W, 29.3 km/h into a light SE wind); rest 2 stopped 10 s at the L 51 / L 33 junction (31.68); 1 min 31.87-32.47 on the L 33 (359 W, 36.3 km/h).
 - Wind (south stretch, 172°): south wind = headwind, west wind = crosswind, north wind = tailwind. 20 min at 185 W covers about 9.9 km in calm air, about 8.0 km with a 10 km/h headwind and about 11.9 km with a 10 km/h tailwind (my model then: 72 kg, CdA 0.38, +0.4%). On 1 Nov: 10.0 km at 183 W in near-calm air (Strava weather NE 4 km/h).
 - Status: 4DP ridden Sun 1 Nov 2026 (results in coach_notes.md); the Sat 31 Oct mock ride used most of the loop. [Pat, 6 Nov] Final 4DP ideally Sun 20 Dec, outdoors on C1 if the weather allows (direct comparison), otherwise on the trainer; tests indoors after that.
 
@@ -159,7 +167,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Wind (8.9 km straight): south = crosswind, west = tailwind.
 - Overlap [mine, points within 40 m of a route in the zip]: about 72% lies on known routes (C11 40%, C27 35%, C25 28%, C1 27%); new roads mainly in km 5.9-25.4 (about 16 km).
 - Good for: a 60 km endurance loop from the door; many corners (0.68/km), so not for long steady blocks.
-- Segments on it (21 Nov): Such dir ein schnelles Hinterrad!, Erp-Friesheim, L33 ost, Knallgas runter (segments_other.md; Knallgas runter in segments_bornheim.md); the Römersprint road is ridden in reverse (km 57.9-58.6), so no effort.
+- Segments on it (21 Nov): Such dir ein schnelles Hinterrad, Erp -> Friesheim, L33 Ost, Knallgas runter (segments_other.md; Knallgas runter in segments_bornheim.md); the Römersprint road is ridden in reverse (km 57.9-58.6), so no effort.
 - Status: ridden Sat 21 Nov 2026 (60.4 km, Stages NP 157 W; 13 stops over 20 s, the longest 3.5 min at km 13.9). [Pat 22 Nov] A komoot tour, not shared before the ride; its GPX is in all_routes_22_11.zip [Pat 22 Nov].
 
 #### C10: Speedy loop (62km) (komoot tour 3268834956)
@@ -182,8 +190,8 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Geometry: 46 sharp turns (0.54/km); longest straights 7.7 km SSW (208°, +0.4%, km 7.4-15.0), 7.7 km ENE (72°, -0.4%, km 45.9-53.6), 6.7 km WNW (287°, km 17.7-24.4), 6.5 km NNW (340°, km 75.9-82.4), 5.6 km SE (131°, km 59.0-64.6). Climbs: km 6-10 up the Ville (+90 m; steepest km 7.8-8.9, +36 m at 3.2%, 4.2% over 500 m) and km 70.3-71.2 (+29 m, up to 5.4%); descents of 4% or more at km 12.8-13.2 and km 74.3-75.3.
 - Wind (the two 7.7 km straights): SSW leg: south = headwind, west = quartering headwind; ENE leg: south = crosswind, west = tailwind. Out to the west and north-west, back east: an east wind is a tailwind out and a headwind on km 39-54.
 - Overlap [mine, points within 40 m]: about 91% on known routes (C25 34%, C27 33%, C29 29%, C16 26%, C18 25%, C1 23%); new roads km 1.7-2.9, 3.7-5.7 and 43.8-45.6 (about 5 km).
-- Segments in riding direction: Kurfürsten Sprint km 0.6-1.1, Mount Phantasialand km 7.4-9.0, Knallgas runter km 74.6-75.4; in reverse: Otto-Wels-Sprint km 4.1-5.7, Erp-Friesheim km 21.2-23.7.
-  - [22 Nov, `segments_tool.on_route` on v2, start km] Kurfürsten Sprint and Kurfürsten Sprint lang 0.6, No10 revers 2.3, Mount Phantasialand 7.4, RM Phanta go 8.1, Swister Turm runter 12.8, Nörvenich 5km TT 45.9, Nörvenich 6k TT 47.5, Erdbeer-Radweg 57.6, Sprint von A553 zur A61 64.8, Mur von Metternich 71.7, Metternich Climb 71.8, Knallgas runter 75.8, Ortsschildsprint Brühl City 81.5; in reverse Otto-Wels-Sprint 5.7, Zum Swister Turm 13.5, Erp-Friesheim 23.7.
+- Segments in riding direction: Kurfürsten Sprint km 0.6-1.1, Mount Phantasialand km 7.4-9.0, Knallgas runter km 74.6-75.4; in reverse: Otto-Wels-Sprint km 4.1-5.7, Erp -> Friesheim km 21.2-23.7.
+  - [22 Nov, `segments_tool.on_route` on v2, start km] Kurfürsten Sprint and Kurfürsten Sprint lang 0.6, No10 revers 2.3, Mount Phantasialand 7.4, RM Phanta go 8.1, Swister Turm runter 12.8, Nörvenich 5 km TT 45.9, Nörvenich 6 km TT 47.5, Erdbeer-Radweg 57.6, Sprint von A553 zur A61 64.8, Mur von Metternich 71.7, Metternich Climb 71.8, Knallgas runter 75.8, Ortsschildsprint Brühl City 81.5; in reverse Otto-Wels-Sprint 5.7, Zum Swister Turm 13.5, Erp -> Friesheim 23.7.
 - v2 [Pat 22 Nov, 12:06]: 86.4 km, +267 m, 49 sharp turns; it differs only at km 53.7-54.5 (past the ED petrol station in Gymnich, 15 m off at km 54.1: the refill) and km 57.1-60.8 (vs v1 km 56.2-59.6); the km figures below are v1.
 - [Pat] Refill first planned just after km 55 in Dirmerzheim (v1 passes it at km 55.0); [Pat 22 Nov] the ED petrol station instead (slightly earlier, on the route). [mine; Sunday opening hours from Google Maps, 22 Nov] Alternatives on or near the route: JET petrol station Siemensstraße, Lechenich (24 h, about 60 m off at km 59.2); Esso Römerhofweg (Sun 08-22 h, 350 m off at km 58.7); ED petrol station Gymnich (Sun 08-21 h, 370 m off at km 53.6); Bäckerei Lennartz, Lechenich (Sun 07-17 h, 850 m off at km 57-59).
 - Shortcuts [mine, straight-line gaps; check the roads]: km 18-22 to km 59-62 (Lechenich) 3.5-4.5 km = about 50 km in total; km 29 to km 42 about 4.5 km = about 75 km; from km 55 straight home about 9 km = about 65 km.
@@ -203,7 +211,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Time for Sat 5 / Sun 6 Dec [mine, 30 Nov; sunset 16:28 both days; `analysis_tools.py --plan`, 120 W]: 4:09 h calm, 4:14 h WNW 10 km/h, 4:21 h ESE 15 km/h; plus perhaps 2-3% for the cold air (0-3 C) and winter kit, not in the model; from 11:15 home 15:23-15:35 moving only; sunset 16:28 (civil dusk 17:07); start 11:00-11:30, 11:45 at the latest; every clock check 5 min earlier than for 29 Nov.
 - Shortcuts [mine, straight-line gaps; check the roads]: km 15-20 to km 64.6 (6.6-7.1 km) = about 62-65 km in total; km 22-25 to km 53.5 (6.6-7.2 km) = about 76-78 km; from km 33 on no cut saves more than about 7 km.
 - Refills [mine; OSM via Nominatim, 22 Nov; verify the Sunday hours]: JET, Nideggener Straße 175, Düren-Rölsdorf (km 39.2, 20 m off; Pat's waypoint; Sun 08-23 h); PM Friedrich-Ebert-Platz, Düren (km 37.0, 32 m, 24/7); Westfalen, Nikolaus-Otto-Straße, Düren-Kreuzau (km 41.4, 56 m; 05:30-21 h / 24/7); Markant Distelrath (km 35.1, 26 m); Total Morschenich (km 33.8, 30 m, 24/7). Earlier: Aral Bahnhofstraße 57, Hochkirchen/Nörvenich (km 23.8, 170 m); Aral Liblar (km 8.3). Later top-ups: Aral Bonner Straße 70, Weilerswist (km 74.4, 52 m, 24/7), Shell Parkallee 3, Weilerswist (km 74.5, 110 m), Shell Vorgebirgsstraße 97, Heimerzheim (km 81.2, 39 m), Shell Bonn-Brühler-Straße 6, Merten (km 90.2, 31 m), PM Pingsdorfer Straße 51, Brühl (km 96.8, 24/7).
-- Segments on it [23 Nov, `segments_tool.on_route`, start km]: in riding direction Erp-Friesheim 64.7, L33 ost 70.2, Knallgas runter 88.7 (the Rösberg descent), Ortsschildsprint Brühl City 94.6; in reverse Kierberger Sprint 0.9, Liblarer->Bleibtreu See 5.5, Erdbeer-Radweg 11.4, Nörvenich 6k TT 20.7, Nörvenich 5km TT 22.2, Kurfürsten Sprint and Kurfürsten Sprint lang 99.3.
+- Segments on it [23 Nov, `segments_tool.on_route`, start km]: in riding direction Erp -> Friesheim 64.7, L33 Ost 70.2, Knallgas runter 88.7 (the Rösberg descent), Ortsschildsprint Brühl City 94.6; in reverse Kierberger Sprint 0.9, Liblarer -> Bleibtreu See 5.5, Erdbeer-Radweg 11.4, Nörvenich 6 km TT 20.7, Nörvenich 5 km TT 22.2, Kurfürsten Sprint and Kurfürsten Sprint lang 99.3.
 - Overlap [mine, points within 40 m of the other routes in the zip]: 66% (C30 31%, C25 31%, C29 25%, C1 24%); not on any of them: km 22.3-49.6 (most of the stretch from Nörvenich via Düren to the Kreuzau side), km 61.3-63.3 and km 85.0-88.2 (the Ville above Rösberg).
 - [Pat] The current plan for the first 100 km ride; he may adjust it. [Pat, 6 Nov] Planned for Sun 29 Nov (all weekends possible, Sundays preferred); [Pat 28 Nov] moved to Sun 6 Dec (provisional; Thursday's forecast decides; fallback Sun 13 Dec); sunset 16:28 on 6 Dec, 16:26 on 13 Dec.
 - [plan, 23 Nov; for 29 Nov, superseded: the plan for 6 Dec is in coach_notes.md section 7] Week 3, Sun 29 Nov: start 11:00-11:30 (11:45 at the latest), Stages 115-125 W (cap 135) evenly, no segment efforts, refill at the JET Rölsdorf; clock checks: km 25 by 13:00, leave the refill by 13:40 (coach_notes.md section 7). Sat 28: reconnaissance of km 80-100.
@@ -237,7 +245,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Distance from home [mine, straight line, route km : km]: 0:0, 10:8, 20:15, 30:24, 40:33, 50:39, 60:35, 70:31, 80:24, 90:16, 100:12, 110:8.
 - Geometry: 74 sharp turns (0.62/km); longest straights 9.5 km WSW (243°, +1.4%, km 31.3-40.8), 9.3 km ENE (60°, -0.8%, km 69.9-79.2), 9.0 km ENE (62°, km 81.5-90.5), 8.8 km ESE (107°, km 92.4-101.2).
 - Climbs [mine; komoot elevations]: km 42.6: 6.1 km +242 m (4.0%, 182 -> 424 m, steepest 500 m 7.7%); km 53.1: 1.9 km +143 m (7.5%, 226 -> 369 m) with about 0.8 km at about 14% (km 53.2-54.0, 232 -> 343 m in the raw points; steepest 500 m 15.7%); km 63.0: 3.2 km +169 m (5.3%, 155 -> 324 m, steepest 500 m 8.4%); km 73.4: 0.8 km +34 m.
-- Segments [mine, tentative: length, grade and top match, but these to-do segments have no geometry yet]: the km 42.6 climb looks like 'schmidt ganz und gar' (6.58 km, 4.0%, up to 415 m) and the km 53.1 climb ends at 369 m like 'Grillhütte Scheidbaum Climb' (2.22 km, 7.7%, 197-369 m). Tracked segments on it (`segments_tool.on_route`, start km): Erp-Friesheim 93.1, L33 ost 98.0, Knallgas runter 109.0 (the Rösberg descent), Ortsschildsprint Brühl City 114.7; in reverse Kierberger Sprint 0.9, Liblarer->Bleibtreu See 5.2, Seestrasse 6.5, Bonnstraße Climb 116.2.
+- Segments [mine, tentative: length, grade and top match, but these to-do segments have no geometry yet]: the km 42.6 climb looks like 'Schmidt ganz und gar' (6.58 km, 4.0%, up to 415 m) and the km 53.1 climb ends at 369 m like 'Grillhütte Scheidbaum Climb' (2.22 km, 7.7%, 197-369 m). Tracked segments on it (`segments_tool.on_route`, start km): Erp -> Friesheim 93.1, L33 Ost 98.0, Knallgas runter 109.0 (the Rösberg descent), Ortsschildsprint Brühl City 114.7; in reverse Kierberger Sprint 0.9, Liblarer -> Bleibtreu See 5.2, Seestraße 6.5, Bonnstraße Climb 116.2.
 - Power on the steep ramp [mine, physics at 68 kg]: at 14% 130 W gives about 4.7 km/h (37 rpm on 34x34), 180 W 6.5 km/h (52 rpm), 200 W 7.2 km/h (57 rpm), so about 6.5-7.5 min at 180-200 W (threshold or above), or walking: not compatible with a Z2 cap. The 7.5% average at 130-150 W is about 8.4-9.6 km/h (67-76 rpm), the 4% climb about 13.7-15.4 km/h.
 - Wind (9.5 km WSW leg): west = headwind out, and the ENE legs bring him home downwind; south = quartering headwind out.
 - Time [mine, model factor 1.046 from flat rides]: about 5:36 h moving at 120 W calm (5:29 at 125 W, 5:43 at 115 W) plus stops. In December (sunset 16:26-16:28) that means starting by about 10:30-10:45; at 300-424 m the Eifel is a few degrees colder than home (frost and ice in winter).
@@ -272,7 +280,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Type: loop away from home, 38.0 km, +70/-71 m by my smoothing (komoot +93 m), steepest 500 m +2.2%, highest point 141 m; start 50.7900 N, 6.7555 E, just south of Lechenich [Pat] (11.4 km WSW of home in a straight line), the same start as C33.
 - Geometry: 14 sharp turns (0.37/km); longest straights 6.7 km ENE (77°, km 25.1-31.8), 6.2 km NW (324°, km 12.5-18.7), 4.6 km SW (215°, +0.7%, km 0-4.6), 3.7 km W (263°, km 6.0-9.7).
 - Wind (6.7 km ENE leg): south = crosswind, west = tailwind; the W and SW legs at the start go into a west wind.
-- Overlap [mine]: 87% on known routes (Road cycling 86km 51%, 100km 3 28%, century 25%, C24 24%); new only at the start and the end (km 0-3.3, 36.6-38.0). Segments on it: Nörvenich 5km TT (km 26.5, forward).
+- Overlap [mine]: 87% on known routes (Road cycling 86km 51%, 100km 3 28%, century 25%, C24 24%); new only at the start and the end (km 0-3.3, 36.6-38.0). Segments on it: Nörvenich 5 km TT (km 26.5, forward).
 - [Pat 29 Nov] Both C32 and C33 start just south of Lechenich, close enough to reach quickly for a time trial or an intense session there; no route from home to the start yet (just the loops).
 - Time [mine]: about 1:32 h moving at 120 W calm; the ride to the start and back comes on top (by road probably 2 x 12-14 km [mine, not routed]).
 - komoot sport type: touring bicycle (not road bike), so komoot may have chosen paths; Pat checks routes himself.
@@ -283,7 +291,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Type: loop away from home, 50.1 km, +97/-98 m by my smoothing (komoot +124 m), steepest 500 m +2.2%, highest point 164 m; start 50.7900 N, 6.7551 E, just south of Lechenich [Pat] (11.5 km WSW of home), the same start as C32.
 - Geometry: 19 sharp turns (0.38/km); longest straights 8.6 km E (81°, km 35.2-43.8), 8.0 km NNW (332°, km 18.1-26.1), 5.3 km WNW (303°, km 10.1-15.4), 4.7 km SW (215°, km 0-4.7).
 - Wind (8.6 km E leg): south = crosswind, west = tailwind; the WNW leg goes into a west wind.
-- Overlap [mine]: 61% on known routes (century 27%, 100km 3 25%, the 20 / 30 km uninterrupted routes 15% each; under 15% on C24 despite the similar name); new stretches km 0-3.3, 5.3-6.8, 7.3-10.0, 18.1-19.2, 25.1-28.2, 30.3-33.1, 33.4-37.1, 48.6-50.1. Segments on it: Nörvenich 5km TT (km 38.5, forward).
+- Overlap [mine]: 61% on known routes (century 27%, 100km 3 25%, the 20 / 30 km uninterrupted routes 15% each; under 15% on C24 despite the similar name); new stretches km 0-3.3, 5.3-6.8, 7.3-10.0, 18.1-19.2, 25.1-28.2, 30.3-33.1, 33.4-37.1, 48.6-50.1. Segments on it: Nörvenich 5 km TT (km 38.5, forward).
 - Time [mine]: about 2:02 h moving at 120 W calm, plus the ride to the start and back.
 - komoot sport type: touring bicycle (as C32).
 - Good for: a flat loop with two 8 km straights: [Pat] time trials or intense sessions near Lechenich, steady state.
@@ -298,7 +306,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 
 #### C6: benchmark segments (moved to the segment docs on 6 Nov 2026)
 - Segment definitions, PRs and every tracked effort now live in the segment docs (segments.md and the town files, built by `segments_tool.py`); the notes below are the older list, all of it now in those docs.
-- Kurfürsten Sprint (0.48 km, 43 s) 305 W; VochemBerg III (0.56 km, 4.9%, 1:25) 277 W; Flammgasse Climb (Bornheim, 0.57 km, 9.8%, 2:16) 270 W; Mount Phantasialand (1.56 km, 3.5%, 3:41) 248 W; Raus aus der Stadt (1.16 km, 1:55) 246 W.
+- Kurfürsten Sprint (0.48 km, 43 s) 305 W; Vochem Berg III (0.56 km, 4.9%, 1:25) 277 W; Flammgasse Climb (Bornheim, 0.57 km, 9.8%, 2:16) 270 W; Mount Phantasialand (1.56 km, 3.5%, 3:41) 248 W; Raus aus der Stadt (1.16 km, 1:55) 246 W.
 - Kierberger Sprint (0.74 km): 279 W in 1:15 on 17 Oct (271 W in 1:09 on 27 Sep is still the best time).
 - Theodor-Heuss Downforce (1.27 km descent): 256 W in 1:43 (27 Sep).
 - Mühlenbach Climb (0.77 km, 4.2%): 192 W in 2:27 on 17 Oct, the first effort with a power meter (earlier 2:35 at about 169 W, estimated).
@@ -306,7 +314,7 @@ Purpose: one place where Claude finds every route Pat uses, sorted by purpose, s
 - Fischenich Berg (1.05 km, +51 m): 175 s at 257 W (17 Oct): in segments.md since 8 Nov.
 - Fischenich Berg Gleise -> Ampel (0.85 km, +42 m): 143 s at 261 W (17 Oct, PR 2:23): in segments.md since 8 Nov.
 - Die UtkDoe Challenge (0.94 km, flat): 76 s at 283 W (8 Oct, PR).
-- Not yet attempted: Vochem (8704202, 1.44 km, 3%; [Pat 8 Nov] the relevant one, not Vochem Climb) and the steep climbs (Venusberg "Die Mauer", Stationsweg Kreuzberg, Jennerstraße Climb, Climb zur Jugendakademie and 16 more in Bonn, Bornheim, the Siebengebirge and the Ahr valley): all in the to-do list of segments.md since 8 Nov.
+- Not yet attempted: Vochem (8704202, 1.44 km, 3%; [Pat 8 Nov] the relevant one, not Vochem Climb) and the steep climbs (Venusberg (Die Mauer), Stationsweg Kreuzberg, Jennerstraße Climb, Climb zur Jugendakademie and 16 more in Bonn, Bornheim, the Siebengebirge and the Ahr valley): all in the to-do list of segments.md since 8 Nov.
 
 ### Special courses
 
@@ -382,6 +390,19 @@ Starred in Strava in August (18) and September (1); all start at or near home ex
 - U6 plus a 1.5 km extension (km 4.1-5.6, the only stretch not on U2, U3 or U6); 59% on U2, 58% on U3.
 - Good for: the long-run build without the park's closing time (as U6).
 - Status: new on 28 Nov 2026 (Pat), not run yet; in all_routes_28_11.zip.
+
+### U9: Schlosspark loop with the castle part, 1.6 km (komoot tour 3429059252 "schlosspark 1.7 km loop"; Pat's GPX of 18 Dec, third-party route export)
+- Loop, 1.675 km on komoot, 1.61 km by GPS (18 Dec: 4 laps of 1.603-1.620 km; komoot reads the park loops 3-4% long), flat (+6 m by my smoothing); the main part near the castle; komoot start 50.8251 N, 6.9106 E (about 2.4 km from home; Pat's 18 Dec run came in from the Kurfürstenstraße).
+- Geometry: a rounded north-west corner (about 180° over about 140 m in three or four bends on the 18 Dec track; komoot draws it as right-angle steps), otherwise straight park avenues; 4 sharp turns by routes_tool.
+- Strava: private segment "Schlosspark extended loop" (42652802, 1.607 km): 9:22 / 9:42 / 9:34 / 9:35 on 18 Dec (easy).
+- Good for: easy and long runs with fewer laps than U1 (5.6 laps for 9 km); time a 5.0 km mark only by the phone (no whole-lap 5K).
+- Status: run on 18 Dec 2026 (4 laps, 5:49 /km); added [Pat 18 Dec].
+
+### U10: Schlosspark 900 m loop, open front part (komoot tour 3429070931 "schlosspark 900 m loop"; Pat's GPX of 18 Dec, komoot's own export)
+- Loop, 0.889 km on komoot (probably about 0.86-0.87 km by GPS), flat; a long narrow rectangle: about 300 m N (344°), the north-west corner (shared with U9), about 300 m S (164°), about 120 m E (81°).
+- Geometry: [Pat 18 Dec] without the sharp turns of U1; the other two corners about 80-95°; the two 300 m straights suit strides and lap-timed reps.
+- Good for: intervals by laps while the 400 m track is closed (21 Dec-6 Jan [Pat 18 Dec]): 1 lap per rep at 5K goal pace (about 3:50-3:56 for 0.87-0.89 km at 4:25-4:30 /km); the 24 Dec benchmark if the lap and corners are fine on Tue 22 Dec.
+- Status: not run yet; Pat adds a Strava segment once he has run it; added [Pat 18 Dec].
 
 ## Template for new routes
 ```

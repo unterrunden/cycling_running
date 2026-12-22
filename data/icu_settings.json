@@ -1,5 +1,5 @@
 {
- "read": "2026-12-14 (intervals.icu, built-in browser: /api/athlete settings, activities.csv, wellness.csv, power-curves); rechecked 14 Dec 18:15 after Pat's fixes: resting HR setting 50, wellness 14-15 Nov 50 (were 108 / 91), 13 Dec 50 added, RPE 12 Dec 5 (was 4); the CSV exports lagged the edits, the per-day / per-activity JSON had them",
+ "read": "2026-12-22 15:30 (intervals.icu, built-in browser: settings, activities.csv, the per-activity JSON of the 18 Oct entries); 22 Dec 14:45 the full refresh; earlier 2026-12-14",
  "athlete_id": "i709812",
  "ride": {
   "types": [
@@ -8,10 +8,10 @@
    "MountainBikeRide",
    "VirtualRide"
   ],
-  "ftp": 185,
-  "indoor_ftp": 185,
-  "w_prime": 20400,
-  "p_max": 715,
+  "ftp": 190,
+  "indoor_ftp": 190,
+  "w_prime": 18500,
+  "p_max": 750,
   "lthr": 172,
   "max_hr": 195,
   "hr_zones": [
@@ -32,12 +32,13 @@
   ],
   "mmp_model": {
    "type": "FFT_CURVES",
-   "cp": 194,
-   "w_prime": 18150,
-   "p_max": 715,
-   "ftp": 199
+   "criticalPower": 203,
+   "wPrime": 15300,
+   "pMax": 741,
+   "ftp": 208,
+   "note": "22 Dec read; 20 Dec read: CP 203 / W' 18261 / Pmax 741 / FTP 208"
   },
-  "updated": "2026-12-01T20:46:11Z"
+  "updated": "2026-12-21T18:17:26Z"
  },
  "run": {
   "lthr": 181,
@@ -59,13 +60,17 @@
    114,
    999
   ],
-  "updated": "2026-12-01T20:46:29Z"
+  "updated": "2026-12-22T14:00:06Z",
+  "ftp": 190,
+  "w_prime": 18500,
+  "p_max": 750,
+  "note": "FTP 190 / W' 18500 / Pmax 750 (set by Pat on 21-22 Dec; was 185 / 20400, then 195 on 21 Dec); unused, runs have no power"
  },
  "weight_kg": 56,
  "icu_resting_hr": 50,
  "weight_sync": "STRAVA",
  "gear_km": {
-  "huh": 1746.6,
+  "huh": 1732.7,
   "huh (indoor)": 756.4,
   "mtb": 10.5
  },
@@ -79,5 +84,6 @@
   "zwift": false
  },
  "power_curve_note": "intervals.icu's power curve mixes the KICKR (MyWhoosh files) and the Stages (outdoor rides); the type filter did not separate them. 20 min 209 W (1 Dec, KICKR), 60 min 175 W (12 Nov). vo2max_5m 57.6.",
- "eftp": "Ride_eftp 197.8 W on 14 Dec (199 after the 1 Dec test)"
+ "eftp": "Ride_eftp 197.8 W on 14 Dec (199 after the 1 Dec test)",
+ "runs_reimported": "22 Dec read: every run since 3 Oct now comes from Garmin Connect (i-IDs created about 21 Dec) instead of Strava: Strava runs were imported into Garmin Connect around 21 Dec (manufacturer STRAVA there) and three manual parts were added there (18 Oct 2.22 km, 10 Nov 0.86 km, 25 Nov 3.49 km, deviceId 0, with an average HR); intervals.icu took the Garmin copies. Their load is the pace load and lower than before (6 Dec 74 -> 43, 11 Dec 57 -> 28; intensity 61-80% against 87-106%), and the 18 Oct manual part is listed twice (21133685809 from Strava at 16:55, i226341363 from Garmin at 17:00; 21 load each); cleaned up by Pat on 22 Dec: the Strava copy 21133685809 carries no load in its activity JSON since (activities.csv still lists 21 for it, as the CSV export lags edits)"
 }

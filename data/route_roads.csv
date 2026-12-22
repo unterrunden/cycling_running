@@ -1,0 +1,118 @@
+route,km,ref,road,place,kind
+4dp v3.gpx,19.0,L 162,L 162,Mödrath,secondary
+4dp v3.gpx,19.5,L 162,L 162,Mödrath,secondary
+4dp v3.gpx,20.0,,Neustraße,Mödrath,residential
+4dp v3.gpx,20.5,,Drieschweg 17,Mödrath,unclassified
+4dp v3.gpx,21.0,,Vinger Weg,Langenich,track
+4dp v3.gpx,21.5,,Vinger Weg,Langenich,track
+4dp v3.gpx,22.0,,Vinger Weg,Kerpen,track
+4dp v3.gpx,22.5,,Vinger Weg,Kerpen,track
+4dp v3.gpx,23.0,,Vinger Weg,Kerpen,track
+4dp v3.gpx,23.5,,Vinger Weg,Nörvenich,track
+4dp v3.gpx,24.0,K 54,Am Wissersheimer Fließ,Wissersheim,unclassified
+4dp v3.gpx,24.5,K 54,Am Wissersheimer Fließ,Wissersheim,unclassified
+4dp v3.gpx,25.0,K 54,K 54,Wissersheim,tertiary
+4dp v3.gpx,25.5,K 54,K 54,Rath,tertiary
+4dp v3.gpx,26.0,K 54,K 54,Rath,tertiary
+4dp v3.gpx,26.5,K 54,K 54,Rath,tertiary
+4dp v3.gpx,27.0,K 54,K 54,Rath,tertiary
+4dp v3.gpx,27.5,L 51,L 51,Pingsheim,secondary
+4dp v3.gpx,28.0,L 51,L 51,Pingsheim,secondary
+4dp v3.gpx,28.5,L 51,L 51,Nörvenich,secondary
+4dp v3.gpx,29.0,L 51,L 51,Nörvenich,secondary
+4dp v3.gpx,29.5,L 51,L 51,Erp,secondary
+4dp v3.gpx,30.0,L 51,L 51,Erp,secondary
+4dp v3.gpx,30.5,L 51,L 51,Erp,secondary
+4dp v3.gpx,31.0,L 51,L 51,Erp,secondary
+4dp v3.gpx,31.5,L 51,L 51,Erp,secondary
+4dp v3.gpx,32.0,L 33,L 33,Erp,secondary
+4dp v3.gpx,32.5,L 33,L 33,Erp,secondary
+4dp v3.gpx,33.0,B 265,B 265,Erp,primary
+4dp v3.gpx,33.5,B 265,B 265,Erp,primary
+4dp v3.gpx,34.0,B 265,B 265,Erp,primary
+4dp v3.gpx,34.5,L 33,L 33,Friesheim,secondary
+4dp v3.gpx,35.0,L 33,L 33,Friesheim,secondary
+4dp v3.gpx,35.5,L 33,L 33,Friesheim,secondary
+4dp v3.gpx,36.0,L 33,L 33,Friesheim,secondary
+4dp v3.gpx,36.5,L 33,L 33,Friesheim,secondary
+4dp v3.gpx,37.0,L 33,L 33,Friesheim,secondary
+4dp v3.gpx,37.5,L 33,Weilerswister Straße,Friesheim,secondary
+4dp v3.gpx,38.0,,Bolzengasse,Friesheim,residential
+4dp v4.gpx,18.3,L 162,L 162,Kerpen,secondary
+4dp v4.gpx,18.4,L 162,L 162,Kerpen,secondary
+4dp v4.gpx,18.6,L 162,L 162,Kerpen,secondary
+4dp v4.gpx,19.0,L 162,L 162,Mödrath,secondary
+4dp v4.gpx,19.5,L 162,L 162,Mödrath,secondary
+4dp v4.gpx,20.0,,Neustraße,Mödrath,residential
+4dp v4.gpx,20.4,,Drieschweg 17,Mödrath,unclassified
+4dp v4.gpx,20.5,,Drieschweg 17,Mödrath,unclassified
+4dp v4.gpx,20.6,,Drieschweg 17,Mödrath,unclassified
+4dp v4.gpx,20.7,,Vinger Weg,Langenich,track
+4dp v4.gpx,20.9,,Vinger Weg,Langenich,track
+4dp v4.gpx,21.0,,Vinger Weg,Langenich,track
+4dp v4.gpx,21.5,,Vinger Weg,Langenich,track
+4dp v4.gpx,22.0,,Vinger Weg,Kerpen,track
+4dp v4.gpx,22.5,,Vinger Weg,Kerpen,track
+4dp v4.gpx,23.0,,Vinger Weg,Kerpen,track
+4dp v4.gpx,23.5,,Vinger Weg,Nörvenich,track
+4dp v4.gpx,24.0,K 54,Am Wissersheimer Fließ,Wissersheim,unclassified
+4dp v4.gpx,24.5,K 54,Am Wissersheimer Fließ,Wissersheim,unclassified
+4dp v4.gpx,25.0,K 54,K 54,Wissersheim,tertiary
+4dp v4.gpx,25.5,K 54,K 54,Rath,tertiary
+4dp v4.gpx,26.0,K 54,K 54,Rath,tertiary
+4dp v4.gpx,26.5,K 54,K 54,Rath,tertiary
+4dp v4.gpx,27.0,K 54,K 54,Rath,tertiary
+4dp v4.gpx,27.5,L 51,L 51,Pingsheim,secondary
+4dp v4.gpx,28.0,L 51,L 51,Pingsheim,secondary
+4dp v4.gpx,28.5,L 51,L 51,Nörvenich,secondary
+4dp v4.gpx,29.0,L 51,L 51,Nörvenich,secondary
+4dp v4.gpx,29.1,L 51,L 51,Nörvenich,secondary
+4dp v4.gpx,29.5,L 51,L 51,Erp,secondary
+4dp v4.gpx,29.7,L 51,L 51,Erp,secondary
+4dp v4.gpx,30.0,L 51,L 51,Erp,secondary
+4dp v4.gpx,30.3,L 51,L 51,Erp,secondary
+4dp v4.gpx,30.5,L 51,L 51,Erp,secondary
+4dp v4.gpx,31.0,L 51,L 51,Erp,secondary
+4dp v4.gpx,31.1,L 51,L 51,Erp,secondary
+4dp v4.gpx,31.2,L 51,L 51,Erp,secondary
+4dp v4.gpx,31.5,L 51,L 51,Erp,secondary
+4dp v4.gpx,31.7,L 33,L 33,Erp,secondary
+4dp v4.gpx,31.9,L 33,L 33,Erp,secondary
+4dp v4.gpx,32.0,L 33,L 33,Erp,secondary
+4dp v4.gpx,32.5,L 33,L 33,Erp,secondary
+4dp v4.gpx,33.0,B 265,B 265,Erp,primary
+4dp v4.gpx,33.5,B 265,B 265,Erp,primary
+4dp v4.gpx,34.0,B 265,B 265,Erp,primary
+4dp v4.gpx,34.5,L 33,L 33,Friesheim,secondary
+4dp v4.gpx,35.0,L 33,L 33,Friesheim,secondary
+4dp v4.gpx,35.5,L 33,L 33,Friesheim,secondary
+4dp v4.gpx,36.0,L 33,L 33,Friesheim,secondary
+4dp v4.gpx,36.5,L 33,L 33,Friesheim,secondary
+4dp v4.gpx,37.0,L 33,L 33,Friesheim,secondary
+4dp v4.gpx,37.5,L 33,Weilerswister Straße,Friesheim,secondary
+4dp v4.gpx,38.0,,Bolzengasse,Friesheim,residential
+4dp v4.gpx,43.0,L 163,L 163,Weilerswist,secondary
+4dp v4.gpx,43.1,L 194,Kölner Straße,Weilerswist,secondary
+4dp v4.gpx,44.0,L 163,L 163,Weilerswist,secondary
+4dp v4.gpx,45.0,L 163,Meckenheimer Straße,Metternich,secondary
+4dp v4.gpx,46.0,L 163,Meckenheimer Straße,Metternich,secondary
+4dp v4.gpx,47.0,L 163,Meckenheimer Straße,Metternich,secondary
+4dp v4.gpx,47.3,L 163,Meckenheimer Straße,Metternich,secondary
+4dp v4.gpx,48.0,,Bergstraße,Metternich,residential
+4dp v4.gpx,48.2,,Bergstraße,Metternich,residential
+4dp v4.gpx,49.0,K 33,K 33,Metternich,tertiary
+4dp v4.gpx,50.0,K 33,K 33,Rösberg,tertiary
+4dp v4.gpx,51.0,K 33,Metternicher Straße,Rösberg,tertiary
+4dp v4.gpx,52.0,K 33,Proffgasse,Rösberg,tertiary
+4dp v4.gpx,52.9,K 33,Schubertstraße,Merten,tertiary
+4dp v4.gpx,53.0,L 183,Bonn-Brühler-Straße,Merten,secondary
+4dp v4.gpx,54.0,L 183,Bonn-Brühler-Straße,Merten,secondary
+4dp v4.gpx,55.0,L 183,Walberberger Straße,Walberberg,secondary
+4dp v4.gpx,56.0,L 183,Walberberger Straße,Walberberg,secondary
+4dp v4.gpx,57.0,K 1,Bonnstraße,Schwadorf,tertiary
+4dp v4.gpx,58.0,K 7,Otto-Wels-Straße,Geildorf,tertiary
+4dp v4.gpx,59.0,,Bonnstraße,Geildorf,residential
+4dp v4.gpx,59.5,,Clemens-August-Straße,Brühl,residential
+4dp v4.gpx,60.0,,Nord-Süd-Weg,Brühl,path
+4dp v4.gpx,61.0,,Freiherr-vom-Stein-Straße,Brühl,residential
+4dp v4.gpx,61.5,L 183,Römerstraße,Brühl,secondary

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selfcheck.py - regression test of the coaching toolkit (analysis_tools.py, routes_tool.py, cp_lib.py, segments_tool.py, digest_tool.py; 2026-11-28).
+"""selfcheck.py - regression test of the coaching toolkit (analysis_tools.py, routes_tool.py, cp_lib.py, segments_tool.py, digest_tool.py; 2026-12-22).
 
 Run in a fresh chat after cloning the repo:   pip install fitparse scipy pandas --break-system-packages ; python3 selfcheck.py
 It reproduces numbers that were validated against Strava / the chats (20 Sep ride, 22 Sep hour, route geometry, C19 loop, 5K trial, 4DP ...),
@@ -648,8 +648,8 @@ def main():
               abs(vd - 41.2) < 0.05 and abs(r10[1] - 2925) < 3 and abs(r10[2] - 2940) < 3 and cr[0][0] == 200 and abs(cr[1][2] - 106.8) < 0.05
               and len(cr) == 13 and abs(c15[0][1] - 70.0) < 0.05 and abs(c15[1][2] - 93.33) < 0.05 and abs(cn[-1][1] - 1335) < 1e-6
               and abs(kn[0][1] - 278) < 1e-6 and abs(kn[1][1] - 550) < 1e-6, "%.2f %s" % (vd, [round(v) for v in r10[1:3]]))
-        bm = rp.benchmark("8:55", 7, "4:40", 300)
-        check("run_pacing.benchmark: the 24 Dec reading rules (A RPE 7 -> 22:15 course; B +300 m -> 1500 m about 5:50) and a VDOT reading",
+        bm = rp.benchmark17("8:55", 7, "4:40", 300)
+        check("run_pacing.benchmark17: the first 24 Dec reading rules (A RPE 7 -> 22:15 course; B +300 m -> 1500 m about 5:50) and a VDOT reading",
               "22:15" in bm["rule_5000"] and "5:50" in bm["rule_1500"] and abs(bm["pred_1500_from_b"] - 350) < 5, "%.1f s" % bm["pred_1500_from_b"])
         w = pd.read_csv(os.path.join(HERE, "data", "weather_cache.csv"), dtype={"id": str})
         c = pd.read_csv(os.path.join(HERE, "data", "session_context.csv"), dtype=str, keep_default_na=False)
@@ -746,6 +746,37 @@ def main():
             m = [l for l in open(os.path.join(out, "MAPPING_t.txt")).read().split("\n") if l[:1].isdigit()]
         check("handover MAPPING without renames starts at '1. ADD' and numbers on (1. ADD, 2. DELETE)", m == ["1. ADD or REPLACE (flat zip; file -> repo folder):", "2. DELETE:"], str(m))
     guarded(handover_mapping)
+
+    def tools_26_12_22():                                                # routes_tool v4 (routes by name, climbs, card) and the rebuilt benchmark reader (22 Dec)
+        import routes_tool as rt, importlib.util, segments_tool as st
+        if not rt._newest_zip(): return skip("routes_tool v4", "no exports/all_routes_*.zip")
+        names = rt.route_list(); f = rt.route_path("4dp v4")
+        cl = rt.climbs("4dp v4"); met = [c for c in cl if 47.0 < c["k0"] < 48.0]
+        kat = [c for c in rt.climbs("111km") if 100.0 < c["k0"] < 101.0]
+        segs = {s["name"]: s for s in st.load_segments(os.path.join(HERE, "data", "segments.json"))["segments"]}
+        ok = (len(names) == 41 and f and f.endswith("4dp v4.gpx") and abs(rt.analyse("4dp v4")["km"] - 61.98) < 0.05 and len(met) == 1 and 25 <= met[0]["gain"] <= 33
+              and float(segs["Metternich -> K33"]["elev_diff"]) == 31 and len(kat) == 1 and 34 <= kat[0]["gain"] <= 42 and float(segs["Katzenbuckel Weilerswist"]["elev_diff"]) == 37)
+        check("routes_tool v4: 41 routes by name from the newest zip; climbs match Strava's segments (Metternich on 4dp v4 +%.0f m vs 31; Katzenbuckel on 111km +%.0f m vs 37)"
+              % (met[0]["gain"] if met else -1, kat[0]["gain"] if kat else -1), ok, "%d routes, %d / %d climbs" % (len(names), len(met), len(kat)))
+        card = rt.route_card("4dp v4", show=False)
+        check("routes_tool v4: the 4dp v4 card lists 40 segments on the route (Metternich Climb forward) and 2:34 h at 120 W", "segments on it (40)" in card and "Metternich Climb" in card and "2:34 h" in card, card.split("\n")[0][:80])
+        spec = importlib.util.spec_from_file_location("run_pacing", os.path.join(HERE, "helpers", "run_pacing.py")); rp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rp)
+        a = rp.benchmark("5:55", 8, 9, "13:30", 7.5); b = rp.benchmark("5:56", 9, 2, None, 9, 1.8); c = rp.benchmark("5:54", 8.5, 6, "13:30", 8)
+        ok = ("5:40-5:45" in a["rule_1500"] and "22:00-22:15" in a["rule_5000"] and a["opening_10k"] == "4:52-4:56 /km" and abs(a["p1_allout"] - 346) < 0.5
+              and "5:52-5:58" in b["rule_1500"] and "22:45" in b["rule_5000"] and b["opening_10k"] == "5:02-5:06 /km"
+              and "5:46-5:50" in c["rule_1500"] and "22:20-22:35" in c["rule_5000"] and c["opening_10k"] == "4:52-4:56 /km")
+        check("run_pacing.benchmark (21 Dec protocol): the reading tables of the schedule (1500 m bands, 5000 m bands, the 10K opening)", ok, str(a["rule_1500"]))
+    guarded(tools_26_12_22)
+
+    def tidy_data():                                                     # no one-off files in data/: every file there is read by a script (Pat 22 Dec)
+        import glob
+        code = ""
+        for f in glob.glob(os.path.join(HERE, "*.py")) + glob.glob(os.path.join(HERE, "helpers", "*.py")) + glob.glob(os.path.join(HERE, "helpers", "*.js")) \
+                + glob.glob(os.path.join(HERE, "plans", "*.py")) + glob.glob(os.path.join(HERE, "*.js")):
+            if os.path.basename(f) != "selfcheck.py": code += open(f, encoding="utf-8", errors="ignore").read()
+        files = sorted(os.listdir(os.path.join(HERE, "data"))); lone = [f for f in files if f not in code]
+        check("data/: every file is read by a script (no one-off files; %d files)" % len(files), not lone, "not referenced: %s" % lone)
+    guarded(tidy_data)
 
     n = {k: sum(1 for x in RES if x[0] == k) for k in ("PASS", "FAIL", "SKIP")}
     print("\nSUMMARY: %(PASS)d passed, %(FAIL)d failed, %(SKIP)d skipped" % n)

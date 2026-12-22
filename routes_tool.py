@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""routes_tool.py (v3, 2026-11-22) - route geometry for the 'cycling | running' project (komoot / Strava GPX, or a ride FIT; needs numpy).
+"""routes_tool.py (v4, 2026-12-22) - route geometry for the 'cycling | running' project (komoot / Strava GPX, or a ride FIT; needs numpy).
 
 Python:  from routes_tool import analyse, stretches, moderate_bends, loop_closure, elevation_diag, compare_routes, route_entry_md, wind_rel, compass,
                               route_time, route_overlap, shortcuts, near_places   (v3: time model, overlap with other routes, cut options, refill places)
-CLI:     python3 routes_tool.py [DIR]                    table of every route in DIR (default gpx/)
+                              route_path, route_list, climbs, route_card          (v4: routes by name from the routes zip, climb list, one-page card)
+CLI:     python3 routes_tool.py [DIR]                    table of every route in DIR (default: the newest exports/all_routes_<yy_mm_dd>.zip)
          python3 routes_tool.py --compare A.gpx B.gpx    differences between two versions of a route
          python3 routes_tool.py --diag FILE.gpx          elevation / data-quality diagnostics
          python3 routes_tool.py --entry FILE.gpx [ID]    markdown entry for routes_and_courses.md
          python3 routes_tool.py --time FILE.gpx [W]      moving-time estimate at W (default 120) with the calibrated model
+         python3 routes_tool.py --climbs FILE.gpx        climbs (start km, length, gain, mean and steepest-200 m grade)       (v4)
+         python3 routes_tool.py --card FILE.gpx [W]      totals, climbs, Strava segments on the route (direction, status, PR), time at W   (v4)
+  FILE can be a path or the bare name of a route in the routes zip ('4dp v4', 'century', 'schlosspark 900 m loop'; v4).
 Method notes (validated on the 4DP loop: 17 turns with merge_km=0.35 as in the first chat, 19 without; positions/angles within 1-8 degrees):
   * route resampled every 20 m; a sharp turn = heading change >= 55 degrees between the 100 m before and the 100 m after (win);
   * merge_km > 0 merges turns closer than that (keeps the larger angle): merge_km=0.35 reproduces the first chat's counts;
   * elevation is smoothed over 60 m with EDGE padding (zero padding once created fake climbs at every route start) and counted with 2 m hysteresis;
     komoot elevation is noisy, so ascent is only +-10% and the steepest-500 m grade is the safer climb figure;
+  * climbs (v4): a rise ended by a drop of 4 m below its top or a flat 300 m, trimmed to its core (first to last 100 m at 1 % or more),
+    kept when the core gains at least 12 m at a mean of 2 % or more;
+    checked against Strava's segment figures for the climbs the routes share with segments (selfcheck);
   * komoot GPX has no surface, crossing or traffic-light data: counts of turns only say how often the road bends.
 """
 import re, glob, os, math
@@ -25,6 +32,10 @@ COMP = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW
 def parse(path):
     """GPX -> (lat, lon, ele, name) arrays; reads track points (<trkpt>) or route points (<rtept>), lat/lon in either order.
     v3: a FIT / FIT.GZ ride works too (positions of the recorded track via cp_lib.load_activity; name = file name)."""
+    if not os.path.exists(path):                           # v4: a bare route name from the newest routes zip
+        q = route_path(path)
+        if q is None: raise FileNotFoundError('%s: no such file and no route of that name in %s' % (path, _newest_zip() or 'exports/ (no routes zip)'))
+        path = q
     if path.lower().endswith(('.fit', '.fit.gz')):
         import cp_lib as cp
         a, ex, tl = cp.load_activity(path); ok = np.isfinite(a[:, 1]) & np.isfinite(a[:, 2])
@@ -264,6 +275,102 @@ def near_places(path_or_route, places, max_m=1500.0):
         if d[i] <= max_m: out.append((n, float(r['s'][i] / 1000), float(d[i])))
     return sorted(out, key=lambda x: x[1])
 
+
+# ----------------------------------------------------------------------------- v4: ROUTES BY NAME, CLIMBS, ROUTE CARD (22 Dec)
+HERE = os.path.dirname(os.path.abspath(__file__))
+ZIP_DIR = '/tmp/routes_tool_routes'
+
+
+def _newest_zip():
+    """The newest exports/all_routes_<yy_mm_dd>.zip of the repo (None if there is none)."""
+    import cp_lib as cp
+    z = glob.glob(os.path.join(HERE, 'exports', 'all_routes_*.zip'))
+    return max(z, key=lambda f: cp.date_key(os.path.basename(f))) if z else None
+
+
+def route_list():
+    """Names (file names without '.gpx') of the routes in the newest routes zip."""
+    import zipfile
+    z = _newest_zip()
+    return sorted(os.path.splitext(os.path.basename(n))[0] for n in zipfile.ZipFile(z).namelist() if n.lower().endswith('.gpx')) if z else []
+
+
+def route_path(name):
+    """A GPX path for `name`: the path itself if it exists, else the route of that name in the newest routes zip (exact file name with or
+    without '.gpx', then a case-insensitive glob pattern or substring with exactly one match), extracted once to /tmp. None if not found."""
+    import zipfile, fnmatch
+    if os.path.exists(name): return name
+    z = _newest_zip()
+    if not z: return None
+    zf = zipfile.ZipFile(z); gp = [n for n in zf.namelist() if n.lower().endswith('.gpx')]
+    base = {os.path.basename(n).lower(): n for n in gp}; key = os.path.basename(name).lower()
+    hit = base.get(key) or base.get(key + '.gpx')
+    if not hit:
+        m = [n for b, n in base.items() if fnmatch.fnmatch(b, key) or fnmatch.fnmatch(b, key + '.gpx') or key in b]
+        hit = m[0] if len(m) == 1 else None
+    if not hit: return None
+    out = os.path.join(ZIP_DIR, os.path.basename(os.path.splitext(z)[0]), os.path.basename(hit))
+    if not os.path.exists(out):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with zf.open(hit) as src, open(out, 'wb') as dst: dst.write(src.read())
+    return out
+
+
+def climbs(path_or_route, min_gain=12.0, min_grade=2.0, drop_m=4.0, flat_m=300.0, trim_grade=1.0):
+    """Climbs of a route from the smoothed profile: [dict(k0, k1, L (km), gain (m), grade (mean %), max200 (steepest 200 m, %), top (m))].
+    A climb starts at a low point, grows while the road keeps rising, and ends at its top once the road has dropped drop_m below it or run
+    flat_m without a new top; the false-flat lead-in and tail are trimmed (the core runs from the first to the last 100 m that rise at
+    trim_grade % or more); it counts when the core gains min_gain m at a mean of min_grade % or more. komoot elevation is noisy: read gains
+    to about +-15% and use Strava's segment figures where a segment covers the climb (route_card shows both)."""
+    r = analyse(path_or_route) if isinstance(path_or_route, str) else path_or_route
+    s, e = r['s'], r['rel']; st = float(s[1] - s[0]) if len(s) > 1 else 20.0; out = []; i = 0; n = len(e)
+    w2 = max(1, int(round(200 / st))); w1 = max(1, int(round(100 / st)))
+    while i < n - 1:
+        lo = i
+        while lo < n - 1 and e[lo + 1] <= e[lo]: lo += 1                 # down to the next low point
+        top = lo; j = lo
+        while j < n - 1:
+            j += 1
+            if e[j] > e[top]: top = j
+            elif e[top] - e[j] >= drop_m or s[j] - s[top] >= flat_m: break
+        a, b = lo, top                                                   # trim the false-flat lead-in and tail: the core starts where the next
+        while a < b - w1 and (e[a + w1] - e[a]) / (w1 * st) * 100 < trim_grade: a += 1      # 100 m first rise at trim_grade % or more and
+        while b > a + w1 and (e[b] - e[b - w1]) / (w1 * st) * 100 < trim_grade: b -= 1      # ends where the last 100 m still do
+        lo_c, top_c = (a, b) if b > a else (lo, top)
+        gain = float(e[top_c] - e[lo_c]); L = float(s[top_c] - s[lo_c])
+        if L > 0 and gain >= min_gain and gain / L * 100 >= min_grade:
+            seg = e[lo_c:top_c + 1]; mx = max(((seg[k + w2] - seg[k]) / (w2 * st) * 100 for k in range(len(seg) - w2)), default=gain / L * 100)
+            out.append(dict(k0=float(s[lo_c] / 1000), k1=float(s[top_c] / 1000), L=L / 1000, gain=gain, grade=gain / L * 100, max200=float(mx), top=float(e[top_c])))
+        i = max(top, lo + 1)
+    return out
+
+
+def route_card(path, P=120.0, show=True):
+    """One-page summary of a route for planning: totals, sharp turns, longest straights, climbs, the tracked Strava segments on it (direction,
+    status, PR, Pat's rank) and the moving time at P W (Stages scale, calm air, the calibrated model). Returns the text."""
+    import segments_tool as st
+    f = route_path(path) or path; r = analyse(f); L = []
+    L.append('%s: %.1f km, +%.0f / -%.0f m, %s (closing gap %.0f m), %d sharp turns, longest straight %.1f km, start %.1f km from home' % (
+        r['name'] if r['name'] and not str(r['name']).endswith('.gpx') else os.path.basename(f), r['km'], r['asc'], r['dsc'],
+        'loop' if r['close_m'] < 300 else 'open', r['close_m'], len(r['turns']), r['longest_km'], r['home_km']))
+    sts = stretches(r, 2.0, by_length=True)[:3]
+    if sts: L.append('  straights: ' + '; '.join('%.1f km from km %.1f, %s' % (x['L'], x['k0'], compass(x['hd'])) for x in sts))
+    cl = climbs(r)
+    L.append('  climbs: ' + ('; '.join('km %.1f-%.1f (%.2f km, +%.0f m, %.1f%%, steepest 200 m %.1f%%)' % (c['k0'], c['k1'], c['L'], c['gain'], c['grade'], c['max200']) for c in cl) or 'none of +12 m at 2% or more'))
+    data = st.load_segments(); byname = {x['name']: x for x in data['segments']}; on = st.on_route(f, data)
+    if on:
+        L.append('  segments on it (%d): ' % len(on))
+        for k, name, d in on:
+            sg = byname.get(name, {}); pr = sg.get('strava_pr') or {}; rk = (sg.get('ranks') or [{}])[-1]
+            L.append('    km %5.1f  %-40s %s  %-9s %s%s' % (k, name[:40], d, sg.get('status', '?'),
+                     ('PR %d s at %s W' % (pr['time_s'], pr.get('w', '?'))) if pr.get('time_s') else 'no effort',
+                     ('  rank %s / %s' % (rk.get('rank'), rk.get('athletes'))) if rk.get('rank') else ''))
+    else: L.append('  segments on it: none of the tracked ones (reference lines within 45 m)')
+    t = route_time(r, P); L.append('  moving time at %.0f W (calm air, factor %.3f): %d:%02d h, %.1f km/h' % (P, t['factor'], t['sec'] // 3600, t['sec'] % 3600 // 60, t['kmh']))
+    txt = '\n'.join(L)
+    if show: print(txt)
+    return txt
+
 if __name__ == '__main__':
     import sys
     args = sys.argv[1:]
@@ -273,8 +380,13 @@ if __name__ == '__main__':
     elif args[:1] == ['--time'] and len(args) >= 2:
         P = float(args[2]) if len(args) > 2 else 120.0; rt_ = route_time(args[1], P)
         print('%s: %.1f km at %.0f W -> %d:%02d h moving (%.1f km/h; factor %.3f)' % (os.path.basename(args[1]), rt_['km'], P, rt_['sec'] // 3600, rt_['sec'] % 3600 // 60, rt_['kmh'], rt_['factor']))
+    elif args[:1] == ['--climbs'] and len(args) == 2:
+        for c in climbs(args[1]): print('km %5.1f-%5.1f  %.2f km  +%3.0f m  %4.1f%%  steepest 200 m %4.1f%%  top %.0f m' % (c['k0'], c['k1'], c['L'], c['gain'], c['grade'], c['max200'], c['top']))
+    elif args[:1] == ['--card'] and len(args) >= 2: route_card(args[1], float(args[2]) if len(args) > 2 else 120.0)
     else:
-        for f in sorted(glob.glob(os.path.join(args[0] if args else 'gpx', '*.gpx'))):
+        if args and os.path.isdir(args[0]): files = sorted(glob.glob(os.path.join(args[0], '*.gpx')))
+        else: files = [route_path(n) for n in route_list()]                    # v4: default = the newest routes zip
+        for f in files:
             r = analyse(f)
             print('%-62s %6.1f km +%4.0f/-%4.0f  turns>=55: %2d  longest %5.1f km  start %.4f,%.4f (%5.1f km from home)  closes %5.0f m  steepest500m %4.1f%%' % (
                 os.path.basename(f)[:62], r['km'], r['asc'], r['dsc'], len(r['turns']), r['longest_km'], r['start'][0], r['start'][1], r['home_km'], r['close_m'], r['maxgrade']))

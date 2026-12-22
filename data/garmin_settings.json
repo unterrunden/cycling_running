@@ -1,5 +1,5 @@
 {
- "read": "2026-12-14 (Garmin Connect, built-in browser: user-settings, heartRateZones, powerZones, devices, FTP / LTHR history, maxmet)",
+ "read": "2026-12-21 evening (Garmin Connect, built-in browser: powerZones, heartRateZones, user-settings, maxmet, FTP history); first read 21 Dec 18:20; earlier 2026-12-14",
  "device": {
   "name": "Edge 540",
   "firmware": "31.76",
@@ -8,8 +8,8 @@
  "user": {
   "weight_kg": 56,
   "height_cm": 177,
-  "vo2max_cycling": 59,
-  "vo2max_running": 59,
+  "vo2max_cycling": 61,
+  "vo2max_running": 61,
   "threshold_hr_auto_detected": true,
   "available_training_days": [
    "MONDAY",
@@ -21,44 +21,22 @@
   "long_training_days": [
    "SATURDAY",
    "SUNDAY"
-  ]
+  ],
+  "threshold_hr_auto_detected_api": "the account API (user-settings) reads thresholdHeartRateAutoDetected = true on 14 and 21 Dec; Pat 21 Dec: every auto-detection (FTP, HR metrics) is off on the Edge and everywhere else, values are set by hand"
  },
  "hr_zones_cycling": {
   "method": "HR_MAX",
-  "max_hr": 193,
+  "max_hr": 195,
   "lthr": 172,
   "floors": [
    51,
    129,
    146,
-   166,
-   181
+   163,
+   178
   ],
-  "as_ranges": "Z1 51-128, Z2 129-145, Z3 146-165, Z4 166-180, Z5 181-193",
-  "note": "14 Dec: differed from the 1 Dec set; Pat set them in the Garmin Connect app (19:05 screenshot: max 195, LTHR 172, auto-detect off, resting 50, 0-128 / 129-145 / 146-162 / 163-177 / 178-194); the account-level web API read Z4 163 but Z5 181 and max 193 at 19:10. Each activity keeps the zones it was recorded with: check the first ride from 15 Dec (hrTimeInZones boundaries)",
-  "api_19_10": {
-   "floors": [
-    51,
-    129,
-    146,
-    163,
-    181
-   ],
-   "max_hr": 193
-  },
-  "app_19_05_target": {
-   "floors": [
-    0,
-    129,
-    146,
-    163,
-    178
-   ],
-   "max_hr": 195,
-   "lthr": 172,
-   "auto_detect": false,
-   "resting": 50
-  }
+  "as_ranges": "Z1 51-128, Z2 129-145, Z3 146-162, Z4 163-177, Z5 178-195",
+  "note": "21 Dec: the account matches the 1 Dec set (max 195, LTHR 172, floors 129 / 146 / 163 / 178); the 14 Dec mismatch (Z4 166 / Z5 181 / max 193) is gone. Each activity keeps the zones it was recorded with"
  },
  "hr_zones_default": {
   "method": "HR_MAX",
@@ -72,16 +50,30 @@
   ]
  },
  "power_zones_cycling": {
-  "ftp": 185,
+  "ftp": 190,
   "floors": [
    0,
-   101,
-   138,
-   167,
-   195,
-   222,
-   279
-  ]
+   104,
+   142,
+   172,
+   200,
+   228,
+   285
+  ],
+  "set": "2026-12-21 [Pat: FTP set on the Edge; the 7 power zones switched from % of FTP to raw watts on the Edge so the boundaries can be set freely]",
+  "note": "matches Strava (105 / 143 / 171 / 200 / 228 / 285) and intervals.icu (% of 190) within 1 W of rounding; the Z7 floor (279 from FTP 185 at 18:20) now 285",
+  "previous": {
+   "ftp": 185,
+   "floors": [
+    0,
+    101,
+    138,
+    167,
+    195,
+    222,
+    279
+   ]
+  }
  },
  "ftp_history": [
   [
@@ -107,6 +99,10 @@
   [
    "2026-12-01",
    185
+  ],
+  [
+   "2026-12-21",
+   190
   ]
  ],
  "lthr_history_cycling": [
@@ -187,7 +183,22 @@
   [
    "2026-12-13",
    59.4
+  ],
+  [
+   "2026-12-16",
+   60.1
+  ],
+  [
+   "2026-12-17",
+   60.4
+  ],
+  [
+   "2026-12-20",
+   60.9
   ]
  ],
- "resting_hr_note": "Garmin's daily resting HR comes from the Edge's activity HR only (no wearable): 79 on 13 Dec; not a resting value, never use it"
+ "resting_hr_note": "Garmin's daily resting HR comes from the Edge's activity HR only (no wearable): 79 on 13 Dec; not a resting value, never use it",
+ "running_zones_note": "Garmin Connect holds two HR zone sets: DEFAULT (age-based, max 202; floors 101 / 121 / 141 / 162 / 182) and CYCLING. The runs imported from Strava (about 21 Dec) fall under DEFAULT; a run-specific set cannot be added without a Garmin watch [Pat 22 Dec: he owns no fitness watch; perhaps one in the more distant future]. Unused here: his running zones are on Strava and intervals.icu",
+ "activities_read": "2026-12-22 (Pat's Chrome; the built-in browser was signed out of Garmin Connect): data/garmin_activities.csv now 89 activities to 21 Dec; new since the 14 Dec snapshot: the rides of 16, 17 and 20 Dec (Edge) and every run since 3 Oct, imported from Strava about 21 Dec (manufacturer STRAVA, no Training Effect or load) plus three manual parts (deviceId 0)",
+ "read_check_22_dec": "15:30 (Pat's Chrome): unchanged since 14:45: FTP 190, power floors 104 / 142 / 172 / 200 / 228 / 285, the two HR sets, 89 activities (17 runs), VO2max 61 / 61"
 }
