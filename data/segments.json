@@ -848,7 +848,7 @@
     "hr": 155,
     "hrmax": 176,
     "cad": 83,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "not nearly all out (Pat)",
    "ref": {
@@ -921,7 +921,7 @@
    "strava_name": "Mühlenbach Climb",
    "sport": "ride",
    "local_legend": {
-    "asof": "2026-12-21",
+    "asof": "2026-12-25",
     "efforts_90d": 2
    }
   },
@@ -1145,7 +1145,7 @@
     "hr": 172,
     "hrmax": 178,
     "efforts": 3,
-    "asof": "2026-12-21 (Strava)",
+    "asof": "2026-12-25 (Strava)",
     "date": "2026-11-01",
     "activity": "20818987898"
    },
@@ -2474,7 +2474,7 @@
     "hrmax": 155,
     "efforts": 4,
     "date": "2026-11-21",
-    "asof": "2026-12-21 (Strava)",
+    "asof": "2026-12-25 (Strava)",
     "activity": "21072998634"
    },
    "ref": {
@@ -2579,7 +2579,7 @@
     "hrmax": 154,
     "efforts": 5,
     "date": "2026-09-20",
-    "asof": "2026-12-21 (Strava)",
+    "asof": "2026-12-25 (Strava)",
     "activity": "20256580462"
    },
    "ref": {
@@ -2685,7 +2685,7 @@
     "hr": 149,
     "hrmax": 167,
     "cad": 95,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3015,7 +3015,7 @@
     "hr": 172,
     "hrmax": 182,
     "cad": 102,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3128,7 +3128,7 @@
     "hr": 170,
     "hrmax": 182,
     "cad": 95,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3557,7 +3557,7 @@
     "hrmax": 155,
     "efforts": 4,
     "date": "2026-09-20",
-    "asof": "2026-12-21 (Strava)",
+    "asof": "2026-12-25 (Strava)",
     "activity": "20256580462"
    },
    "ref": {
@@ -3662,7 +3662,7 @@
     "hr": 182,
     "hrmax": 186,
     "cad": 97,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -3775,7 +3775,7 @@
     "hr": 165,
     "hrmax": 171,
     "cad": 99,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -5551,7 +5551,7 @@
     "hr": 168,
     "hrmax": 173,
     "cad": 83,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -6357,7 +6357,7 @@
     "hr": 171,
     "hrmax": 180,
     "cad": 99,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -6668,7 +6668,7 @@
     "hr": null,
     "hrmax": null,
     "cad": 73,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "ref": {
     "lat": [
@@ -7066,7 +7066,7 @@
     "hr": 185,
     "hrmax": 189,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "private: Pat's own Schlosspark loop, no public leaderboard",
    "ref": null,
@@ -7218,7 +7218,7 @@
     "hr": 165,
     "hrmax": 169,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -7431,7 +7431,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -7567,7 +7567,7 @@
     "hr": null,
     "hrmax": null,
     "cad": 60,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "private segment, no public leaderboard",
    "ref": {
@@ -7665,7 +7665,7 @@
     "hr": 175,
     "hrmax": 184,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "MTB lap on 26 Sep at about 9/10 effort, no power meter (Pat); no physics estimate (the road-bike model does not fit), tracked by time",
    "ref": {
@@ -7762,7 +7762,7 @@
     "hr": 174,
     "hrmax": 177,
     "cad": 73,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -7900,7 +7900,7 @@
     "hr": 175,
     "hrmax": 176,
     "cad": 86,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "part of Das Knapsack Kriterium",
    "ref": {
@@ -8052,7 +8052,7 @@
     "hr": 162,
     "hrmax": 168,
     "cad": 81,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8162,7 +8162,7 @@
     "hr": 156,
     "hrmax": 158,
     "cad": 73,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8272,7 +8272,7 @@
     "hr": 157,
     "hrmax": 162,
     "cad": 72,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8382,7 +8382,7 @@
     "hr": 153,
     "hrmax": 160,
     "cad": 72,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8520,7 +8520,7 @@
     "hr": 147,
     "hrmax": 157,
     "cad": 77,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8686,7 +8686,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -8796,7 +8796,7 @@
     "hr": 148,
     "hrmax": 169,
     "cad": 80,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "part of Mühlenbach Climb",
    "ref": {
@@ -8871,7 +8871,7 @@
    "strava_name": "Mühlenbach Climb Short",
    "sport": "ride",
    "local_legend": {
-    "asof": "2026-12-21",
+    "asof": "2026-12-25",
     "efforts_90d": 3
    }
   },
@@ -8896,7 +8896,7 @@
     "hr": 154,
     "hrmax": 158,
     "cad": 81,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9006,7 +9006,7 @@
     "hr": 143,
     "hrmax": 175,
     "cad": 86,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9116,7 +9116,7 @@
     "hr": 166,
     "hrmax": 168,
     "cad": 76,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9226,7 +9226,7 @@
     "hr": 150,
     "hrmax": 160,
     "cad": 75,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9364,7 +9364,7 @@
     "hr": 172,
     "hrmax": 187,
     "cad": 80,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9544,7 +9544,7 @@
     "hr": 154,
     "hrmax": 167,
     "cad": 80,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9654,7 +9654,7 @@
     "hr": null,
     "hrmax": null,
     "cad": 83,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -9806,7 +9806,7 @@
     "hr": 157,
     "hrmax": 173,
     "cad": 81,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "ridden since 10 Dec: its 24 Sep effort (250 s) fell under 70% of his ability when the ramp raised the 3 / 5 min points",
    "ref": {
@@ -9944,7 +9944,7 @@
     "hr": 162,
     "hrmax": 173,
     "cad": 64,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10096,7 +10096,7 @@
     "hr": 165,
     "hrmax": 174,
     "cad": 75,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10192,7 +10192,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10386,7 +10386,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10608,7 +10608,7 @@
     "hr": 139,
     "hrmax": 154,
     "cad": 76,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -10704,7 +10704,7 @@
     "hr": 141,
     "hrmax": 147,
     "cad": 72,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "'driveby' added to tell it from Mount Phantasialand [Pat 9 Dec]",
    "ref": {
@@ -10954,7 +10954,7 @@
     "hr": 184,
     "hrmax": 189,
     "cad": 77,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11050,7 +11050,7 @@
     "hr": 142,
     "hrmax": 148,
     "cad": 80,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11146,7 +11146,7 @@
     "hr": 163,
     "hrmax": 172,
     "cad": 78,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "part of Kierberger Berg",
    "ref": {
@@ -11242,7 +11242,7 @@
     "hr": 164,
     "hrmax": 172,
     "cad": 78,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11338,7 +11338,7 @@
     "hr": 164,
     "hrmax": 180,
     "cad": 87,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11434,7 +11434,7 @@
     "hr": 176,
     "hrmax": 187,
     "cad": 91,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11586,7 +11586,7 @@
     "hr": null,
     "hrmax": null,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11696,7 +11696,7 @@
     "hr": 143,
     "hrmax": 169,
     "cad": 75,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "a 256-s stop inside his only effort (elapsed 493 s, moving 237 s) [Strava]",
    "ref": {
@@ -11792,7 +11792,7 @@
     "hr": 161,
     "hrmax": 176,
     "cad": 72,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11888,7 +11888,7 @@
     "hr": 152,
     "hrmax": 171,
     "cad": 79,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -11984,7 +11984,7 @@
     "hr": 166,
     "hrmax": 176,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -12022,7 +12022,7 @@
     "hr": 166,
     "hrmax": 176,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -12060,7 +12060,7 @@
     "hr": 169,
     "hrmax": 181,
     "cad": 100,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12158,7 +12158,7 @@
     "hr": 154,
     "hrmax": 169,
     "cad": 93,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12256,7 +12256,7 @@
     "hr": 152,
     "hrmax": 166,
     "cad": 100,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12354,7 +12354,7 @@
     "hr": 150,
     "hrmax": 167,
     "cad": 85,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12452,7 +12452,7 @@
     "hr": 156,
     "hrmax": 173,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "private: Pat's 1.6 km Schlosspark loop with the castle part (komoot 3429059252, 1.675 km there; GPS lap 1.61 km), no public leaderboard",
    "ref": null,
@@ -12492,7 +12492,7 @@
     "hr": 149,
     "hrmax": 167,
     "cad": 79,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12588,7 +12588,7 @@
     "hr": 169,
     "hrmax": 173,
     "cad": 79,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "Strava title 'Bleibtreu-->Liblarer 256'; 265 for the Bundesstraße [Pat 20 Dec]",
    "ref": {
@@ -12684,7 +12684,7 @@
     "hr": 168,
     "hrmax": 179,
     "cad": 85,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12780,7 +12780,7 @@
     "hr": 176,
     "hrmax": 179,
     "cad": 86,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12876,7 +12876,7 @@
     "hr": 138,
     "hrmax": 149,
     "cad": 83,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -12972,7 +12972,7 @@
     "hr": 133,
     "hrmax": 139,
     "cad": 78,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13068,7 +13068,7 @@
     "hr": 138,
     "hrmax": 142,
     "cad": 82,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13164,7 +13164,7 @@
     "hr": 171,
     "hrmax": 179,
     "cad": 97,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13260,7 +13260,7 @@
     "hr": 178,
     "hrmax": 183,
     "cad": 99,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13356,7 +13356,7 @@
     "hr": 113,
     "hrmax": 151,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13452,7 +13452,7 @@
     "hr": 176,
     "hrmax": 178,
     "cad": 91,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13548,7 +13548,7 @@
     "hr": 161,
     "hrmax": 188,
     "cad": 72,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13644,7 +13644,7 @@
     "hr": 169,
     "hrmax": 175,
     "cad": 88,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13740,7 +13740,7 @@
     "hr": 178,
     "hrmax": 180,
     "cad": 88,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13836,7 +13836,7 @@
     "hr": 172,
     "hrmax": 177,
     "cad": 85,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -13932,7 +13932,7 @@
     "hr": 178,
     "hrmax": 179,
     "cad": 89,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14028,7 +14028,7 @@
     "hr": 171,
     "hrmax": 174,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14124,7 +14124,7 @@
     "hr": 171,
     "hrmax": 173,
     "cad": 85,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14220,7 +14220,7 @@
     "hr": 148,
     "hrmax": 153,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14316,7 +14316,7 @@
     "hr": 146,
     "hrmax": 157,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14412,7 +14412,7 @@
     "hr": 138,
     "hrmax": 148,
     "cad": 82,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14508,7 +14508,7 @@
     "hr": 134,
     "hrmax": 148,
     "cad": 77,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14604,7 +14604,7 @@
     "hr": 150,
     "hrmax": 155,
     "cad": 82,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14700,7 +14700,7 @@
     "hr": 168,
     "hrmax": 170,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -14796,7 +14796,7 @@
     "hr": 143,
     "hrmax": 147,
     "cad": 81,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "Strava title 'Bliesheim-A61 follow the bus ;-)' [Pat 20 Dec: Bliesheim-A61 is sufficient]",
    "ref": {
@@ -14892,7 +14892,7 @@
     "hr": 182,
     "hrmax": 185,
     "cad": 98,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "the short Swisterberg segment [Pat 20 Dec]",
    "ref": {
@@ -14988,7 +14988,7 @@
     "hr": 174,
     "hrmax": 187,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -15084,7 +15084,7 @@
     "hr": 175,
     "hrmax": 186,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -15180,7 +15180,7 @@
     "hr": 161,
     "hrmax": 171,
     "cad": 89,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -15276,7 +15276,7 @@
     "hr": 140,
     "hrmax": 150,
     "cad": 84,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -15372,7 +15372,7 @@
     "hr": 146,
     "hrmax": 171,
     "cad": 79,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -15468,7 +15468,7 @@
     "hr": 160,
     "hrmax": 182,
     "cad": 87,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "Strava title 'Metternich (Ville) - Südwestauffahrt über die Bergstraße ()': the full climb from Metternich to the K 33 (Landstraße) [Pat 20 Dec]",
    "ref": {
@@ -15564,7 +15564,7 @@
     "hr": 172,
     "hrmax": 175,
     "cad": 91,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": {
@@ -15660,7 +15660,7 @@
     "hr": 141,
     "hrmax": 144,
     "cad": null,
-    "asof": "2026-12-21 (Strava)"
+    "asof": "2026-12-25 (Strava)"
    },
    "note": "",
    "ref": null,
@@ -15676,6 +15676,46 @@
    "added": "2026-12-21",
    "strava_name": "Kierberger 36-84",
    "sport": "run"
+  },
+  {
+   "id": 42674909,
+   "name": "Schlosspark short loop",
+   "place": "Brühl",
+   "status": "attempted",
+   "km": 0.84,
+   "gain_m": 0,
+   "grade_pct": 0.0,
+   "elev_lo": 65,
+   "elev_hi": 66,
+   "elev_diff": 1,
+   "cat": null,
+   "strava_pr": {
+    "time_s": 192,
+    "date": "2026-12-24",
+    "activity": "21456020385",
+    "efforts": 7,
+    "w": null,
+    "hr": 183,
+    "hrmax": 190,
+    "cad": null,
+    "asof": "2026-12-25 (Strava)"
+   },
+   "note": "private: Pat's 900 m Schlosspark loop U10 (komoot 3429070931, 0.889 km there; GPS lap 845 m, Strava 846 m), no public leaderboard",
+   "ref": null,
+   "ranks": [
+    {
+     "asof": "2026-12-25",
+     "rank": null,
+     "tied": false,
+     "athletes": null,
+     "source": "Strava page",
+     "private": true
+    }
+   ],
+   "added": "2026-12-25",
+   "strava_name": "Schlosspark short loop",
+   "sport": "run",
+   "private": true
   }
  ],
  "capability": {
@@ -15763,24 +15803,28 @@
   }
  },
  "capability_run": {
-  "asof": "2026-12-09",
-  "source": "Strava run best efforts (400 m 1:31 14 Oct, half mile 3:07 and 1K 3:54 4 Dec, mile 6:50 and 5K 23:30 28 Oct) and the 10K 56:36 (16 May, Samsung Health)",
+  "asof": "2026-12-24",
+  "source": "Strava run best efforts (connector, 25 Dec: 400 m 1:29, half mile 3:04, 1K 3:52 and mile 6:18 on 24 Dec, 2 mile 14:32 and 5K 23:30 on 28 Oct) and the 10K 56:36 (16 May, Samsung Health); was the 9 Dec set (400 m 1:31, half mile 3:07, 1K 3:54, mile 6:50)",
   "points": [
    [
-    91,
-    4.396
+    89,
+    4.494
    ],
    [
-    187,
-    4.305
+    184,
+    4.373
    ],
    [
-    234,
-    4.274
+    232,
+    4.31
    ],
    [
-    410,
-    3.924
+    378,
+    4.258
+   ],
+   [
+    872,
+    3.691
    ],
    [
     1410,
@@ -15793,7 +15837,7 @@
   ]
  },
  "tracking_run": {
-  "min_cap_frac": 0.85,
-  "note": "a run effort is tracked at >= 85% of his running ability (speed) at that duration [mine, 9 Dec]"
+  "min_cap_frac": 0.78,
+  "note": "a run effort is tracked at >= 78% of his running ability (speed) at that duration [mine 25 Dec; was 85% from 9 Dec]: with his 24 Dec short bests in capability_run (mile 6:18), the laps of his all-out 5Ks (28 Oct 4:42-4:56 /km, 18 Oct 4:58) sit at 79-83% and the 3000 m laps of 24 Dec at 81-87%, easy and steady runs at 74% or less; 78% keeps every lap of an all-out effort at about 5K pace or faster tracked (any value from 75% to 78% gives the same set on 25 Dec)"
  }
 }

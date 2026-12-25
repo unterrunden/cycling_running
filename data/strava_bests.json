@@ -1,5 +1,5 @@
 {
- "read": "2026-12-21",
+ "read": "2026-12-23",
  "note": "Strava connector get_athlete_best_efforts (all-time), copied by Claude; [value W, date]",
  "ride_note": "the Garmin copy of the 20 Nov trainer ride, Strava 21059503183: moved to the indoor bike on 21 Nov; Strava does not let Pat retype it as Virtual Ride, so it stays a Ride; the 27 Nov Edge-only ride (21143733076, MyWhoosh crashed) is also a Ride on the indoor bike [Pat 29 Nov]: its 15 min at 181 W sets no Ride best (187 W, 2 Oct); 10 Dec: the Edge copy of the 10 Dec ramp (21301138327, typed Ride) briefly held the Ride bests 3 / 5 / 8 / 10 min (278 / 258 / 228 / 208 W): kept out here; Pat deleted it with the 9 Dec (21301138373) and 13 Dec (21335304769, 103.6 km) Edge copies on 14 Dec, and the Ride bests read the same values again (connector 14 Dec 18:30)",
  "Ride": {

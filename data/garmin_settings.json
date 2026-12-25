@@ -1,5 +1,5 @@
 {
- "read": "2026-12-21 evening (Garmin Connect, built-in browser: powerZones, heartRateZones, user-settings, maxmet, FTP history); first read 21 Dec 18:20; earlier 2026-12-14",
+ "read": "2026-12-25 evening (Garmin Connect, Pat's Chrome; the built-in browser was signed out of Garmin Connect: user-settings, heartRateZones, powerZones, maxmet, FTP and LTHR history, devices); earlier 21 Dec evening (built-in browser), first read 2026-12-14",
  "device": {
   "name": "Edge 540",
   "firmware": "31.76",
@@ -133,44 +133,148 @@
    59.2
   ],
   [
+   "2026-09-03",
+   59.3
+  ],
+  [
+   "2026-09-05",
+   58.6
+  ],
+  [
+   "2026-09-06",
+   58.7
+  ],
+  [
+   "2026-09-09",
+   59.3
+  ],
+  [
+   "2026-09-10",
+   59.9
+  ],
+  [
+   "2026-09-12",
+   60.4
+  ],
+  [
+   "2026-09-13",
+   60.7
+  ],
+  [
+   "2026-09-15",
+   60.6
+  ],
+  [
    "2026-09-16",
    60.9
+  ],
+  [
+   "2026-09-19",
+   60.7
+  ],
+  [
+   "2026-09-20",
+   60.8
+  ],
+  [
+   "2026-09-22",
+   60.7
+  ],
+  [
+   "2026-09-23",
+   60.6
+  ],
+  [
+   "2026-09-24",
+   60.7
   ],
   [
    "2026-09-27",
    60.9
   ],
   [
+   "2026-09-29",
+   60.8
+  ],
+  [
+   "2026-09-30",
+   60.6
+  ],
+  [
    "2026-10-02",
    60.2
+  ],
+  [
+   "2026-10-16",
+   60.1
   ],
   [
    "2026-10-30",
    59.6
   ],
   [
+   "2026-10-31",
+   58.7
+  ],
+  [
    "2026-11-01",
    58.4
+  ],
+  [
+   "2026-11-06",
+   57.8
   ],
   [
    "2026-11-07",
    57.2
   ],
   [
+   "2026-11-11",
+   56.6
+  ],
+  [
    "2026-11-12",
    56.3
+  ],
+  [
+   "2026-11-14",
+   56.4
+  ],
+  [
+   "2026-11-15",
+   56.5
+  ],
+  [
+   "2026-11-17",
+   56.8
   ],
   [
    "2026-11-20",
    57.1
   ],
   [
+   "2026-11-21",
+   57.8
+  ],
+  [
    "2026-11-22",
    58.1
   ],
   [
+   "2026-11-26",
+   58.4
+  ],
+  [
+   "2026-11-27",
+   58.5
+  ],
+  [
    "2026-11-28",
    58.6
+  ],
+  [
+   "2026-12-03",
+   58.7
   ],
   [
    "2026-12-05",
@@ -195,10 +299,14 @@
   [
    "2026-12-20",
    60.9
+  ],
+  [
+   "2026-12-22",
+   61.0
   ]
  ],
  "resting_hr_note": "Garmin's daily resting HR comes from the Edge's activity HR only (no wearable): 79 on 13 Dec; not a resting value, never use it",
  "running_zones_note": "Garmin Connect holds two HR zone sets: DEFAULT (age-based, max 202; floors 101 / 121 / 141 / 162 / 182) and CYCLING. The runs imported from Strava (about 21 Dec) fall under DEFAULT; a run-specific set cannot be added without a Garmin watch [Pat 22 Dec: he owns no fitness watch; perhaps one in the more distant future]. Unused here: his running zones are on Strava and intervals.icu",
- "activities_read": "2026-12-22 (Pat's Chrome; the built-in browser was signed out of Garmin Connect): data/garmin_activities.csv now 89 activities to 21 Dec; new since the 14 Dec snapshot: the rides of 16, 17 and 20 Dec (Edge) and every run since 3 Oct, imported from Strava about 21 Dec (manufacturer STRAVA, no Training Effect or load) plus three manual parts (deviceId 0)",
- "read_check_22_dec": "15:30 (Pat's Chrome): unchanged since 14:45: FTP 190, power floors 104 / 142 / 172 / 200 / 228 / 285, the two HR sets, 89 activities (17 runs), VO2max 61 / 61"
+ "activities_read": "2026-12-25 evening (Pat's Chrome): data/garmin_activities.csv now 92 activities to 24 Dec; new since the 22 Dec read: the 22 Dec indoor ride (Edge copy, indoor_cycling, Garmin TSS 32 / IF 0.74, Training Effect 2.4 / 0.0, VO2max 61) and the runs of 23 and 24 Dec (imported from Strava, manufacturer STRAVA, no Training Effect or load; Garmin's own moving time and average HR: 23 Dec 1585 s / 153, 24 Dec 1662 s / 166); the 89 earlier rows unchanged (checksum); 22 Dec read: 89 activities to 21 Dec; vo2max_cycling_changes now holds every daily change from maxmet (45 to 22 Dec; until 25 Dec an 18-entry subset of the same values)",
+ "read_check_22_dec": "22 Dec 15:30 (Pat's Chrome): unchanged since 14:45: FTP 190, power floors 104 / 142 / 172 / 200 / 228 / 285, the two HR sets, 89 activities (17 runs), VO2max 61 / 61; 25 Dec: settings unchanged (FTP 190, the same power floors and HR sets, Edge 540 firmware 31.76, weight 56 kg), VO2max 61 / 61 (cycling 61.0 since 22 Dec)"
 }

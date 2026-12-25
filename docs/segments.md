@@ -1,10 +1,10 @@
 <!-- auto:status -->
-# Segments: conventions, ability and observations (status 21 Dec 2026, efforts to 21 Dec)
+# Segments: conventions, ability and observations (status 25 Dec 2026, efforts to 24 Dec)
 <!-- /auto:status -->
 
 Strava segments Pat tracks, with every effort found in his ride files. Since 9 Dec [Pat: the doc had grown too large] this file holds the conventions,
 the ability curve, the observations and the update steps; the tables and the effort archive are in one generated file per town (Brühl, Hürth,
-Bornheim and the other towns), written by `segments_tool.py` v1.7 from `data/segments.json` and the newest export. Nothing was removed by the split.
+Bornheim and the other towns), written by `segments_tool.py` (v2.1) from `data/segments.json` and the newest export. Nothing was removed by the split.
 Sources: Pat's Strava values (6, 8, 22 and 28 Nov), the connector's efforts (5 Dec) and, from the next batch on, his Strava pages read in his browser
 (page, effort history, geometry; coach_notes.md section 11).
 
@@ -15,13 +15,13 @@ Sources: Pat's Strava values (6, 8, 22 and 28 Nov), the connector's efforts (5 D
 | segments_huerth.md | Hürth | 6 | 13 | 16 (0 far) | 48 / 12 |
 | segments_bornheim.md | Bornheim | 5 | 3 | 10 (0 far) | 25 / 8 |
 | segments_other.md | Ahrbrück, Alfter, Bad Godesberg, Bonn, Erftstadt, Frechen, Hardtberg (Bonn), Heimbach, Kerpen, Königswinter, Nideggen, Nörvenich, Wachtberg, Weilerswist, Wesseling | 31 | 19 | 28 (6 far) | 199 / 34 |
-| segments_run.md | Brühl | 2 | 5 | 12 (0 far) | 30 / 3 |
+| segments_run.md | Brühl | 3 | 5 | 12 (0 far) | 37 / 10 |
 | segments_indoor.md | - | 0 | 0 | 0 (0 far) | 0 / 0 |
-| all | 18 towns | 63 | 66 | 98 | 548 / 87 |
+| all | 18 towns | 64 | 66 | 98 | 555 / 94 |
 <!-- /auto:files -->
 
 <!-- auto:ll -->
-Local Legend (Strava page, 21 Dec; his efforts in the last 90 days): Mühlenbach Climb (Brühl, 2); Mühlenbach Climb Short (Brühl, 3).
+Local Legend (Strava page, 25 Dec; his efforts in the last 90 days): Mühlenbach Climb (Brühl, 2); Mühlenbach Climb Short (Brühl, 3).
 <!-- /auto:ll -->
 
 ## How to read this
@@ -35,8 +35,9 @@ Local Legend (Strava page, 21 Dec; his efforts in the last 90 days): Mühlenbach
   same segment nearest in time (the model reads about 10% high on climbs and up to x1.8 low on flat sprints with accelerations; efforts
   with a stop are left out of the scaling) and kept between his faster and slower measured efforts there; the Notes column says
   'no power meter: about N W estimated'. They still count by time as above and must also reach 70% of his ability. No estimate on the
-  Heider Bergsee MTB lap (`"physics": false`). Run segments: tracked at 85% of his running ability or more (best speed by duration:
-  'capability_run' in `data/segments.json`).
+  Heider Bergsee MTB lap (`"physics": false`). Run segments: tracked at 78% of his running ability or more (best speed by duration:
+  'capability_run' in `data/segments.json`, refreshed 25 Dec from the 24 Dec short bests; the threshold was 85% until 25 Dec: with the
+  faster curve the laps of his all-out 5Ks sit at 79-83%, easy and steady runs at 74% or less [mine 25 Dec]).
 - Listing [Pat 22 Nov]: at most 10 tracked efforts per segment (the fastest 8 and the slowest 2); the rest is summarised under the table.
 - Sources (v1.8, 9 Dec): for the segments read from Strava in Pat's browser (61 on 9 Dec), Strava's list of his efforts is the archive
   (time, elapsed-based W, HR, cadence as Strava shows them) and his rides only add the stops, the HR checks and the reference line; the

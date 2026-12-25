@@ -1,4 +1,4 @@
-"""session_row.py (14 Dec 2026): add or update one session's row in data/session_context.csv (the session line Pat sends after each
+"""session_row.py (14 Dec 2026; 23 Dec: keeps the CSV's line endings): add or update one session's row in data/session_context.csv (the session line Pat sends after each
 session: RPE, feel, legs, soreness, sleep, fuel, fan, room) without hand-editing the CSV.
 
   python3 helpers/session_row.py ID key=value [key=value ...]          add (new ID) or update (existing ID) one row
@@ -29,7 +29,8 @@ def upsert(sid, **kv):
     else:
         for k, v in kv.items(): d.loc[m, k] = str(v)
         act = "updated"
-    d.to_csv(P, index=False, quoting=csv.QUOTE_MINIMAL)
+    eol = "\r\n" if b"\r\n" in open(P, "rb").read(4096) else "\n"     # 23 Dec: keep the file's line endings (CRLF in the repo), so a commit diff shows only the changed row
+    d.to_csv(P, index=False, quoting=csv.QUOTE_MINIMAL, lineterminator=eol)
     print(act, sid, {k: kv[k] for k in kv})
 
 

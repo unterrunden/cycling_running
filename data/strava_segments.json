@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21",
+ "asof": "2026-12-25",
  "source": "Pat's Strava in his Chrome (strava_browser.js)",
  "segments": {
   "42622386": {
@@ -2652,6 +2652,27 @@
    "ll_n": null,
    "n": 2,
    "sum": 175
+  },
+  "42674909": {
+   "type": "Run",
+   "private": true,
+   "name": "Schlosspark short loop",
+   "town": "Brühl",
+   "km": 0.84,
+   "gain": 0.0,
+   "grade": 0.0,
+   "lo": 65.0,
+   "hi": 66.0,
+   "diff": 1.0,
+   "cat": null,
+   "attempts": 7.0,
+   "people": 1.0,
+   "place": null,
+   "of": null,
+   "ll": false,
+   "ll_n": null,
+   "n": 7,
+   "sum": 2141
   }
  }
 }

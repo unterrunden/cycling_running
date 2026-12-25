@@ -117,10 +117,19 @@ def benchmark(p1_time, p1_rpe, p1_in_hand_s, p2_time=None, p2_rpe=None, p2_stopp
     hard but not all-out (finishing RPE and the seconds he could still have saved); 8-10 min walk / jog; part 2 = 3000 m even at 4:28-4:32 /km
     (RPE at 3 km; stopped at RPE 9 before 2 km -> p2_stopped_km). Rules: part 1 -> the 1500 m on 14 Jan; part 2 -> the 5000 m on 14-18 Jan
     and the 10K opening on 31 Dec. Next to them a VDOT reading: part 1 minus the seconds in hand as an all-out 1500 m (his estimate, so
-    an estimate too), part 2 as a floor (not all-out, and run after the 1500 m)."""
+    an estimate too), part 2 as a floor (not all-out, and run after the 1500 m). 24 Dec: a part 1 outside 5:53-5:57 is read from its
+    time instead of the table (done: 5:50 at RPE 9, 10 s in hand -> all-out now about 5:41-5:44, 14 Jan about 5:37-5:43)."""
     import cp_lib as cp
     t1 = t2s(p1_time); hand = float(p1_in_hand_s or 0)
-    if p1_rpe >= 9 or hand <= 3: r15 = "1500 m on 14 Jan about 5:52-5:58"
+    if t1 < 353 or t1 > 357:                                              # 24 Dec: outside the controlled 5:53-5:57 the table does not
+        # apply (it ran 5:50 at RPE 9 with stitches): read from the time [mine 24 Dec]: RPE 9 against 10 costs about 1.25% per point,
+        # 20-50% of his own 'seconds in hand' counted (pacing, stitches); 14 Jan: 1% faster at the fast end (fresh legs, the track, the
+        # specific weeks), 0.3% at the slow end (cold, a standing start, nerves)
+        base = t1 * (1 - 0.0125 * max(0.0, 10 - p1_rpe)); now_lo, now_hi = base - 0.5 * hand, base - 0.2 * hand
+        lo, hi = now_lo * 0.99, now_hi * 0.997
+        r15 = ("outside the 5:53-5:57 band: read from the time: all-out now about %s-%s, 1500 m on 14 Jan about %s-%s"
+               % (s2t(now_lo), s2t(now_hi), s2t(lo), s2t(hi)))
+    elif p1_rpe >= 9 or hand <= 3: r15 = "1500 m on 14 Jan about 5:52-5:58"
     elif p1_rpe <= 8 and hand >= 8: r15 = "1500 m on 14 Jan about 5:40-5:45"
     else: r15 = "1500 m on 14 Jan about 5:46-5:50"
     allout = t1 - hand; vd1 = cp.vdot(p1_dist, allout)

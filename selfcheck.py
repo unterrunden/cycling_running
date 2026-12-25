@@ -709,8 +709,9 @@ def main():
         t = open(out, encoding="utf-8").read()
         rows = [l for l in t.split("\n") if re.match(r"\| \d{1,2} (Dec|Jan) \|", l)]
         ok = (len(rows) == 29 and rows[0].startswith("| 21 Dec | Mon") and rows[-1].startswith("| 18 Jan | Mon") and "## Week 7 (21 Dec - 27 Dec)" in t
-              and "1500 m even at 3:55-3:58 /km" in t and "3000 m even at 4:28-4:32 /km" in t and t.count("Tempo run #") == 2 and "1500 m in about 5:42" in t)
-        check("running_block_schedule.md: 29 days 21 Dec-18 Jan, the 1500 + 3000 benchmark, two tempo runs, 1500 m forecast 5:42", ok, "%d day rows" % len(rows))
+              and "planned 1500 m at 3:55-3:58 /km (RPE 8-8.5) and 3000 m at 4:28-4:32 /km; done: 1500 m 5:50" in t and t.count("Tempo run #") == 2
+              and "1500 m in about 5:40 (forecast 5:37-5:43" in t and "5000 m in 22:20 (forecast 22:15-22:30)" in t)
+        check("running_block_schedule.md: 29 days 21 Dec-18 Jan, the 1500 + 3000 benchmark done (5:50), two tempo runs, 14 Jan forecasts 5:40 / 22:20", ok, "%d day rows" % len(rows))
         data = st.load_segments(os.path.join(HERE, "data", "segments.json")); names = [x["name"] for x in data["segments"]]
         dup = sorted({x for x in names if names.count(x) > 1})
         bad = [x for x in names if re.search(r"(Str\.|strasse|!$|\.\.\.$|[a-z]->|->[A-Za-z])", x) or x != x.strip()]
@@ -777,6 +778,51 @@ def main():
         files = sorted(os.listdir(os.path.join(HERE, "data"))); lone = [f for f in files if f not in code]
         check("data/: every file is read by a script (no one-off files; %d files)" % len(files), not lone, "not referenced: %s" % lone)
     guarded(tidy_data)
+
+    def digest_text():                                                   # the digest's FTP line comes from cp_lib, not hand-kept numbers (22 Dec)
+        import digest_tool as dt
+        ftp, easy = dt.ftp_history_text()
+        check("digest_tool: FTP history text from cp_lib (load FTP and easy caps by period)",
+              ftp == "Aug-Oct 170 W, Nov 175 W, 1-20 Dec 185 W, from 21 Dec 190 W" and easy == "Aug-Oct 131 W, Nov 135 W, 1-20 Dec 142 W, from 21 Dec 146 W",
+              "%s | %s" % (ftp, easy))
+    guarded(digest_text)
+
+    def bench_26_12_24():                                                # the benchmark of 24 Dec (1500 m + 3000 m on the 900 m loop) and the easy run of 23 Dec
+        f = os.path.join(HERE, "tests", "26_12_24.fit"); g = os.path.join(HERE, "tests", "26_12_23.fit")
+        if not (os.path.exists(f) and os.path.exists(g)): return skip("benchmark 24 Dec", "tests/26_12_24.fit or 26_12_23.fit missing")
+        import numpy as np
+        r = cp.run_1hz(f); T, D, H = [np.array(r[k], float) for k in "TDH"]
+        def at(d, i0): return int(np.argmax(D >= D[i0] + d))
+        i1 = int(np.argmin(np.abs(T - (T[0] + 524)))); i2 = int(np.argmin(np.abs(T - (T[0] + 1606))))
+        t15 = T[at(1500, i1)] - T[i1]; t30 = T[at(3000, i2)] - T[i2]; k1 = T[at(1000, i2)] - T[i2]; k3 = t30 - (T[at(2000, i2)] - T[i2])
+        check("benchmark 24 Dec: 1500 m 5:50 and 3000 m 13:25 by the distance field (km 4:37 / 4:15 first / last), HR max 194",
+              abs(t15 - 350) <= 1 and abs(t30 - 805) <= 1 and abs(k1 - 277) <= 1 and abs(k3 - 255) <= 1 and np.nanmax(H) == 194,
+              "1500 %.0f s, 3000 %.0f s, km1 %.0f, km3 %.0f, HR max %.0f" % (t15, t30, k1, k3, np.nanmax(H)))
+        e = cp.run_1hz(g); De = np.array(e["D"], float); Te = np.array(e["T"], float); j = int(np.argmin(np.abs(Te - (Te[0] + 1180))))
+        check("easy run 23 Dec: 3.52 km to the strides at 5:35 /km, 5.51 km in all", abs(De[j] - 3522) < 15 and abs((Te[j] - Te[0]) / De[j] * 1000 - 335) < 2 and abs(De[-1] - 5505) < 2,
+              "%.0f m at %.0f s/km, %.0f m" % (De[j], (Te[j] - Te[0]) / De[j] * 1000, De[-1]))
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("run_pacing", os.path.join(HERE, "helpers", "run_pacing.py")); rp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rp)
+        b = rp.benchmark("5:50", 9, 10, "13:25", 8)
+        check("run_pacing.benchmark: 24 Dec read from the time (all-out now 5:41-5:44, 14 Jan 5:37-5:43), 5000 m 22:20-22:35, 10K opening 4:52-4:56",
+              "5:41-5:44" in b["rule_1500"] and "5:37-5:43" in b["rule_1500"] and "22:20-22:35" in b["rule_5000"] and b["opening_10k"] == "4:52-4:56 /km", b["rule_1500"][-60:])
+    guarded(bench_26_12_24)
+
+    def seg_26_12_25():                                                  # the private run segment on U10 (25 Dec), the running ability curve of 24 Dec, the run threshold 78%
+        import segments_tool as st, pandas as pd
+        data = st.load_segments(os.path.join(HERE, "data", "segments.json"))
+        s = [x for x in data["segments"] if x["id"] == 42674909]
+        thr = data["tracking_run"]["min_cap_frac"]
+        E = pd.read_csv(os.path.join(HERE, "data", "strava_efforts.csv")); E = E[E.id.isin([42674909, 42622386])]
+        trk = lambda sid, km: int(sum(km * 1000 / t >= thr * st.capability_run(data, t) for t in E[E.id == sid].elapsed))
+        n_short, n_main = trk(42674909, 0.84), trk(42622386, 1.27)
+        txt = open(os.path.join(HERE, "docs", "segments_run.md"), encoding="utf-8").read()
+        ok = (len(s) == 1 and s[0]["name"] == "Schlosspark short loop" and s[0].get("sport") == "run" and s[0].get("private") and s[0]["status"] == "attempted"
+              and s[0]["strava_pr"]["time_s"] == 192 and s[0]["strava_pr"]["efforts"] == 7 and int(E[E.id == 42674909].elapsed.sum()) == 2141
+              and thr == 0.78 and [378, 4.258] in data["capability_run"]["points"] and n_short == 4 and n_main == 5 and "(78% of his running ability)" in txt)
+        check("segment 42674909 'Schlosspark short loop': private run, 7 efforts (sum 2141 s), PR 192 s; run threshold 78% on the 24 Dec curve: 4 tracked there, 5 on the main loop",
+              ok, "short %d, main %d, thr %s" % (n_short, n_main, thr))
+    guarded(seg_26_12_25)
 
     n = {k: sum(1 for x in RES if x[0] == k) for k in ("PASS", "FAIL", "SKIP")}
     print("\nSUMMARY: %(PASS)d passed, %(FAIL)d failed, %(SKIP)d skipped" % n)

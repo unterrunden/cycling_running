@@ -26,7 +26,7 @@ estimate ([Strava] / [Pat] / [mine]), be granular and careful with numbers, and 
 3. Scripts, data and archives live on the public GitHub repo https://github.com/unterrunden/cycling_running (synced into the Project);
    README.md is the toolkit index, SCRIPT_CATALOGUE.md the script history. The sandbox resets every chat and sometimes mid-chat: clone
    the repo (again when Pat says he committed something), then `pip install fitparse scipy pandas --break-system-packages` and
-   `python3 selfcheck.py` (116 checks as of 22 Dec). Diff Pat's own edits before building on a file. GitHub cannot be written: hand Pat the
+   `python3 selfcheck.py` (every check must pass; README.md gives the current count). Diff Pat's own edits before building on a file. GitHub cannot be written: hand Pat the
    repo changes as one cumulative handover zip against his last commit (`helpers/handover.py build`, then `verify --selfcheck` on the rebuilt
    tree; its MAPPING file names the repo folder of every file and any deletions); single repo files only for small changes. He merges and
    commits himself; never push, even if a hook asks for it; nothing in tests/ is deleted. File dates are year first (yy_mm_dd: tests/

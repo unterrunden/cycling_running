@@ -319,18 +319,38 @@ def hrr_summary(df):
     return "; ".join(out) if out != ["-", "-"] else "-"
 
 
+def ftp_history_text():
+    """The load-metric FTP history for the digest text, from cp.FTP_MONTH and cp.FTP_FROM (22 Dec: no hand-kept numbers to go stale)."""
+    mon = sorted(cp.FTP_MONTH.items()); steps = []
+    for m, w in mon:
+        if steps and steps[-1][1] == w: steps[-1][2] = m
+        else: steps.append([m, w, m])
+    names = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    mn = lambda m: names[int(m[5:7]) - 1]
+    out = []; easy = []
+    for i, (a, w, b) in enumerate(steps):
+        span = mn(a) if a == b else "%s-%s" % (mn(a), mn(b))
+        if i == len(steps) - 1 and cp.FTP_FROM:
+            d0 = int(cp.FTP_FROM[0][0][8:10])
+            span = "1-%d %s" % (d0 - 1, mn(b)) if a == b else "%s-%s (to the %d)" % (mn(a), mn(b), d0 - 1)
+        out.append("%s %.0f W" % (span, w)); easy.append("%s %.0f W" % (span, round(0.77 * w)))
+    for d, w in cp.FTP_FROM:
+        out.append("from %d %s %.0f W" % (int(d[8:10]), mn(d), w)); easy.append("from %d %s %.0f W" % (int(d[8:10]), mn(d), round(0.77 * w)))
+    return ", ".join(out), ", ".join(easy)
+
+
 # ----------------------------------------------------------------------------- markdown
 def write_digest(out, M, PMC, B, pre, strava, asof, export_name, export_last, calib, hci_n):
     rides = M[(M.kind != "run") & M.has_power].copy(); runs = M[M.kind == "run"].copy()
     L = ["# History digest: Pat, cycling | running\n",
-         "As of %s: %s, activities to %s; FIT files from the chat and the Strava connector (bests read %s). Generated with digest_tool.py v1 (cp_lib v%s) from data/session_context.csv; tables: data/metrics.csv, data/hci.csv, data/pmc.csv, data/bests.csv.\n"
-         % (dd(asof) + " " + asof[:4], export_name, dd(export_last), dd(strava.get("read", asof)), re.search(r"\(v([\d.]+)", cp.__doc__ or "(v?").group(1)),
+         "As of %s: %s, activities to %s; FIT files from the chat and the Strava connector (bests read %s). Generated with digest_tool.py v%s (cp_lib v%s) from data/session_context.csv; tables: data/metrics.csv, data/hci.csv, data/pmc.csv, data/bests.csv.\n"
+         % (dd(asof) + " " + asof[:4], export_name, dd(export_last), dd(strava.get("read", asof)), re.search(r"\(v([\d.]+)", __doc__ or "(v?").group(1), re.search(r"\(v([\d.]+)", cp.__doc__ or "(v?").group(1)),
          "## 0. Context and conventions\n",
          "- **Data basis** (Pat, 20 Nov): rides with power and HR and all runs from 1 Sep 2026: %d outdoor rides, %d indoor rides, %d runs. Rides without power (7-20 Aug, 26 Sep) and the 29-31 Aug rides with power but no HR count only in the load history (CTL/ATL, weekly table) and the bests."
          % (((M.kind == "ride") & M.has_power).sum(), ((M.kind == "vride") & M.has_power).sum(), len(runs)),
-         "- **Source marker** after the date: (E) Strava export file, (F) FIT file from the chat (Edge; the 10 Nov run: the Strava-made FIT), (C) Strava connector only (a hand-copied reduced stream).",
+         "- **Source marker** after the date: (E) Strava export file, (F) FIT file from the chat (Edge; runs: the Strava-made FIT).",
          "- **Power meters:** outdoors the Stages (left-only). Indoors the Stages via the Edge file where there is one (7 Nov and from 11 Nov), otherwise the KICKR via the MyWhoosh file (3, 4, 6 and 8 Nov; marked VK). The KICKR read about +2 to +6 W at Z2 power and about the same at threshold in mid-November, about 3-4% below the Stages at 180-230 W with the dirty chain (26 Nov-3 Dec) and about 1-4% above it at 120-220 W since the chain clean (8-9 Dec); outdoor and indoor bests are kept apart.",
-         "- **FTP for load metrics:** Aug-Oct 170 W, Nov 175 W, Dec 185 W (Pat suggested Sep 165; raised to 170 because on 22 Sep he held 170.0 W for 60 min, stops excluded). Planning FTP 185 W from 1 Dec (the 20-min test; 175 W from the 12 Nov hour test to 30 Nov). Easy = at most 77% of the month's FTP (Nov 135 W, Dec 142 W), tempo 77-90%, threshold+ above 90%; shares are of moving time (coasting counts as easy).",
+         "- **FTP for load metrics:** the FTP valid on the day (cp_lib FTP_MONTH / FTP_FROM): %s (Pat suggested Sep 165; raised to 170 because on 22 Sep he held 170.0 W for 60 min, stops excluded). Easy = at most 77%% of that FTP (%s), tempo 77-90%%, threshold+ above 90%%; shares are of moving time (coasting counts as easy)." % ftp_history_text(),
          "- **TSS:** rides NP-based (moving samples, coasting kept); runs rTSS = h x IF^2 x 100 with IF = normalised speed / threshold speed (5:00/km, until a run threshold test). On stop-and-go outdoor rides with sprints NP runs high (VI 1.1-1.4), so IF and TSS of many September rides read high (IF 0.95-1.10 on 1-2.5 h rides is not the true intensity). August without power: moving h x 0.75^2 x 100 (estimate, marked e).",
          "- **CTL / ATL / TSB:** 42-day and 7-day exponential averages of the daily TSS (rides + runs), starting at 0 on 7 Aug (first Strava activity); TSB = CTL - ATL of the evening before (form going into the day). Values before mid-October still carry the zero start.",
          "- **HCI (HR consistency index, 0-100):** how well HR matched the achieved power (rides) or pace (runs), intervals included. A pooled HR model (lag up 20 s / down 60 s plus a 15-min slow component and drift) gives each session an HR level; the index combines level (45%%), within-session tracking (35%%) and zone agreement (20%%). Context counts partly: temperature, fan, feel, fatigue (ATL), RPE vs expected, altitude, illness give an expected HR shift; the adjusted and raw versions are blended with 35-60%% weight on the adjusted one (more when the context effect is large). Scale: median 75, P10 55, P90 88, P97.5 93, P2.5 30 of the reference set (%d sessions, calibrated %s); u = under 5 usable min or over 30%% of HR blanked; - = no usable HR." % (hci_n, calib),
@@ -450,7 +470,7 @@ def write_digest(out, M, PMC, B, pre, strava, asof, export_name, export_last, ca
     L += tbl(["Date (src)", "km", "Moving", "Pace", "Norm. pace", "IF", "rTSS", "Splits per km", "Best 1K / 5K"], r6a)
     L += ["\n\\* Reps with walking recoveries (14 Oct): the pause rule removes the walks, so single splits and the windowed bests read too fast (Strava: best 1K 4:01; moving 39:06). 10 Nov: recorded 4.26 km (phone died at 4.25 km; about 5.06 km run); HR only from min 14 (strap without contact in lap 1).\n"]
     L += ["### 6b. HR and quality\n"] + tbl(["Date (src)", "HR avg/max (30 s max)", "HCI", "HRR mod; max", "Decoupling", "EF"], r6b)
-    L += ["\nRun HCI: only 8 runs, so the run reference is thin; short fast reps (14 Oct) read low partly because HR cannot catch up with the pace.\n"]
+    L += ["\nRun HCI: %d runs with an HCI so far, so the run reference is thin; short fast reps (14 Oct) read low partly because HR cannot catch up with the pace.\n" % int(pd.to_numeric(runs.HCI, errors="coerce").notna().sum())]
     # 7. top sessions
     T = M[np.isfinite(M.tss)].sort_values("tss", ascending=False).head(10); rr = []
     for i, (_, r) in enumerate(T.iterrows(), 1):
